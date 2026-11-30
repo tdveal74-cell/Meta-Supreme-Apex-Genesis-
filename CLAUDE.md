@@ -1580,7 +1580,7 @@ whichever is reached first ends the loop.
 
 ## Skills in this repository
 
-`.claude/skills/` carries twenty-four. Seventeen are ours: `steward` (CI and PR
+`.claude/skills/` carries twenty-five. Eighteen are ours: `steward` (CI and PR
 conventions, load it for anything touching either), `deploy-readback` (what the
 production surfaces are actually serving), `estate-reconcile` (checking records
 against the live estate), `devon-learning-lane` (the Build 12 learning lane and
@@ -1615,7 +1615,10 @@ a pinned commit outside this repository by its own installer, with the owned
 voice, spend and publishing rules its defaults would break; installed and a
 zero-key demo rendered 2026-10-30, then put through a gauntlet review and
 hardened 2026-10-31; its installer's guards are tested offline in
-`test_openmontage_installer.py`), and `mpt-shorts` (MoneyPrinterTurbo held to
+`test_openmontage_installer.py`), `contentskills` (Blotato's free ContentSkills
+pack, pinned to `c18c3c8` and installed outside this repository, held to Tee's
+owned voice and a closed posting door; reviewed read-only 2026-11-30 and not yet
+installed or rendered), and `mpt-shorts` (MoneyPrinterTurbo held to
 one flow: our own script, Tee-clone voiceover and local clips assembled into
 one vertical Short through `tools/mpt_shorts/render_short.py`, which refuses
 the keyword-to-video template YouTube will not monetize; audited and rendered
