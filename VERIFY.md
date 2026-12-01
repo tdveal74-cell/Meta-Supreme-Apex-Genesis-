@@ -81,7 +81,7 @@ bash scripts/verify.sh
 
 One thing that trips people: **Alembic does not build the test database.**
 `conftest` creates `meta_supreme_test` itself from `database/schemas/*.sql`.
-That split is deliberate — see `docs/PHASE5_PATCH_NOTES.md`.
+That split is deliberate — see `docs/archive/PHASE5_PATCH_NOTES.md`.
 
 ---
 
@@ -110,4 +110,4 @@ Treat the build as unverified until you have generated a passing
 
 - `docs/AUDIT.md` — the entry document for an external reviewer
 - `docs/RUNBOOK.md` — operating it, and what operators are told never to do
-- `docs/PHASE5_PATCH_NOTES.md` — what changed in Phase 5 / 5.1 and why
+- `docs/archive/PHASE5_PATCH_NOTES.md` — what changed in Phase 5 / 5.1 and why

@@ -52,4 +52,4 @@ uvicorn standalone_api:app --port 8000
 
 ## Beyond standalone
 
-Full monorepo (`app.*` / `services.*`) + Postgres unlocks providers, persistence, and the full test suite. See `HOW_TO_TEST.md` and `HANDOVER_FOR_CLAUDE.md`. Label mock vs live providers honestly when those paths are exercised.
+Full monorepo (`app.*` / `services.*`) + Postgres unlocks providers, persistence, and the full test suite. See `HOW_TO_TEST.md` and `docs/archive/HANDOVER_FOR_CLAUDE.md`. Label mock vs live providers honestly when those paths are exercised.

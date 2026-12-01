@@ -5,7 +5,7 @@ Workflows with human approval gates, Phase 6 billing scaffold.
 
 > Not a chatbot. Agents recommend. Humans decide.
 
-**Flagship status:** offline surface complete — see `FLAGSHIP.md` and `REPOSITORY_STATUS.md`.
+**Flagship status:** offline surface complete — see `FLAGSHIP.md` and `docs/archive/REPOSITORY_STATUS.md`.
 
 ## Quick start (zero keys) — canonical runtime
 
@@ -36,4 +36,4 @@ uvicorn standalone_api:app --reload --port 8000
 
 This GitHub copy is a **flattened snapshot**. The **supported zero-infra path is `standalone_api.py`**.
 `apps/api/` is the secondary monorepo-style tree for persistent/live work (`HOW_TO_TEST.md`).
-Canonical declaration: `REPOSITORY_STATUS.md`.
+Canonical declaration: `docs/archive/REPOSITORY_STATUS.md`.
