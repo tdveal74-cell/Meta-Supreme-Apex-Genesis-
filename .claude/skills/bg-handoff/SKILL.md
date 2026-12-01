@@ -21,18 +21,26 @@ the summary. Deliver one handoff file, one background agent running, its name.
    state handoff and say so in its first line.
 
 2. **Create the file first.** Each Bash call is a fresh shell, so nothing but
-   the file path carries over. Derive the path from the task name so every later
+   the file path carries over. Pick a task name of letters, digits, spaces and
+   dashes only, not starting with a dash, so no quoting can break the snippets.
+   The path is derived from the name, in a private directory, so every later
    step can bind the same `f` again:
 
    ```bash
-   command -v claude >/dev/null || { echo "claude CLI not found, stop"; false; }
-   name="<short task name>"
-   f="${TMPDIR:-/tmp}/handoff-$(printf %s "$name" | tr -c 'A-Za-z0-9' '-').md"
-   (umask 077; : > "$f"); ls -l "$f"        # must show -rw-------
+   name='<short task name>'
+   case "$name" in ""|-*|*[!A-Za-z0-9\ -]*) echo "bad task name, stop"; exit 1;; esac
+   command -v claude >/dev/null || { echo "claude CLI not found, stop"; exit 1; }
+   d="${TMPDIR:-/tmp}/handoff-$(id -u)"
+   mkdir -m 700 "$d" 2>/dev/null; { [ -d "$d" ] && [ -O "$d" ] && [ ! -L "$d" ]; } || { echo "unsafe temp dir, stop"; exit 1; }
+   f="$d/$(printf %s "$name" | tr -c 'A-Za-z0-9' '-')-$(printf %s "$name" | cksum | cut -d' ' -f1).md"
+   if [ -e "$f" ]; then echo "reusing $f"; else (set -C; : > "$f") || { echo "cannot create file, stop"; exit 1; }; fi
+   [ -f "$f" ] && [ ! -L "$f" ] && [ -O "$f" ] && chmod 600 "$f" && ls -l "$f"   # must show -rw-------
    ```
 
    If `claude` is missing, stop and tell the user. Do not do the work here
    instead. No cleanup trap: the file must survive until the launch has worked.
+   A file left by an earlier failed launch is reused, not overwritten blind:
+   read it before adding to it.
 
 3. **State.** Write into `$f` four things: the goal, what is done, what was
    ruled out and why, what is next. Keep rulings with their date and who made
@@ -53,30 +61,47 @@ the summary. Deliver one handoff file, one background agent running, its name.
    gate in step 7 is a backstop with known gaps (below), so this read comes
    first and counts as the first of the two passes.
 
-7. **Gate and launch, in one call.** The launch only runs if both gates pass,
-   so a skipped check cannot reach it. Rebind `name` and `f` as in step 2:
+7. **Gate and launch, in one call.** The launch only runs if every gate
+   passes, so a skipped check cannot reach it. The block rebinds `name`, `d` and
+   `f` itself, with the same task name as step 2:
 
    ```bash
-   name="<short task name>"
-   f="${TMPDIR:-/tmp}/handoff-$(printf %s "$name" | tr -c 'A-Za-z0-9' '-').md"
-   RX='(^|[^a-z])sk[-_][a-z0-9_-]{8,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_|glpat-|npm_[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{20,}|SG\.[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16}|xox[baprs]-|eyJ[A-Za-z0-9_-]{10,}\.|://[^/ ]*:[^@ ]*@|dcp_|pk_(live|test)_|BEGIN [A-Z ]*PRIVATE KEY|bearer[: ]+[a-z0-9._-]{8,}|(^|[^a-z0-9_-])([a-z0-9]+[_-])*(secret|passw(or)?d|pwd|token|key)[a-z_]*["'"'"']? *[=:] *["'"'"']?[A-Za-z0-9._/+-]{6,}|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[a-z]{2,}|\+[0-9][0-9 ().-]{8,}[0-9]|\(?[0-9]{3}\)?[ .-][0-9]{3}[ .-][0-9]{4}\b|[0-9]{3}-[0-9]{2}-[0-9]{4}|[0-9]{4}[ -][0-9]{4}[ -][0-9]{4}[ -][0-9]{4}'
+   name='<short task name>'
+   case "$name" in ""|-*|*[!A-Za-z0-9\ -]*) echo "bad task name, stop"; exit 1;; esac
+   d="${TMPDIR:-/tmp}/handoff-$(id -u)"
+   f="$d/$(printf %s "$name" | tr -c 'A-Za-z0-9' '-')-$(printf %s "$name" | cksum | cut -d' ' -f1).md"
+   [ -f "$f" ] && [ ! -L "$f" ] && [ -O "$f" ] || { echo "no handoff file at $f, stop"; exit 1; }
+   RX='(^|[^a-z])(sk|rk|pk)[-_](live|test|proj|ant)?[-_]?[a-z0-9_-]{8,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_|glpat-|npm_[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{20,}|SG\.[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16}|xox[baprs]-|eyJ[A-Za-z0-9_-]{10,}\.|://[^/ ]*:[^@ ]*@|dcp_|whsec_|ya29\.|1//0|shpat_|re_[A-Za-z0-9]{20,}|fc-[a-z0-9]{20,}|pplx-|gsk_|xai-|r8_|nvapi-|sbp_|vercel_blob_rw_|AGE-SECRET-KEY|ssh-(rsa|ed25519)|BEGIN [A-Z ]*PRIVATE KEY|bearer[: ]+[a-z0-9._-]{8,}|(^|[^a-z0-9_-])([a-z0-9]+[_-])*(api[_-]?key|apikey|secret|passw(or)?d|pwd|token|key)[a-z_]*["'"'"']? *[=:] *["'"'"']?[A-Za-z0-9._/+-]{6,}|(passw(or)?d|passphrase|pin|secret|token) (is|was) +[^ ]{6,}|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[a-z]{2,}|\+[0-9][0-9 ().-]{8,}[0-9]|\(?[0-9]{3}\)?[ .-][0-9]{3}[ .-][0-9]{4}\b|[0-9]{3}-[0-9]{2}-[0-9]{4}|[0-9]{4}[ -][0-9]{4}[ -][0-9]{4}[ -][0-9]{4}'
    hits="$(grep -nEi "$RX" "$f" | cut -d: -f1 | tr '\n' ' ')"
    size="$(wc -c < "$f" | tr -d ' ')"
-   if [ -n "$hits" ]; then echo "GATE FAIL, review lines: $hits"
-   elif [ "$size" -ge 100000 ]; then echo "GATE FAIL, $size bytes, trim it to pointers"
-   elif claude agents --json 2>/dev/null | grep -qF "$name"; then echo "GATE FAIL, an agent named $name exists"
+   perm="$(stat -c %a "$f" 2>/dev/null || stat -f %Lp "$f")"
+   agents="$(claude agents --json 2>/dev/null)" || agents=""
+   [ -n "$agents" ] || echo "note: cannot list agents, duplicate check skipped"
+   msg=""; rc=1
+   if [ -n "$hits" ]; then msg="review lines: $hits"
+   elif [ "$size" -lt 200 ]; then msg="file has $size bytes, it is empty or missing sections"
+   elif [ "$size" -ge 100000 ]; then msg="$size bytes, trim it to pointers"
+   elif [ "$perm" != 600 ]; then msg="file mode is $perm, expected 600"
+   elif printf %s "$agents" | grep -qF -- "\"$name\""; then msg="an agent named $name exists"
+   fi
+   if [ -n "$msg" ]; then echo "GATE FAIL, $msg"
    else
      out="$(claude --bg --name "$name" -- "$(cat "$f")" 2>&1)"; rc=$?
      echo "$out"; echo "launch rc=$rc"
      [ "$rc" -eq 0 ] && rm -f "$f"
    fi
+   [ "$rc" -eq 0 ]
    ```
 
    A hit means review that line: remove the value or point to where it lives,
    then rerun this step. Line numbers print, never the line, so a secret is
-   not echoed again. The size gate exists because Linux caps one argument near
-   128 KiB. On any failure report the failure, never a name. The file stays
-   after a failed launch, so a retry needs no rewrite.
+   not echoed again. The call ends non-zero on any gate failure or failed
+   launch, so read the exit code as well as the text. The size gate exists
+   because Linux caps one argument near 128 KiB. On any failure report the
+   failure, never a name. The file stays after a failed launch, so a retry
+   needs no rewrite. `claude agents --json` and the agent name being a quoted
+   string in its output are unverified against a real agent list here, which is
+   why a failed listing is reported and skipped, not silently trusted.
 
 8. **Confirm.** Tell the user the agent's name and the id `claude --bg`
    printed, and that they can watch it with `claude agents`. Nothing else.
@@ -88,6 +113,14 @@ read it with `ps` while the launch runs. The 0600 file mode does not cover
 that. Redaction is the only guard. A safer launch passes a one-line prompt
 ("Read <file> and continue") and keeps the content in the 0600 file; that
 departs from the literal `$(cat)` form, so use it only when the user asks.
+
+## Known gaps in the pattern gate
+
+The gate catches common token prefixes, URL credentials, private key headers,
+`key: value` pairs, emails, phone numbers, SSN and card shapes. It does not
+catch a street address, a secret in an unfamiliar vendor format, a bare
+high-entropy string, or prose such as "the password for the box is ...". That
+is why step 6 is a read-through and the grep is only the backstop.
 
 ## Handoff file shape
 
