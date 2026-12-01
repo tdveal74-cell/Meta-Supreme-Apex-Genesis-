@@ -3,7 +3,7 @@
 How to run Meta Supreme Apex Genesis as its owner.
 
 This is not the incident runbook. When something is broken, go to
-`docs/RUNBOOK.md` — it is written for whoever is on call, with the SQL and the
+`RUNBOOK.md` — it is written for whoever is on call, with the SQL and the
 escalation paths. This document is the other thing: what operating this system
 actually asks of you when it is working.
 
@@ -298,6 +298,6 @@ Run it yourself before this handles anything real:
 docker compose -f docker-compose.verify.yml up --abort-on-container-exit
 ```
 
-Then walk §2 of `docs/RUNBOOK.md` — the six-step smoke test. Step 4 is the one
+Then walk §2 of `RUNBOOK.md` — the six-step smoke test. Step 4 is the one
 that matters: confirm no memory row exists *before* you approve. If one does,
 stop and escalate.

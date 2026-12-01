@@ -1,6 +1,7 @@
 ---
 name: mpt-shorts
 description: Install, run or judge MoneyPrinterTurbo (harry0703/MoneyPrinterTurbo), the topic-to-video generator, held to the one flow that keeps inside YouTube's inauthentic content policy and the owned-voice rule. Not for TQO or NCO Forge Shorts, which Tee ruled on 2026-10-31 must carry his face. Load before installing it on any device, before entering any key into it, before rendering anything with it, or when someone shares a post about it. Compiled 2026-10-31 from a source audit of commit 27843a9 with every finding independently verified, a sandbox install, and renders through tools/mpt_shorts/render_short.py.
+disable-model-invocation: true
 ---
 
 # MoneyPrinterTurbo, tailored

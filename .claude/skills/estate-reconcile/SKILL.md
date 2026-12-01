@@ -146,7 +146,9 @@ It is what you actually went and found. Anything in it that is not pinned is a
 surface no record knows about, which is the exact shape of the 2026-09-12 miss.
 Enumerate: every Airtable base (`list_bases`, then every table schema, not a
 search for a base named after the lane), the Notion data sources, the Drive
-folder, the account level skills. Omit the key and completeness reports
+folder, the account level skills. Airtable is retired: Tee ruled on 2026-10-21,
+restated 2026-11-26, that the n8n data tables on the VPS are the store. Read
+Airtable for history only and never write to it. Omit the key and completeness reports
 UNVERIFIED, which is honest and fails `--strict`. Filling it from
 `VOCABULARIES` makes the check pass and proves nothing, which is worse than
 leaving it out.

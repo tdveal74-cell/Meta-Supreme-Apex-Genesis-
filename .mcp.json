@@ -4,10 +4,6 @@
       "type": "http",
       "url": "https://help.blotato.com/~gitbook/mcp"
     },
-    "graphify": {
-      "type": "http",
-      "url": "https://api.graphify.com/mcp"
-    },
     "videogen": {
       "type": "http",
       "url": "https://mcp.videogen.io/mcp"

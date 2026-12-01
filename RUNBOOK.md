@@ -3,7 +3,7 @@
 On-call reference for the Workflows feature (Phase 5). Assumes the package is
 deployed and `alembic upgrade head` has run.
 
-**If nothing is broken, you want `docs/OPERATING.md` instead** — the owner's
+**If nothing is broken, you want `OPERATING.md` instead** — the owner's
 guide to running the system day to day. This document is incident triage.
 
 Everything below is written against this repository's schema and settings but

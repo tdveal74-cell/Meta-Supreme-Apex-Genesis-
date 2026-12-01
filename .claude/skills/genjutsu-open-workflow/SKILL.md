@@ -1,6 +1,7 @@
 ---
 name: genjutsu-open-workflow
 description: Install, run or judge the Genjutsu Open Source Workflow (sirioberati/Genjustsu-Open-Source-Workflow, the TEIN persona-swap app that sends a depth or face-mesh video plus character references to Seedance through Enhancor). Load before entering any API key into it, before running it on footage of Tee or his wife, or when asked to set it up on a device. Compiled 2026-10-13 from a sandbox install at commit 40fd6615 and a read-only audit of every source file.
+disable-model-invocation: true
 ---
 
 # Genjutsu Open Source Workflow

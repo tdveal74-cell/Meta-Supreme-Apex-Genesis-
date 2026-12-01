@@ -22,7 +22,7 @@ Every council response includes `"simulated": true`.
 
 ## Full product
 
-Requires monorepo layout + Postgres. See `HANDOVER_FOR_CLAUDE.md`.
+Requires monorepo layout + Postgres. See `docs/archive/HANDOVER_FOR_CLAUDE.md`.
 
 ```bash
 make install && alembic upgrade head && make up && make test

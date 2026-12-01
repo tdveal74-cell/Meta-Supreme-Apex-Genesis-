@@ -225,8 +225,8 @@ def test_the_dead_airtable_base_is_recorded_as_dead():
     from services.devon import vault
 
     assert vault.AIRTABLE["dead_base"] == "appKIY47KvzBpZQOQ"
-    assert vault.AIRTABLE["live_base"] == "app28z7XnKzjfTXwc"
-    assert vault.AIRTABLE["live_base"] != vault.AIRTABLE["dead_base"]
+    assert vault.AIRTABLE["retired_airtable_base"] == "app28z7XnKzjfTXwc"
+    assert vault.AIRTABLE["retired_airtable_base"] != vault.AIRTABLE["dead_base"]
 
 
 def test_the_ten_hard_rules_are_carried():
@@ -398,7 +398,7 @@ def test_airtable_row_tables_match_the_executor_table_map() -> None:
 
     base = re.search(r"const BASE = '([^']+)';", body)
     assert base, "BASE not found in the executor source"
-    assert base.group(1) == vault.AIRTABLE["live_base"], "the executor writes to a base the vault does not name as live"
+    assert base.group(1) == vault.AIRTABLE["retired_airtable_base"], "the executor names a base the vault does not record"
 
     block = re.search(r"const TABLES = \{(.*?)\n\};", body, re.S)
     assert block, "TABLES map not found in the executor source"

@@ -197,6 +197,5 @@ The goal is a **durable platform**, not a demo.
 
 ## Related Documents
 
-- `docs/architecture/` — deeper subsystem designs
 - `CONTRIBUTING.md` — coding standards and workflow
 - `CHANGELOG.md` — version history

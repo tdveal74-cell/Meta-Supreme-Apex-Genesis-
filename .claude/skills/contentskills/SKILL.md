@@ -1,6 +1,7 @@
 ---
 name: contentskills
 description: Install, drive or judge ContentSkills (blotato/contentskills, AGPL-3.0), the free skill pack that turns a coding agent into a storyboard-first video editor for faceless videos and talking-head edits. Pinned to one commit and installed outside this repository. Load before running its setup, before any narration is made with it, before anything it makes goes toward a post, or when asked to edit a talking-head take "like the Blotato video".
+disable-model-invocation: true
 ---
 
 # ContentSkills

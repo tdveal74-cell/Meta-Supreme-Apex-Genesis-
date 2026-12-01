@@ -153,7 +153,7 @@ All MVP acceptance criteria from the original blueprint are now met.
 ## [0.1.0] — Phase 1: Foundation
 
 ### Added
-- Handover package for Claude / continuing engineers (`docs/HANDOVER_FOR_CLAUDE.md` + `docs/CLAUDE_PROJECT_BRIEF.md`)
+- Handover package for Claude / continuing engineers (`docs/archive/HANDOVER_FOR_CLAUDE.md` + `docs/archive/CLAUDE_PROJECT_BRIEF.md`)
 - Full AI Council agent registry (all 9 agents: Oracle, Analyst, Strategist, Architect, Engineer, Guardian, Creator, Librarian, Skeptic) with identity, mission, system instructions, capabilities, limitations, output format, and evaluation criteria
 - Executive Controller skeleton with intent analysis, agent selection, and synthesis contract
 - SQLAlchemy async models for User, Organization, OrganizationMember, Project
