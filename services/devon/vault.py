@@ -326,8 +326,11 @@ NOTION_DATABASES = {
 # Airtable
 # ---------------------------------------------------------------------------
 
+# Airtable was retired by Tee's ruling of 2026-10-21, restated 2026-12-01 ("Rename
+# it"). The base below is not live. The n8n data tables on the VPS (project
+# qbrcjkbIoorbwot6) are the store. The ids stay as history and for the executor pin.
 AIRTABLE = {
-    "live_base": "app28z7XnKzjfTXwc",
+    "retired_airtable_base": "app28z7XnKzjfTXwc",
     "dead_base": "appKIY47KvzBpZQOQ",
     "podcast_hq_base": "appa7WL221K1DhYnX",
     "tables": {
@@ -365,7 +368,7 @@ AIRTABLE = {
 # on every row and reads back before writing again: DEVON key holds the job's
 # idempotency key, DEVON job holds the intent id. Both were created on Inbox
 # Captures on 2026-09-06 (fldvp5UiTnGhRunAs, fldM2r96swSZsxH8x). The base is
-# AIRTABLE["live_base"]. Adding a table or a field is a deliberate act: create the
+# AIRTABLE["retired_airtable_base"]. Adding a table or a field is a deliberate act: create the
 # two stamp fields on the table first, then change this map and the executor in
 # the same change.
 AIRTABLE_ROW_TABLES = {
@@ -586,7 +589,7 @@ WEBHOOKS = {
     },
     "devon-airtable-row": {
         "job": "write one row into an allowlisted Airtable table for an AUTHORIZED job and advance it to EXECUTING",
-        "destination": "Airtable base AIRTABLE live_base, the tables AIRTABLE_ROW_TABLES names (Inbox Captures today)",
+        "destination": "Airtable base AIRTABLE retired_airtable_base (retired by Tee's ruling of 2026-10-21, the n8n data tables are the store), the tables AIRTABLE_ROW_TABLES names (Inbox Captures today)",
         "workflow": "glEO2xa4IZmHDbkg",
         "auth": "header x-devon-key",
         "open_ruling": (

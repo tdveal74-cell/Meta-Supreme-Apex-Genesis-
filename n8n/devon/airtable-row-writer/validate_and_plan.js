@@ -7,7 +7,7 @@
 // a genuine fault still throws and the shared Error Alarm fires.
 // Contract: SYS_DATA_job-envelope-schema_v1_2026-08-23.
 // TABLES mirrors AIRTABLE_ROW_TABLES in services/devon/vault.py and BASE mirrors
-// AIRTABLE.live_base there. Two copies on purpose, n8n cannot import the vault:
+// AIRTABLE.retired_airtable_base there. Two copies on purpose, n8n cannot import the vault:
 // change both or neither; test_devon_integrity pins them together.
 //
 // Why a structural payload and not a keyword. The Drive Draft Writer is chosen
