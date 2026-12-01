@@ -84,4 +84,4 @@ silently pass a broken run: `pytest ... | tail` reports tail's exit code, and
 is not one.
 
 Small PRs on the designated branch, draft first, full local validation before
-every push. Merge only with Tee's explicit authorization.
+every push. Merge approval is standing (Tee, 2026-10-11): a session merges a PR it opened on its designated branch once every GitHub Actions check on the head commit has passed, with no conflict and no review thread waiting. A Vercel preview status is not one of those checks.
