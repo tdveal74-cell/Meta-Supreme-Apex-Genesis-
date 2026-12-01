@@ -1,5 +1,5 @@
 {
-  "model": "claude-fable-5-1",
+  "model": "claude-fable-5-2",
   "ultracode": true,
   "worktree": {
     "baseRef": "head"
@@ -79,7 +79,6 @@
   },
   "enabledMcpjsonServers": [
     "blotato-help",
-    "graphify",
     "videogen",
     "videogen-docs"
   ],

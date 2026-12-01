@@ -110,7 +110,7 @@ NAMED_SERVERS = (
     # server (plugin_runpod_runpod), a direct "runpod" registration and a
     # claude.ai connector name. Reads such as list-pods and get-pod still pass.
     "runpod",
-    # Graphify, the code graph server registered in .mcp.json. Ruled by Tee
+    # Graphify, the code graph server (the claude.ai connector since 2026-12-01). Ruled by Tee
     # 2026-10-17, the day it was added: only its non-read tools need a human
     # signal. Its reads are listed by name in GRAPHIFY_READS below.
     "graphify",
@@ -130,7 +130,8 @@ NAMED_SERVERS = (
     # Its reads all begin get_ or list_ (get_me, get_workflow_run, list_files,
     # list_tts_voices and the four get_*_guidance tools) and pass under
     # READ_VERB. The substring also covers the read only docs server registered
-    # beside it as videogen-docs, whose one tool, searchDocs, is a read.
+    # beside it as videogen-docs, whose four tools are all documentation reads,
+    # listed by name in SERVER_READS below.
     "videogen",
 )
 # Graphify's read tools, by exact name, read from the live connector on
@@ -156,7 +157,18 @@ GRAPHIFY_READS = frozenset({
 SERVER_READS = {
     "graphify": GRAPHIFY_READS,
     "blotato-help": frozenset({"askQuestion"}),
+    # The videogen-docs server has four tools, askDocs, fetchPage, keywordSearch
+    # and searchDocs, all documentation reads. READ_VERB saw only two of them.
+    # Ruled by Tee on a card, 2026-12-01.
+    "videogen-docs": frozenset({"askDocs", "fetchPage", "keywordSearch", "searchDocs"}),
 }
+# File and process reads on Remote Desktop Commander, which runs as root on the
+# VPS and so can read any secret on it. Ruled by Tee on a card, 2026-12-01,
+# "Gate the file reads": these three need a human signal. Its other reads
+# (list_directory, get_config, get_file_info and the rest) stay ungated.
+DESKTOP_COMMANDER_GATED_READS = frozenset({
+    "read_file", "read_multiple_files", "read_process_output",
+})
 # Connectors that arrive under a UUID instead of a name, mapped to the name the
 # rules above use. Ruled by Tee 2026-10-22 on a card, after this cloud session
 # found Graphify registered as 89245824-... and its writes ungated, because no
@@ -1068,6 +1080,8 @@ def classify(tool_name, tool_input, cwd="", now=None, shape_only=False):
     if suffix == "send_message" and RAKAZO in server:
         return suffix, True
     if HOSTINGER_WRITE.match(suffix):
+        return suffix, True
+    if "desktop_commander" in server and suffix in DESKTOP_COMMANDER_GATED_READS:
         return suffix, True
     if any(_is_server(server, name) and suffix in reads
            for name, reads in SERVER_READS.items()):

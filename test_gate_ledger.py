@@ -759,13 +759,24 @@ def test_remote_desktop_commander_writes_are_gated(tool):
 
 @pytest.mark.parametrize("tool", [
     "mcp__Remote_Desktop_Commander__list_devices",
-    "mcp__Remote_Desktop_Commander__read_file",
-    "mcp__Remote_Desktop_Commander__read_process_output",
     "mcp__Remote_Desktop_Commander__list_directory",
     "mcp__Remote_Desktop_Commander__get_file_info",
+    "mcp__Remote_Desktop_Commander__get_config",
+    "mcp__claude_ai_Remote_Desktop_Commander__list_directory",
 ])
 def test_remote_desktop_commander_reads_pass_without_a_signal(tool):
     assert gate.classify(tool, {}) == (None, False), tool
+
+
+# Ruled by Tee 2026-12-01, "Gate the file reads": the three reads that can
+# return a file's or a process's content need a human signal.
+@pytest.mark.parametrize("server", [
+    "Remote_Desktop_Commander", "claude_ai_Remote_Desktop_Commander", "desktop_commander",
+])
+@pytest.mark.parametrize("verb", ["read_file", "read_multiple_files", "read_process_output"])
+def test_remote_desktop_commander_file_reads_are_gated(server, verb):
+    cls, gated = gate.classify(f"mcp__{server}__{verb}", {})
+    assert cls == verb and gated, (server, verb)
 
 
 def test_the_local_desktop_commander_plugin_is_not_the_vps():
@@ -922,11 +933,12 @@ def test_videogen_reads_pass_without_a_signal(server, verb):
 
 
 def test_the_videogen_docs_server_read_passes_and_its_writes_would_not():
-    # The read only docs server registered beside it has one tool, searchDocs,
-    # read from the live server on 2026-11-26. The substring that names
-    # VideoGen also reaches this server, so a write verb it grew later is
-    # caught.
-    assert gate.classify("mcp__videogen-docs__searchDocs", {"query": "x"}) == (None, False)
+    # The read only docs server registered beside it has four tools, askDocs,
+    # fetchPage, keywordSearch and searchDocs, all documentation reads (ruled
+    # by Tee 2026-12-01). The substring that names VideoGen also reaches this
+    # server, so a write verb it grew later is caught.
+    for verb in ("askDocs", "fetchPage", "keywordSearch", "searchDocs"):
+        assert gate.classify(f"mcp__videogen-docs__{verb}", {"query": "x"}) == (None, False), verb
     cls, gated = gate.classify("mcp__videogen-docs__frobnicate", {})
     assert cls == "frobnicate" and gated
 
