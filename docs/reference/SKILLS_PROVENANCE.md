@@ -53,6 +53,10 @@ same day because it cannot carry Tee's face; the face-on Shorts format is
 is copied in, so none carries an `UPSTREAM.md`, and each one's provenance lives in its
 SKILL.md.
 
+Added 2026-12-01: `bg-handoff` (hands a heavy session to a fresh background agent through
+a redacted handoff file and `claude --bg`; manual only, ours, not vendored). That makes
+twenty-six skills, nineteen ours, five manual only. CLAUDE.md carries the live count.
+
 This paragraph said six and five until 2026-09-12, when a session counted the
 directory instead of the sentence. `shadow-we-share-brand` had been committed
 since `962f104` and was named nowhere. Do not edit these two numbers by hand:
