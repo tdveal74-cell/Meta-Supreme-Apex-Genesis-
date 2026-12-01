@@ -49,6 +49,18 @@ Each of these was checked by a second agent that was not given the first one's r
 4. Still Tee's by hand: foreign account plugins, broken and unused connectors, connector trimming on tuned tasks, the profile corrections, and 17 cloud sessions waiting on him.
 5. None of the three rewritten tasks carries the n8n VPS connector, and no tool here can add it.
 
+## Update, 2026-12-01 about 14:35 UTC
+
+Railway. Tee paid the Railway bill. A fresh deployment of main (326faa9, PR #501) then succeeded on all three services: api 58d48fb3 at 11:26 UTC, scheduler-cron 087a80de at 11:30 UTC, presence 84935292 at 11:25 UTC. The api health endpoint answered 200 at 11:33 UTC; it reports no commit, so the commit rests on Railway's deployment records. Railway had also created its own automatic deployment rows for the PR #501 push at 11:20:58 UTC, the first for any push that day. The expired trial fits as the cause of the missed builds; it is not proven. Open item 1 above is closed.
+
+First runs of the live V5 version. Three scheduled runs read, none touched a node changed that day:
+
+1. 10514, Daily 6am Script Writer, 11:20 UTC: error at Write Script (Gemini), HTTP 503 "model is currently experiencing high demand", after the node's five retries. The request body is byte identical to the previous day's failed run 10291 on the same row (row 3, "Your Commander Is Wrong. What Do You Do?"). A provider refusal, not the repoint. The script writer lane was already on data tables before that day.
+2. 10525, NCO Tuesday Promote, 12:30 UTC: success, ended at Get Oldest Released Script with no row, the same as the previous Tuesday's run 9231.
+3. 10537, Repurpose, 14:00 UTC: success, ended at Repurpose: Due Slots with no row, the same as 10313.
+
+So none of the 34 nodes added or changed that day has run yet. Unverified item 1 above stands, and the first runs that exercise them are the analytics lane on 2026-12-02 at 10:00 UTC, a Gumroad sale, and the publish and repurpose lanes once a row is due.
+
 ## DEVON RECEIPT
 
 TOKEN: dcp_claude_f18d1fd0d3e6a354456d28bfbbe62973b702de8f
@@ -58,5 +70,5 @@ ARTIFACT: docs/devon/SYS_OPS_claude-detox-audit-applied_v1_2026-12-01-1057.md
 DATE: 2026-12-01
 DECISIONS: Tee ruled on cards: repoint V5 off Airtable and publish; guard idea filing then publish the analytics fix; delete both duplicate artifacts; deploy main to all three Railway services (refused by Railway).
 FINDINGS: Analytics lane dead at Extract Video IDs with three breaks; Railway built none of three merges; Railway reports an expired trial.
-OPEN: First live run of V5 (11:20 UTC today); no rollback for the repoint; Railway billing; three analytics lane rulings; manual account cleanup.
-STATUS: applied and read back; no run of the live V5 version yet; Railway behind main
+OPEN: First run of the 34 changed V5 nodes; no rollback for the repoint; script writer row 3 failing on a Gemini 503 two days running; three analytics lane rulings; manual account cleanup.
+STATUS: applied and read back; Railway on main since 11:30 UTC; changed V5 nodes not yet run
