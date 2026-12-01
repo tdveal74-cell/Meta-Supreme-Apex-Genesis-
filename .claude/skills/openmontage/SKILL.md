@@ -1,6 +1,7 @@
 ---
 name: openmontage
 description: Install, drive or judge OpenMontage (calesthio/OpenMontage, AGPL-3.0), an agent-driven video production system on Remotion and HyperFrames. A fresh session does not have it; run scripts/install.sh first, about two minutes. Load before running any of its pipelines, before any key goes into its .env, before it touches Tee's voice or face, or when asked to make a video "like this one" with it.
+disable-model-invocation: true
 ---
 
 # OpenMontage
