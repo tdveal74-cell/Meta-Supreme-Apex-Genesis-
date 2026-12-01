@@ -27,8 +27,10 @@ The api job also ends with `ruff check .`, so lint failures surface there rather
 than as a job of their own.
 Reproduce all of them locally before any push; one validated push beats three
 speculative ones. The full suite alone is not parity: the standalone job runs
-with NO `PYTHONPATH` and no database, so an import that only resolves under the
-test path passes locally and fails there.
+with no database, and `ci.yml` sets `PYTHONPATH` in its top level `env:` block,
+which applies to every job. Running standalone locally with `PYTHONPATH` unset
+is therefore stricter than CI, not equal to it, and catches an import CI would
+let through.
 
 **A SIXTH job, in its own workflow file, is easy to miss because it usually does not run.**
 `.github/workflows/web-ci.yml` runs `Next.js typecheck + build` and is path
@@ -56,13 +58,12 @@ export PYTHONPATH=$PWD:$PWD/apps/api
 export DATABASE_URL=postgresql+asyncpg://postgres:postgres@localhost:5432/meta_supreme
 export TEST_DATABASE_URL=postgresql+asyncpg://postgres:postgres@localhost:5432/meta_supreme_test
 
-# 1. standalone, exactly as CI runs it: no PYTHONPATH, no database
+# 1. standalone, stricter than CI: no PYTHONPATH, no database
+#    Copy the test file list from the standalone step of .github/workflows/ci.yml
+#    (and from CLAUDE.md "Reproducing CI"); do not keep a list here, it drifts.
 env -u PYTHONPATH -u DATABASE_URL -u TEST_DATABASE_URL python -c "import standalone_api"
 env -u PYTHONPATH -u DATABASE_URL -u TEST_DATABASE_URL python -m pytest -q \
-  test_billing.py test_definition.py test_providers.py test_schedule.py \
-  test_workflow_engine.py test_devon_hermes_expansion.py \
-  test_devon_hermes_durable_followon.py test_devon_learning_loop.py \
-  test_devon_operating_layer.py test_devon_editforge_execution.py
+  <test files copied from the ci.yml standalone step>
 
 # 2. container contract (the import check, without building the image)
 env -u PYTHONPATH DEFAULT_AI_PROVIDER=mock python -c "from app.main import app; \
