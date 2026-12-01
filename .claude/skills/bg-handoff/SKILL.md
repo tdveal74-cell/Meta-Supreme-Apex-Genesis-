@@ -20,16 +20,19 @@ the summary. Deliver one handoff file, one background agent running, its name.
    everything below to the answer. If they do not know yet, write a general
    state handoff and say so in its first line.
 
-2. **Create the file first.** Every later step needs `$f` to exist:
+2. **Create the file first.** Each Bash call is a fresh shell, so nothing but
+   the file path carries over. Derive the path from the task name so every later
+   step can bind the same `f` again:
 
    ```bash
-   command -v claude >/dev/null || { echo "claude CLI not found"; exit 1; }
-   f="$(mktemp "${TMPDIR:-/tmp}/handoff-XXXXXX.md")"   # mode 0600
-   trap 'rm -f "$f"' EXIT                               # drop it when the shell ends
+   command -v claude >/dev/null || { echo "claude CLI not found, stop"; false; }
+   name="<short task name>"
+   f="${TMPDIR:-/tmp}/handoff-$(printf %s "$name" | tr -c 'A-Za-z0-9' '-').md"
+   (umask 077; : > "$f"); ls -l "$f"        # must show -rw-------
    ```
 
    If `claude` is missing, stop and tell the user. Do not do the work here
-   instead.
+   instead. No cleanup trap: the file must survive until the launch has worked.
 
 3. **State.** Write into `$f` four things: the goal, what is done, what was
    ruled out and why, what is next. Keep rulings with their date and who made
@@ -44,38 +47,38 @@ the summary. Deliver one handoff file, one background agent running, its name.
    the next agent should call, and when. Name only skills that exist in this
    repository or the session's skill list.
 
-6. **Redact, twice.** First read `$f` yourself and strip API keys, passwords,
-   tokens, capture tokens, emails, phone numbers and other personal details.
-   Then run the pattern check as a gate:
+6. **Redact by reading.** Read `$f` yourself and strip API keys, passwords,
+   tokens, capture tokens, emails, phone numbers, addresses and other personal
+   details. Replace each with a pointer to where the value lives. The pattern
+   gate in step 7 is a backstop with known gaps (below), so this read comes
+   first and counts as the first of the two passes.
+
+7. **Gate and launch, in one call.** The launch only runs if both gates pass,
+   so a skipped check cannot reach it. Rebind `name` and `f` as in step 2:
 
    ```bash
-   RX='(^|[^a-z])sk-[a-z0-9_-]{8,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-|eyJ[A-Za-z0-9_-]{10,}\.|://[^/ ]*:[^@ ]*@|dcp_|pk_(live|test)_|bearer +[a-z0-9._-]{8,}|(api[_-]?key|secret|passw(or)?d|pwd|token|x-[a-z]+-key|key)[=:] *[A-Za-z0-9._/+-]{6,}|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[a-z]{2,}|\+?[0-9][0-9 ().-]{8,}[0-9]'
-   if grep -nEi "$RX" "$f"; then echo "REVIEW the lines above, fix them, rerun"; exit 1; fi
+   name="<short task name>"
+   f="${TMPDIR:-/tmp}/handoff-$(printf %s "$name" | tr -c 'A-Za-z0-9' '-').md"
+   RX='(^|[^a-z])sk[-_][a-z0-9_-]{8,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_|glpat-|npm_[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{20,}|SG\.[A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16}|xox[baprs]-|eyJ[A-Za-z0-9_-]{10,}\.|://[^/ ]*:[^@ ]*@|dcp_|pk_(live|test)_|BEGIN [A-Z ]*PRIVATE KEY|bearer[: ]+[a-z0-9._-]{8,}|(^|[^a-z0-9_-])([a-z0-9]+[_-])*(secret|passw(or)?d|pwd|token|key)[a-z_]*["'"'"']? *[=:] *["'"'"']?[A-Za-z0-9._/+-]{6,}|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[a-z]{2,}|\+[0-9][0-9 ().-]{8,}[0-9]|\(?[0-9]{3}\)?[ .-][0-9]{3}[ .-][0-9]{4}\b|[0-9]{3}-[0-9]{2}-[0-9]{4}|[0-9]{4}[ -][0-9]{4}[ -][0-9]{4}[ -][0-9]{4}'
+   hits="$(grep -nEi "$RX" "$f" | cut -d: -f1 | tr '\n' ' ')"
+   size="$(wc -c < "$f" | tr -d ' ')"
+   if [ -n "$hits" ]; then echo "GATE FAIL, review lines: $hits"
+   elif [ "$size" -ge 100000 ]; then echo "GATE FAIL, $size bytes, trim it to pointers"
+   elif claude agents --json 2>/dev/null | grep -qF "$name"; then echo "GATE FAIL, an agent named $name exists"
+   else
+     out="$(claude --bg --name "$name" -- "$(cat "$f")" 2>&1)"; rc=$?
+     echo "$out"; echo "launch rc=$rc"
+     [ "$rc" -eq 0 ] && rm -f "$f"
+   fi
    ```
 
-   A hit means review that line: remove the value or replace it with a pointer
-   to where it lives. Ordinary words such as "tokenizer" do not hit. The grep
-   is a backstop, not proof of a clean file, so the read-through comes first.
+   A hit means review that line: remove the value or point to where it lives,
+   then rerun this step. Line numbers print, never the line, so a secret is
+   not echoed again. The size gate exists because Linux caps one argument near
+   128 KiB. On any failure report the failure, never a name. The file stays
+   after a failed launch, so a retry needs no rewrite.
 
-7. **Size.** The launch passes the whole file as one argument, and Linux caps
-   one argument near 128 KiB:
-
-   ```bash
-   [ "$(wc -c < "$f")" -lt 100000 ] || { echo "handoff too large, trim it to pointers"; exit 1; }
-   ```
-
-8. **Launch.** Give it a short descriptive name so it can be found in
-   `claude agents`. Capture the output and the exit code:
-
-   ```bash
-   out="$(claude --bg --name "<short task name>" -- "$(cat "$f")" 2>&1)"; rc=$?
-   echo "$out"; [ "$rc" -eq 0 ] || { echo "launch failed, rc=$rc"; exit 1; }
-   ```
-
-   Check `claude agents` for the same name first so a second run does not
-   start a duplicate. On any failure report the failure, never a name.
-
-9. **Confirm.** Tell the user the agent's name and the id `claude --bg`
+8. **Confirm.** Tell the user the agent's name and the id `claude --bg`
    printed, and that they can watch it with `claude agents`. Nothing else.
 
 ## Known limit
