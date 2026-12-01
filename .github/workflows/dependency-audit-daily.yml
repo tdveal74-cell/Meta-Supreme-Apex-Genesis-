@@ -35,7 +35,7 @@ name: Dependency audit daily
 # before bumping a pin.
 #
 # A NEW SCHEDULE DOES NOT FIRE AT ITS FIRST SLOTS. Measured twice on the two
-# watchdogs (5h06m and 6h03m to the first scheduled run, see CLAUDE.md). Use
+# watchdogs (5h06m and 6h03m to the first scheduled run, see docs/reference/CI_AND_ESTATE_HISTORY.md). Use
 # workflow_dispatch to prove the job before the schedule has fired.
 
 on:

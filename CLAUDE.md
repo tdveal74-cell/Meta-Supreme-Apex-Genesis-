@@ -177,7 +177,8 @@ Rules these produced, each with its story in the history file:
   workflows a session can name. The estate sends all alerts on one SMTP
   credential, so one dead password silences every lane. Prove a mail credential
   by running the Heartbeat and reading `emailed` in `devon_heartbeat_log`, not
-  from a credential dialog.
+  from a credential dialog. A claim about a whole channel is checked against
+  the whole channel (the mailbox is one search), not one lane's clock.
 - A manual run of a rate limited lane spends the window you meant to watch it
   in, and proves the send path, not the schedule. Work out its clock first.
 - A node that swallows a failure and then writes is worse than one that throws.
@@ -369,7 +370,10 @@ card and retry. Do not rephrase the call to get past it.
   non-local host; `gh workflow run`, `gh api` writes, `gh release`, `gh repo`,
   `gh secret`, `gh variable`, `gh run rerun`; and a force, delete or mirror
   push except `--force-with-lease` to a `claude/` branch. `GATED_SUFFIXES` and
-  `READ_VERB` in the hook are authoritative. Since PR #498 (merged as d6cad32)
+  `READ_VERB` in the hook are authoritative, and moving a tool in or out of
+  them is a commit and a ruling. Deliberately not gated: the daily `gh pr` and
+  `gh issue` flow, Drive create and update, and GitHub pull request and comment
+  calls. Since PR #498 (merged as d6cad32)
   Remote Desktop Commander `read_file`, `read_multiple_files` and
   `read_process_output` are gated, and videogen-docs `askDocs` and
   `keywordSearch` are reads.
@@ -402,7 +406,10 @@ card and retry. Do not rephrase the call to get past it.
   403, file the receipt through the Notion Thread Log and tell Tee.
 
 The full gated list, the reflection row fields, the subagent measurements and
-the unverified edges are in `docs/reference/GATE_LEDGER_DETAIL.md`.
+the unverified edges are in `docs/reference/GATE_LEDGER_DETAIL.md`, with the
+UUID connector and Rakazo `send_message` matching, the WaveSpeed
+`estimate_only` exception and the rule that an unwritable ledger does not
+refuse a call.
 
 ## MCP servers in .mcp.json
 
@@ -449,7 +456,10 @@ proves nothing; the evidence that Jev decided anything is the ledger
 the agent proxy adds the key for `api.typesafe.ai`. What leaves the machine is
 an outline of tool names, flag names, paths and field names, never a value.
 The reader model, outline rules and review rounds are in
-`docs/reference/JEV_ROUTER.md`.
+`docs/reference/JEV_ROUTER.md`. Read it before editing the reader or the
+outline: its tests run each reader case with the value installed and not
+installed, and on a machine with no proxy the request leaves with no key and
+gets 401.
 
 ## The receipt on a status doc
 
@@ -506,7 +516,7 @@ script.
 | verify | `verifier` | never in the main checkout | own worktree |
 
 A `scanner` cannot reach a connector: its tools are Read, Grep and Glob. A read
-of n8n, Drive, Airtable or any other connector is the main session's or a
+of n8n, Drive, Railway or any other connector is the main session's or a
 `general-purpose` agent's (found 2026-10-31, when 25 scanners returned 25
 failed live reads).
 
@@ -548,7 +558,8 @@ guessing. Report what each round changed and what it measured, give the next
 hypothesis, and put the decision to Tee on a card. On a pull request this
 session owns, stopping still means one comment on the PR naming the failing
 check and why it is not fixed yet, never silence. The cap of three revision
-cycles in the `agent-output-gauntlet` skill still holds beside this rule, and
+cycles in the `agent-output-gauntlet` skill (an account skill, not in this
+repository) still holds beside this rule, and
 whichever is reached first ends the loop.
 
 ## Skills in this repository
@@ -571,10 +582,13 @@ upstream (for the ArtCraft three, to the source copy on Tee's VPS),
 `test_vendored_skills.py` checks each against `MANIFEST.sha256`, and the skill's
 `UPSTREAM.md` is read before syncing or running it. Do not also install a
 plugin copy of a vendored skill. Three safety lines: `hypit` is Apache 2.0 plus
-conditions, not MIT, and needs a commercial licence for hosted or sold use;
+conditions, not MIT, and needs a commercial licence for hosted or sold use, and installing
+`@hypit/hypit` or connecting paid providers is Tee's to approve;
 never take the `watch` API key pasted in chat, because the gate ledger reads
 every transcript; the EffectCraft and FilmCraft control channels carry no
 authentication and the PhotoCraft one takes a token that never goes into chat.
+Do not add `nateherk-design` to the pinned marketplace: it would load
+`scroll-craft` twice.
 
 The two numbers in the first sentence are pinned by
 `test_estate_reconcile.py::test_the_skill_inventory_is_counted_from_the_directory`.
