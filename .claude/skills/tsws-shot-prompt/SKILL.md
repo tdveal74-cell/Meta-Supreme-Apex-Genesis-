@@ -26,6 +26,14 @@ For SH020, SH070, SH100 and SH150 also load `tsws-repair-workflows` (repair hist
 - **Licence and consent items stay open until signed:** the AI disclosure per manifest and the D9-A addenda for generated motion of the leads' likeness. No impersonation without consent.
 - **Do not reuse an earlier test frame** without checking it against the current mask ruling.
 - **Say what you did not verify.** For a shot other than the chained street shots, say which method steps apply and why the rest do not. `references/failures_and_unverified.md` lists what has never been verified.
+- A change of motion route is a new card. On a Cinema Studio hand-off, first ask
+  on a card whether the same run on the model page would do.
+- The gate ledger refuses every WaveSpeed tool that is not a read; do not work
+  around it.
+- Read the pod's `/object_info` before trusting a node name.
+- The briefcase stays in the case carrier's right hand, mandatory in SH100, and
+  the mask canon for before and from the fall is checked on every still
+  (`references/checking_a_still.md`).
 
 ## Procedure
 

@@ -62,6 +62,16 @@ the question before answering it.
 - Never push an empty commit, redeploy, or retry to clear a Vercel "Account is
   blocked"; only a human on the Vercel account clears it.
 - A healthy looking presence `/health` is not proof that audio works.
+- For presence, check which commit the service is actually running before
+  concluding anything.
+- Do not read a Vercel preview skip as evidence about what production serves.
+- Do not read a skipped or cancelled build as a broken rule, two projects
+  disagreeing as one of them being wrong, or one push's outcome as a prediction
+  of the next. An ignored build is recorded as CANCELED: do not report it as a
+  problem and do not try to force the build.
+- To test whether a build runs, use a real commit, never an empty one.
+- Count the Vercel projects before diagnosing a refusal: the daily cap is
+  account wide.
 
 ## The five surfaces
 
