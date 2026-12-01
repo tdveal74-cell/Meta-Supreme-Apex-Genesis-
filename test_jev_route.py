@@ -888,7 +888,7 @@ def test_the_shipped_numbers_are_the_ones_claude_md_states():
     assert (jev.MAX_PATH_DIRS, jev.LOOKUP_BUDGET_S, jev.RESERVE_S) == (128, 1.0, 0.6)
     assert (jev.MAX_STDIN, jev.TAIL_BYTES, jev.MAX_STATS) == (8 * 1024 * 1024, 256 * 1024, 64)
     assert (jev.MAX_FIELDS, jev.MAX_FIELD_LEN, jev.MAX_DIGITS, jev.MAX_FANOUT) == (60, 30, 4, 200)
-    section = (ROOT / "CLAUDE.md").read_text().split("## The Jev router")[1].split("\n## ")[0]
+    section = (ROOT / "docs" / "reference" / "JEV_ROUTER.md").read_text().split("## The Jev router")[1].split("\n## ")[0]
     flat = " ".join(section.split())
     for stated in ("probability of 0.8", "2.5 seconds", "2,000 characters", "200 characters", "64 KiB",
                    "three failed requests", "ten minutes", "`ENFORCE = False`", "`SEND = True`",
@@ -3133,7 +3133,7 @@ def test_the_pinned_bash_words_are_the_ones_the_docs_state():
             "!"} <= set(jev.BASH_RESERVED)
     assert jev.OPENERS | jev.CLOSERS | jev.HEADERS | jev.UNMODELLED | {"case", "[[", "time"} <= jev.BASH_WORDS
     assert not set(jev.WRAPPERS) - {"time", "exec", "command", "builtin"} & jev.BASH_WORDS
-    section = " ".join((ROOT / "CLAUDE.md").read_text().split("## The Jev router")[1].split("\n## ")[0].split())
+    section = " ".join((ROOT / "docs" / "reference" / "JEV_ROUTER.md").read_text().split("## The Jev router")[1].split("\n## ")[0].split())
     for stated in ("5.2.21(1)-release", "2026-10-28", "Known commands only", "Top-level only"):
         assert stated in section, stated
 
@@ -4010,7 +4010,7 @@ def test_the_syntax_next_to_the_round_7_stops_that_does_run_a_redirect_is_still_
 
 
 def test_the_docs_name_each_stop_of_round_7():
-    flat = " ".join((ROOT / "CLAUDE.md").read_text().split("## The Jev router")[1].split("\n## ")[0].split())
+    flat = " ".join((ROOT / "docs" / "reference" / "JEV_ROUTER.md").read_text().split("## The Jev router")[1].split("\n## ")[0].split())
     for stated in ("an element of an array literal with a `[` whose subscript does not close the same way",
                    "text glued to the `)` that ends an array literal",
                    "Round 7, against `ecc10b0`",
@@ -4019,7 +4019,7 @@ def test_the_docs_name_each_stop_of_round_7():
 
 
 def test_the_docs_name_each_stop_of_round_6():
-    flat = " ".join((ROOT / "CLAUDE.md").read_text().split("## The Jev router")[1].split("\n## ")[0].split())
+    flat = " ".join((ROOT / "docs" / "reference" / "JEV_ROUTER.md").read_text().split("## The Jev router")[1].split("\n## ")[0].split())
     for stated in ("A `$` followed by one inside double quotes ends the read",
                    "found with the continuations taken out",
                    "The `]]` is the first one that is a word by itself",
@@ -4034,7 +4034,7 @@ def test_the_docs_name_each_stop_of_round_6():
 
 
 def test_the_docs_name_each_stop_of_round_5_and_no_longer_claim_the_gate_covers_a_redirect_target():
-    flat = " ".join((ROOT / "CLAUDE.md").read_text().split("## The Jev router")[1].split("\n## ")[0].split())
+    flat = " ".join((ROOT / "docs" / "reference" / "JEV_ROUTER.md").read_text().split("## The Jev router")[1].split("\n## ")[0].split())
     for stated in ("a here-document delimiter that runs into `<(` or `>(`",
                    "inside backticks a comment, a backslash in an ANSI-C string and a here-document line that ends "
                    "in a backslash",

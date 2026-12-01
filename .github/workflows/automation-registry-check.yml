@@ -26,7 +26,7 @@ name: Automation registry check
 # the owner; there is deliberately no SMTP here.
 #
 # A new schedule does not fire at its first slots (measured twice, see
-# CLAUDE.md). Use workflow_dispatch to prove the script before then.
+# docs/reference/CI_AND_ESTATE_HISTORY.md). Use workflow_dispatch to prove the script before then.
 #
 # The diff is unit tested offline in test_automation_registry.py in the
 # standalone job of ci.yml. Those tests prove nothing about the key or the host.

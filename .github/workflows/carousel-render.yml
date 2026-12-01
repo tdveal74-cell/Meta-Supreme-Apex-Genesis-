@@ -19,7 +19,7 @@ name: Carousels for review
 #
 # It runs at 12:13Z, after the 10:20Z script pass and the 11:00Z promote pass
 # that writes the packaging. A schedule only workflow is often late and skips
-# its first slots (see CLAUDE.md), so use workflow_dispatch to prove it.
+# its first slots (see docs/reference/CI_AND_ESTATE_HISTORY.md), so use workflow_dispatch to prove it.
 #
 # The rules themselves are unit tested by tools/carousel/carousel.test.mjs in
 # the standalone job of ci.yml, with no browser and no network.

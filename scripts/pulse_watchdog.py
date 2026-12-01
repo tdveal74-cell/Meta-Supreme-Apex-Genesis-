@@ -117,8 +117,8 @@ HEARTBEAT_TABLE_ID = "RuPMZKXkqcbuHRKa"
 HEARTBEAT_WORKFLOW_ID = "EEDrp2jLlw2Ssd5b"
 
 #: How many errored executions to pull ESTATE WIDE, newest first. Not a list of
-#: lanes: a hand written list is what went wrong here. CLAUDE.md records SIXTEEN
-#: workflows sending across TWENTY emailSend nodes on one credential, measured
+#: lanes: a hand written list is what went wrong here.
+#: docs/reference/CI_AND_ESTATE_HISTORY.md records SIXTEEN workflows sending across TWENTY emailSend nodes on one credential, measured
 #: on 2026-09-22 after this file's first version watched three of them and
 #: called that an estate count. Asking the instance for its own failures needs
 #: no list and picks up a workflow added tomorrow.
