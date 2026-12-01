@@ -20,47 +20,71 @@ the summary. Deliver one handoff file, one background agent running, its name.
    everything below to the answer. If they do not know yet, write a general
    state handoff and say so in its first line.
 
-2. **State.** Write down four things: the goal, what is done, what was ruled
-   out and why, what is next. Keep rulings with their date and who made them.
+2. **Create the file first.** Every later step needs `$f` to exist:
 
-3. **Pointers.** List every file, commit, issue, PR and doc the next agent
+   ```bash
+   command -v claude >/dev/null || { echo "claude CLI not found"; exit 1; }
+   f="$(mktemp "${TMPDIR:-/tmp}/handoff-XXXXXX.md")"   # mode 0600
+   trap 'rm -f "$f"' EXIT                               # drop it when the shell ends
+   ```
+
+   If `claude` is missing, stop and tell the user. Do not do the work here
+   instead.
+
+3. **State.** Write into `$f` four things: the goal, what is done, what was
+   ruled out and why, what is next. Keep rulings with their date and who made
+   them.
+
+4. **Pointers.** List every file, commit, issue, PR and doc the next agent
    needs, as paths or URLs. Do not copy what already lives in specs, plans,
    issues, commits or diffs. Link it. Check that each path exists before
    listing it.
 
-4. **Suggested skills.** Add a "suggested skills" section naming which skills
+5. **Suggested skills.** Add a "suggested skills" section naming which skills
    the next agent should call, and when. Name only skills that exist in this
    repository or the session's skill list.
 
-5. **Redact, twice.** Strip API keys, passwords, tokens, capture tokens,
-   emails, phone numbers and other personal details. Read the finished file
-   once for secrets, then run a pattern check before launching:
+6. **Redact, twice.** First read `$f` yourself and strip API keys, passwords,
+   tokens, capture tokens, emails, phone numbers and other personal details.
+   Then run the pattern check as a gate:
 
    ```bash
-   grep -nEi 'api[_-]?key|secret|passw|token|bearer|sk-[a-z0-9]|dcp_|@[a-z0-9.-]+\.[a-z]{2,}' "$f"
+   RX='(^|[^a-z])sk-[a-z0-9_-]{8,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-|eyJ[A-Za-z0-9_-]{10,}\.|://[^/ ]*:[^@ ]*@|dcp_|pk_(live|test)_|bearer +[a-z0-9._-]{8,}|(api[_-]?key|secret|passw(or)?d|pwd|token|x-[a-z]+-key|key)[=:] *[A-Za-z0-9._/+-]{6,}|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[a-z]{2,}|\+?[0-9][0-9 ().-]{8,}[0-9]'
+   if grep -nEi "$RX" "$f"; then echo "REVIEW the lines above, fix them, rerun"; exit 1; fi
    ```
 
-   Any hit is removed or replaced with a pointer to where the value lives. The
-   summary becomes the next agent's prompt, so it must be safe to read aloud.
+   A hit means review that line: remove the value or replace it with a pointer
+   to where it lives. Ordinary words such as "tokenizer" do not hit. The grep
+   is a backstop, not proof of a clean file, so the read-through comes first.
 
-6. **Save.** Write the file to the OS temp folder:
+7. **Size.** The launch passes the whole file as one argument, and Linux caps
+   one argument near 128 KiB:
 
    ```bash
-   f="$(mktemp "${TMPDIR:-/tmp}/handoff-XXXXXX.md")"
+   [ "$(wc -c < "$f")" -lt 100000 ] || { echo "handoff too large, trim it to pointers"; exit 1; }
    ```
 
-7. **Launch.** Give it a short descriptive name so it can be found in
-   `claude agents`:
+8. **Launch.** Give it a short descriptive name so it can be found in
+   `claude agents`. Capture the output and the exit code:
 
    ```bash
-   claude --bg --name "<short task name>" -- "$(cat "$f")"
+   out="$(claude --bg --name "<short task name>" -- "$(cat "$f")" 2>&1)"; rc=$?
+   echo "$out"; [ "$rc" -eq 0 ] || { echo "launch failed, rc=$rc"; exit 1; }
    ```
 
-   If `claude --bg` is not available in this environment, stop and say so.
-   Do not fall back to doing the work in this session.
+   Check `claude agents` for the same name first so a second run does not
+   start a duplicate. On any failure report the failure, never a name.
 
-8. **Confirm.** Tell the user the agent's name and that they can watch it with
-   `claude agents`. Nothing else.
+9. **Confirm.** Tell the user the agent's name and the id `claude --bg`
+   printed, and that they can watch it with `claude agents`. Nothing else.
+
+## Known limit
+
+The handoff text rides in the process arguments, so another local user could
+read it with `ps` while the launch runs. The 0600 file mode does not cover
+that. Redaction is the only guard. A safer launch passes a one-line prompt
+("Read <file> and continue") and keeps the content in the 0600 file; that
+departs from the literal `$(cat)` form, so use it only when the user asks.
 
 ## Handoff file shape
 
