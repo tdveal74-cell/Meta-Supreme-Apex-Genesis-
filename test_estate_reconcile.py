@@ -1035,6 +1035,27 @@ def test_the_skill_inventory_is_counted_from_the_directory():
     )
 
 
+def test_the_manual_only_skills_keep_disable_model_invocation():
+    """link-to-short carries a stock voice and no face, so the only thing that
+    keeps the model from reaching for it on a show's request is
+    `disable-model-invocation`. A critic deleted that line on 2026-12-02 and
+    every other test stayed green, so the six manual only skills CLAUDE.md names
+    are pinned to the line here."""
+    expected = [
+        "bg-handoff", "contentskills", "genjutsu-open-workflow", "link-to-short",
+        "mpt-shorts", "openmontage",
+    ]
+    manual = []
+    for name in _skill_dirs():
+        text = (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
+        front = text.split("---", 2)[1]
+        if re.search(r"^disable-model-invocation: true$", front, re.M):
+            manual.append(name)
+    assert manual == expected, (
+        f"manual only skills are now {manual}; CLAUDE.md says six: {expected}"
+    )
+
+
 def test_the_vendored_skills_are_the_ones_claude_md_names():
     """The ours/vendored split in CLAUDE.md is load bearing: vendored skills
     are never edited in place. UPSTREAM.md is what marks one, so another

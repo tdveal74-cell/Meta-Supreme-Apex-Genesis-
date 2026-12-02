@@ -1,0 +1,13 @@
+{
+  "skill": "link-to-short",
+  "note": "The skill sets disable-model-invocation, so a positive case means the user named it.",
+  "test_cases": [
+    {"input": "/link-to-short https://example.com/article", "should_trigger": true},
+    {"input": "Run link-to-short on this URL for the test channel", "should_trigger": true},
+    {"input": "Turn this link into a TQO episode", "should_trigger": false},
+    {"input": "Make an NCO Forge Short from this article", "should_trigger": false},
+    {"input": "Make a podcast from this link", "should_trigger": false},
+    {"input": "Trim the silence from this video file and here is a link for reference", "should_trigger": false},
+    {"input": "Write me a blog post", "should_trigger": false}
+  ]
+}
