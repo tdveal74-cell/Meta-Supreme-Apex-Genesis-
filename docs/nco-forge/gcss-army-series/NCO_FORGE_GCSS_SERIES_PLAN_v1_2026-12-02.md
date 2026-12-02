@@ -276,7 +276,7 @@ The full recordable script for Episode 1 is in section 5.
 - **Objective:** The viewer decides from the document flow whether a request can still be stopped at the unit, and who has to do it.
 - **Opening line:** "The section doesn't need it anymore. Before you try to cancel, find out how far it's already gone."
 - **Case A:** S6 no longer needs a request for 3 binders, reservation RES-TRN-0042.
-  - Check: ZEDF on the document number.
+  - Check: the reservation list (MB25, 2.6, Likely), then ZEDF on the document number.
   - Find: the reservation exists, with no 10, 71 or 18 after it.
   - Decide: change or delete the reservation quantity, after your supply sergeant approves (ADVICE; who may do it is a role question, see Verify).
   - Confirm: the reservation shows the new quantity.
@@ -288,7 +288,7 @@ The full recordable script for Episode 1 is in section 5.
 - **Next watch:** Ep 9. "Catch these before they ship, with a weekly review."
 - **Sources:**
   - SYSTEM: MB22 (3.6, Likely); ME22N cancellation request to National (3.6, Verified, SSA level); a reservation zeroed shows as cancelled on IWBK (3.6, Likely).
-- **Verify before recording:** which unit role may change, delete or cancel (3.5 to 3.7); the current cancellation path at unit level; what happens to excess received after shipment (SOP). This episode needs the most verification in the series.
+- **Verify before recording:** whether MB25 or ZEDF shows a reservation that has gone no further; which unit role may change, delete or cancel (3.5 to 3.7); the current cancellation path at unit level; what happens to excess received after shipment (SOP). This episode needs the most verification in the series.
 
 ### Episode 9. The Weekly Open-Order Review in GCSS-Army
 
@@ -340,12 +340,12 @@ The full recordable script for Episode 1 is in section 5.
 - **Target role:** Supply sergeant, NCOIC
 - **Objective:** The viewer delivers a status update that states each fact, the record it came from, what is unknown and who acts next.
 - **Opening line:** "The first question after your update will be 'how do you know?' Answer it before they ask."
-- **Case A:** The first sergeant asks about S6's paper request, W0TRN063200057.
+- **Case A:** The first sergeant asks about S6's printer paper request, W0TRN063280071.
   - Check: ZPROSTAT and ZEDF.
   - Find: ordered 10, received 10, 18-series 1800077418, issued to S6 with a signature in the log.
   - Decide: brief it closed.
   - Confirm: say which record proves each line.
-- **Case B:** ZPROSTAT shows 10 received, but the shelf count is 6, with no goods issue posted. Pause: "Which number do you brief? What do you check?" Reveal: brief both, and name the conflict. Don't pick a winner without evidence. Check for an unposted issue, then the log.
+- **Case B:** Same request, but this week's shelf count is 6. Pause: "Which number do you brief? What do you check?" Reveal: brief both, and name the conflict. Don't pick a winner without evidence. Check for an unposted issue, then the log.
 - **Evidence to read:** the four-line briefing card beside the records.
 - **Frames:** Tee on camera for most of this one; it is a judgment episode. Full frame for the card and the two conflicting records.
 - **Common error:** Briefing the system's number as fact.
