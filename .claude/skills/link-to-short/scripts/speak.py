@@ -16,14 +16,16 @@ DEFAULT_VOICE = "en-US-AriaNeural"
 async def speak(text: str, output: str, voice: str) -> None:
     import edge_tts  # imported late so --help works without it
 
+    existed = os.path.exists(output)  # only ever remove a file this run made
     try:
         await edge_tts.Communicate(text, voice).save(output)
     except Exception:
-        if os.path.exists(output):
+        if not existed and os.path.exists(output):
             os.remove(output)  # never leave a 0-byte mp3 that looks like a result
         raise
     if os.path.getsize(output) == 0:
-        os.remove(output)
+        if not existed:
+            os.remove(output)
         raise RuntimeError("edge-tts returned no audio")
 
 

@@ -76,7 +76,7 @@ path and empty text each exit 1 and leave no mp3.
 ## DEVON RECEIPT
 
 ```text
-AREA: TQO
+AREA: Systems
 TYPE: SYS_OPS
 ARTIFACT: link-to-short installed as a separate one month test
 DATE: 2026-12-02
