@@ -1,6 +1,6 @@
 ---
 name: bg-handoff
-description: Hand a heavy session off to a fresh background agent. Asks what the next session is for, compresses the conversation into a redacted handoff file of state and pointers, then launches it with claude --bg under a findable name. Runs only when named, because it starts a new agent.
+description: Hand a heavy session off to a fresh background agent. Asks what the next session is for, compresses the conversation into a redacted handoff file of state and pointers, then launches it with claude --bg under a findable name, passing the file path and not the text. Runs only when named, because it starts a new agent.
 disable-model-invocation: true
 ---
 
@@ -83,15 +83,15 @@ the summary. Deliver one handoff file, one background agent running, its name.
    msg=""; rc=1
    if [ -n "$hits" ]; then msg="review lines: $hits"
    elif [ "$size" -lt 200 ]; then msg="file has $size bytes, it is empty or missing sections"
-   elif [ "$size" -ge 100000 ]; then msg="$size bytes, trim it to pointers"
+   elif [ "$size" -ge 200000 ]; then msg="$size bytes, trim it to pointers"
    elif [ "$perm" != 600 ]; then msg="file mode is $perm, expected 600"
    elif printf %s "$agents" | grep -qF -- "\"$name\""; then msg="an agent named $name exists"
    fi
    if [ -n "$msg" ]; then echo "GATE FAIL, $msg"
    else
-     out="$(claude --bg --name "$name" -- "$(cat "$f")" 2>&1)"; rc=$?
+     prompt="Your handoff is the file $f (owner-only, mode 600). Read it first and continue the work it describes. Delete the file once you have read it."
+     out="$(claude --bg --name "$name" -- "$prompt" 2>&1)"; rc=$?
      echo "$out"; echo "launch rc=$rc"
-     [ "$rc" -eq 0 ] && rm -f "$f"
    fi
    [ "$rc" -eq 0 ]
    ```
@@ -99,23 +99,31 @@ the summary. Deliver one handoff file, one background agent running, its name.
    A hit means review that line: remove the value or point to where it lives,
    then rerun this step. Line numbers print, never the line, so a secret is
    not echoed again. The call ends non-zero on any gate failure or failed
-   launch, so read the exit code as well as the text. The size gate exists
-   because Linux caps one argument near 128 KiB. On any failure report the
-   failure, never a name. The file stays after a failed launch, so a retry
-   needs no rewrite. `claude agents --json` and the agent name being a quoted
-   string in its output are unverified against a real agent list here, which is
-   why a failed listing is reported and skipped, not silently trusted.
+   launch, so read the exit code as well as the text. The launch passes only
+   the file path on the command line, never the handoff text, so `ps` shows a
+   path and not the content. The file is therefore not deleted here: the new
+   agent reads it after it starts and deletes it itself. The size gate (200
+   KB) only keeps the handoff small enough to be a useful prompt. On any
+   failure report the failure, never a name. The file stays after a failed
+   launch, so a retry needs no rewrite. `claude agents --json` and the agent
+   name being a quoted string in its output are unverified against a real
+   agent list here, which is why a failed listing is reported and skipped, not
+   silently trusted.
 
 8. **Confirm.** Tell the user the agent's name and the id `claude --bg`
-   printed, and that they can watch it with `claude agents`. Nothing else.
+   printed, that they can watch it with `claude agents`, and the handoff file
+   path, which the new agent deletes after reading. Nothing else.
 
 ## Known limit
 
-The handoff text rides in the process arguments, so another local user could
-read it with `ps` while the launch runs. The 0600 file mode does not cover
-that. Redaction is the only guard. A safer launch passes a one-line prompt
-("Read <file> and continue") and keeps the content in the 0600 file; that
-departs from the literal `$(cat)` form, so use it only when the user asks.
+The launch command carries only the file path, so the handoff text is not in
+the process arguments and `ps` cannot show it. The text sits in an owner-only
+file inside a 0700 directory until the new agent reads and deletes it. If the
+agent never starts or never deletes it, the file stays in the temp directory
+until someone removes it. Redaction is still the guard for what the file and
+the new agent's transcript hold. This replaces the literal
+`"$(cat <file>)"` launch from the original prompt on Tee's ruling of
+2026-12-02.
 
 ## Known gaps in the pattern gate
 
