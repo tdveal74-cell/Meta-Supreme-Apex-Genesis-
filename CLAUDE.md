@@ -564,14 +564,14 @@ whichever is reached first ends the loop.
 
 ## Skills in this repository
 
-`.claude/skills/` carries twenty-six. Nineteen are ours: `steward` (CI and PR
+`.claude/skills/` carries twenty-seven. Twenty are ours: `steward` (CI and PR
 conventions), `deploy-readback` (what production serves), `estate-reconcile`,
 `devon-learning-lane`, `devon-grill`, `shadow-we-share-brand`,
 `startup-reverse-engineering`, `paste-loop`, `tsws-repair-workflows`,
 `tsws-shot-prompt`, `tqo-viral-output`, `nco-forge-viral-output`,
 `acx-viral-output`, `genjutsu-open-workflow`, `watch-long`, `openmontage`,
-`contentskills`, `mpt-shorts` and `bg-handoff`. Five of them, `openmontage`,
-`mpt-shorts`, `genjutsu-open-workflow`, `contentskills` and `bg-handoff`, set `disable-model-invocation`
+`contentskills`, `mpt-shorts`, `bg-handoff` and `link-to-short`. Six of them, `openmontage`,
+`mpt-shorts`, `genjutsu-open-workflow`, `contentskills`, `bg-handoff` and `link-to-short`, set `disable-model-invocation`
 and run only when named. None of those is vendored. The descriptions and the
 history of each are in the skill's own `SKILL.md` and in
 `docs/reference/SKILLS_PROVENANCE.md`.

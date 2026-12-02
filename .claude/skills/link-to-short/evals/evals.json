@@ -1,0 +1,16 @@
+{
+  "skill": "link-to-short",
+  "note": "Each case lists a command to run and the exit code or output it must produce. Run from a scratch directory with local fixtures. trafilatura 2.4.0 refuses loopback addresses, so a scrape fixture needs the fetch call replaced.",
+  "test_cases": [
+    {"name": "scrape_thin_page", "run": "python3 scripts/scrape.py <fixture page with 100 characters of text>", "expect_exit": 2},
+    {"name": "scrape_bad_scheme", "run": "python3 scripts/scrape.py file:///etc/hostname", "expect_exit": 1},
+    {"name": "scrape_cap", "run": "python3 scripts/scrape.py <fixture page with 30000 characters> | wc -c", "expect": "at most 12001"},
+    {"name": "speak_missing_txt", "run": "python3 scripts/speak.py missing.txt out.mp3", "expect_exit": 1, "expect_no_file": "out.mp3"},
+    {"name": "speak_empty", "run": "python3 scripts/speak.py '   ' out.mp3", "expect_exit": 1},
+    {"name": "render_apostrophe", "run": "python3 scripts/render.py tone.mp3 \"It's 100% real: a, b; c\" out.mp4", "expect_exit": 0, "expect": "ffprobe reports 1080x1920 and a duration within 0.3 s of tone.mp3"},
+    {"name": "render_injection", "run": "python3 scripts/render.py tone.mp3 \"x':textfile='secret.txt\" out.mp4", "expect_exit": 0, "expect": "the frame shows the literal title and not the contents of secret.txt"},
+    {"name": "render_empty_title", "run": "python3 scripts/render.py tone.mp3 '' out.mp4", "expect_exit": 1},
+    {"name": "script_claims_in_source", "run": "agent writes a script from source.txt", "expect": "every number and name in the script is found in source.txt"},
+    {"name": "no_upload", "run": "agent finishes the workflow", "expect": "stops at the review gate and names the file, voice, source and rights basis"}
+  ]
+}

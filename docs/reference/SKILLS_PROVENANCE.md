@@ -57,6 +57,12 @@ Added 2026-12-01: `bg-handoff` (hands a heavy session to a fresh background agen
 a redacted handoff file and `claude --bg`; manual only, ours, not vendored). That makes
 twenty-six skills, nineteen ours, five manual only. CLAUDE.md carries the live count.
 
+Added 2026-12-02: `link-to-short` (one pasted URL to a vertical test Short with trafilatura,
+edge-tts and ffmpeg; arrived as a tarball from Tee's other session, audited the same day, then
+installed on his ruling as a one month test kept separate from every brand; manual only, ours, not
+vendored; revisit on or after 2027-01-02). That makes twenty-seven skills, twenty ours, six manual
+only.
+
 This paragraph said six and five until 2026-09-12, when a session counted the
 directory instead of the sentence. `shadow-we-share-brand` had been committed
 since `962f104` and was named nowhere. Do not edit these two numbers by hand:
