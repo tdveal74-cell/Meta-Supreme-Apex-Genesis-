@@ -2,7 +2,7 @@
 
 Prepared 2026-12-02 for Tee. This is planning and writing only. Nothing was rendered, published or spent, and no live system was changed.
 
-Built with `nco-forge-gcss-instructor` (`nco-forge-gcss-instructor/SKILL.md` in this folder). Weeks 1 to 12 are the twelve supply room episodes from `NCO_FORGE_GCSS_SERIES_PLAN_v1_2026-12-02.md`, unchanged except for the two corrections in section 1. Weeks 13 to 36 are new. Their facts come from `GCSS_ARMY_FACTS_ADDENDUM_2026-12-02.md` in this folder, cited by item number (for example PB.22) with the grade that held up on independent re-check. Weeks 1 to 12 keep citing `GCSS_ARMY_SUPPLY_FACTS_2026-12-02.md`.
+Built with `nco-forge-gcss-instructor` (`nco-forge-gcss-instructor/SKILL.md` in this folder). Weeks 1 to 12 are the twelve supply room episodes from `NCO_FORGE_GCSS_SERIES_PLAN_v1_2026-12-02.md`, unchanged except for the three corrections in section 1. Weeks 13 to 36 are new. Their facts come from `GCSS_ARMY_FACTS_ADDENDUM_2026-12-02.md` in this folder, cited by item number (for example PB.22) with the grade that held up on independent re-check. Weeks 1 to 12 keep citing `GCSS_ARMY_SUPPLY_FACTS_2026-12-02.md`.
 
 Labels used throughout, as in v1:
 - **POLICY**: Army regulation or pamphlet.
@@ -18,7 +18,7 @@ Grades: Verified, Likely or Needs CAC, followed by the re-check result where it 
 
 The supply room playlists stay as Season 1, now dated. Twenty-four new long-form episodes follow in six playlists: hand receipts, fault to fix, dispatch and services, property loss, the leader's picture and working faster. A Season 3 capstone ends the run. Every one of the 36 long-form episodes carries a worked application example: Case A is the routine version of a real problem, worked on fictional records to a decision and a status update; Case B changes one fact, the viewer pauses, and the decision changes.
 
-This research round found two things that change v1 itself:
+This research round found three things that change v1 itself:
 
 1. **YouTube's disclosure field has a new name.** The help page is now "Disclosing use of GenAI content", and the upload setting is "AI use" under Attributes (CMP.42, CMP.44, CMP.45, Likely). v1 section 5 step 8 and the instructor skill both say "altered or synthetic content label". The step should read "In YouTube Studio, Attributes, set AI use to Yes." The skill line is not changed here; that is a canon edit and goes to Tee.
 2. **Episode 12's next watch.** v1 sends the viewer from the Season 1 capstone back to Episode 1. In this calendar it sends them to Episode 13.
@@ -36,7 +36,7 @@ The most-viewed tutorials found are old. Read from YouTube's public feeds on 202
 
 What the titles show: supply room tasks (order shortages, shortage annex, serial search, turn-in) and maintenance tasks (dispatch, ESR, 5988-E, services) draw the views. No title found frames a decision case (AUD.41, an inference from titles, not re-checked). Search volume for any title in this calendar is unmeasured: the vidIQ account showed 0 credits when checked earlier today, renewing 2026-12-17.
 
-So the order runs from the supply room (Season 1, 92Y) to hand receipts (same audience, the next job up), then maintenance (92A shop office and the motor pool), then property loss (commanders and supply sergeants), then the leader's view, and last the speed and screen episodes. Those come last because their facts are the weakest: most rest on undated trainer aids and need Tee at a CAC terminal before they can be scripted.
+So the order runs from the supply room (Season 1, 92Y) to hand receipts (same audience, the next job up), then maintenance (92A shop office and the motor pool), then property loss (commanders and supply sergeants), then the leader's view, and last the speed episodes. Two of those come last because their facts are the weakest: they rest on undated trainer aids and need someone with current GCSS-Army access to confirm them before they can be scripted (section 8 covers who).
 
 ---
 
@@ -54,7 +54,7 @@ So the order runs from the supply room (Season 1, 92Y) to hand receipts (same au
 | 2 | 6. Dispatch and Services | 21 to 24 | ERPS clerks, motor sergeants, company leaders | Decides whether a vehicle can roll and what date a service carries |
 | 3 | 7. Property Loss | 25 to 28 | Commanders, XOs, supply sergeants | Chooses the correct adjustment path for a loss or a gain |
 | 3 | 8. The Leader's Picture | 29 to 32, 36 | Platoon leaders, XOs, commanders, maintenance control | Briefs readiness and parts with the source and time of every number |
-| 3 | 9. Work Faster | 33 to 35 | Clerks and anyone who runs reports daily | Gets the right report, with the right rows, on today's screen |
+| 3 | 9. Work Faster | 33 to 35 | Clerks and anyone who runs reports daily | Gets the right report with the right rows, and asks for help without exposing a record |
 
 ### Playlist 4: Hand Receipts
 
@@ -88,9 +88,9 @@ So the order runs from the supply room (Season 1, 92Y) to hand receipts (same au
 
 ### Playlist 9: Work Faster
 
-**Public title:** Work Faster in GCSS-Army: Defaults, Exports and New Screens
+**Public title:** Work Faster in GCSS-Army: Defaults, Exports and Getting Unstuck
 
-> Small habits save the most time and prevent the worst mistakes. These lessons cover screen defaults that silently drop a storage location, exports that silently drop a row, and what to do when your screen does not look like the one in the video.
+> Small habits save the most time and prevent the worst mistakes. These lessons cover screen defaults that silently drop a storage location, exports that silently drop a row, and how to ask for help online without posting a screen you should not share.
 
 ---
 
@@ -134,7 +134,7 @@ Long-form episodes publish Tuesdays, starting 2027-01-05 (proposed; Tee's ruling
 | 32 | 2027-08-10 | 8 Leader's Picture | Dashboard Says Four, ESR Says Three: Which Number Do You Brief? | A: both agree, so brief the number and name its source. B: a fault closed after the dashboard refreshed, so brief the live number and the refresh time. | XO, MCO, commander |
 | 33 | 2027-08-17 | 9 Work Faster | Stop Retyping Your Storage Location: Defaults and Saved Variants | A: one storage location, so a screen default is fastest. B: a second storage location, so the default silently drops it; use named variants. | Clerks |
 | 34 | 2027-08-24 | 9 Work Faster | The Spreadsheet That Dropped a Deadline: Check Before You Export | A: your own layout, all six vehicles in the export. B: a shared layout hides a row, so compare the row count before you send it. | ERPS, XO's clerk |
-| 35 | 2027-08-31 | 9 Work Faster | Your Screen Doesn't Match the Video: Tiles, DISCOPS and the T-Code Path | A: the screen matches the T-code path, so follow it. B: the unit runs a tile screen, so the check order stays the same and only the clicks change. | All users |
+| 35 | 2027-08-31 | 9 Work Faster | Stuck at the Screen? Ask for Help Without Posting Your Screen | A: the question goes online in words, with no record from the system, so post it. B: the planned photo shows real document numbers and backordered Class IX parts, so do not post it. | All users |
 | 36 | 2027-09-07 | 8 Leader's Picture | Capstone: Monday in the Motor Pool | A: three problems from Seasons 2 and 3, ordered by urgency, each with its record. B: a dispatch request lands for a vehicle past its service window, so the order changes. | All |
 
 ---
@@ -166,7 +166,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
   - Confirm: the new sub-hand receipt shows the serial under TRN-P2.
   - Status update: "The light set moved from 1st to 2nd Platoon on the commander's direction. 2nd Platoon counted it and signed. The commander still holds it on the primary hand receipt."
 - **Case B (one fact changed):** The light set is going to TRN HHC, a different company with its own primary hand receipt. Pause: "Can you still just move it and print a new hand receipt? Who has to approve?" Reveal: this is a lateral transfer. For deployable property, the lowest commander over both companies approves, and the transfer is synchronized through the Army's decision support tool. The losing company prepares the transfer in the property system with a shortage listing included, and its DA Form 1687 representative signs the transfer document. The gaining company's primary holder inventories the end item and components and checks the data plate. The gaining property book officer posts it, and the losing one verifies.
-  - Status update: "The light set is going to HHC as a lateral transfer. The battalion commander's approval is requested. Nothing moves until it posts at the PBO. Unknown: the approval date."
+  - Status update: "The light set is going to HHC as a lateral transfer. The battalion commander's approval is requested. It stays on our hand receipt until HHC's property book officer posts the transfer and ours verifies it. Unknown: the approval date."
 - **Evidence to read:** primary hand receipt listing (serial, storage location name), sub-hand receipt before and after, the transfer document and its signature line.
 - **Frames:** Tee on camera for the open, the Case B change and the debrief. Full frame for the hand receipt listings, held while each serial is read. PIP only on the approval flow card, which carries no field.
 - **Common error:** Moving property between companies as if it were a sub-hand receipt change.
@@ -193,7 +193,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 - **Case B (one fact changed):** The serial search finds TRN-4471-0098 on another unit's record, in its force element and storage location. Pause: "Is it still a typo? What can't you do now?" Reveal: physical substitution is now possible, so an administrative adjustment is not allowed. Report it to the APO for causative research, an investigation under AR 735-5 follows, and your own record's generator is handled as a possible shortage until the research settles it.
   - Status update: "The plate serial belongs to a generator on another unit's book. I have not changed our record. The APO has it for research. Unknown: whether the generators were swapped, and where ours is."
 - **Evidence to read:** the cyclic count sheet (book serial, counted serial), the data plate, the serial search result showing force element and storage location.
-- **Frames:** Tee on camera for the open, the pause and the debrief. Full frame for the count sheet beside the data plate, both serials boxed together, held while each digit pair is read.
+- **Frames:** Tee on camera for the open, the pause and the debrief. Full frame for the count sheet beside the data plate. Box the book serial, then the plate serial, one at a time, each held while it is read.
 - **Common error:** Editing a serial to match the plate before searching for the plate serial.
 - **Exercise:** Two trucks' components swapped serials during maintenance. Administrative adjustment? **Answer key:** No. AR 710-4 says serials swapped during maintenance take a turn-in and a matching issue, not an administrative adjustment.
 - **Next watch:** Ep 15. "Next week the serial matches, but a piece of the kit is gone."
@@ -218,15 +218,15 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 - **Case B (one fact changed):** The bracket was on the old component hand receipt, and the outgoing holder cannot account for it. No turn-in receipt, no new authorization. Pause: "Can you order it now? What has to exist first?" Reveal: not yet. The shortage needs a justification first: an AR 735-5 adjustment, which is a Loss Inquiry if it qualifies, a voluntary DA Form 7923, or a FLIPL. That adjustment is what justifies the replacement order.
   - Status update: "TRN-12's bracket was signed for and is missing. The commander has the loss to decide. I order the replacement once the adjustment is approved. Unknown: which adjustment applies."
 - **Evidence to read:** old and new component hand receipts with their dates, the shortage listing, the component shortage list for TRN-12.
-- **Frames:** Tee on camera for the open and the debrief. Full frame for the two component hand receipts side by side, the bracket line boxed on each.
+- **Frames:** Tee on camera for the open and the debrief. Full frame for the two component hand receipts side by side, the bracket line boxed on the old receipt, then on the new one.
 - **Common error:** Ordering components in bulk for several trucks, or ordering before the shortage has a justification.
 - **Exercise:** The kit is short rags and lubricant. Adjustment needed? **Answer key:** No. Expendable consumables need no adjustment unless negligence is suspected.
 - **Next watch:** Ep 16. "Next week, the property that gets counted most often, and who is allowed to count it."
 - **Sources:**
-  - POLICY: component hand receipts (PB.12, Verified); shortages recorded against the end item and justified before validation (PB.13, Verified); shortage listing (PB.14, Verified); change of holder inventory checks the document register for component shortages (PB.23, Verified); Loss Inquiry (PB.37, Verified); DA Form 7923 (PB.39, Verified).
+  - POLICY: component hand receipts (PB.12, Verified); shortages recorded against the end item, each with a justification before the component hand receipt is validated (PB.13, Verified); when research cannot explain a difference, losses are accounted for under AR 735-5, posted, and then replacements ordered (PB.26, Verified); shortage listing (PB.14, Verified); change of holder inventory checks the document register for component shortages (PB.23, Verified); Loss Inquiry (PB.37, Verified); DA Form 7923 (PB.39, Verified).
   - SYSTEM: the PB01 component shortage work order, IW31 and IW32, release with "immediately", IWBK to view (PB.51, Verified as of 2011; PB.56, Likely, 2016).
   - ADVICE: "Order against the truck, never against the motor pool."
-- **Verify before recording:** whether the PB01 work order is still how unit supply records and orders component shortages; whether the system-generated component hand receipt shows a TM-added component; whether ParaLine records component shortages. **Fallback:** if the PB01 path has changed, show no transaction and teach the decision from AR 710-4 and AR 735-5.
+- **Verify before recording:** with your PBO, that your unit orders the replacement after the adjustment is approved (the sequence rests on PB.13 and PB.26 read together); whether the PB01 work order is still how unit supply records and orders component shortages; whether the system-generated component hand receipt shows a TM-added component; whether ParaLine records component shortages. **Fallback:** if the PB01 path has changed, show no transaction and teach the decision from AR 710-4 and AR 735-5.
 
 ### Episode 16. Sensitive Item Inventories: Monthly or Quarterly, and Who Counts?
 
@@ -241,15 +241,15 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
   - Confirm: the signed inventory listing goes to the APO, and the count also counts toward the cyclic inventory.
   - Status update: "2nd Platoon's night vision devices were counted on the quarterly sensitive item inventory. All serials matched. The signed listing went to the APO."
 - **Case B (one fact changed):** The items are rifles. Pause: "Same schedule? Same counter?" Reveal: weapons are counted monthly, by serial number. The primary holder assigns an NCO, warrant officer, officer or DoD civilian, never the unit armorer and never the same person two months running.
-  - Status update: "Rifles were counted this month by serial number by SFC Training-G, who did not count last month. All matched."
-- **If one is missing (one line, not a case):** a missing sensitive item is reported immediately, and the FLIPL is still mandatory, with its investigation done under AR 15-6. The AR 15-6 replaces the financial liability officer's investigation, not the FLIPL.
+  - Status update: "Rifles were counted this month by serial number by SFC Training-G, who did not count last month. All matched. Unknown: who counts next month; the commander has not assigned it yet."
+- **If one is missing (one line, not a case):** a missing sensitive item is reported immediately. For arms, ammunition and explosives, the DA Form 3056 report is due within 72 hours and is a mandatory exhibit to the FLIPL. The FLIPL is still mandatory, with its investigation done under AR 15-6. The AR 15-6 replaces the financial liability officer's investigation, not the FLIPL.
 - **Evidence to read:** the sensitive item listing (LIN, CIIC, serial, holder), the signed inventory, the appointment memo for the weapons count.
 - **Frames:** Tee on camera for the open and the "who counts" call. Full frame for the listing, CIIC column boxed. The two intervals go on a full-frame card.
 - **Common error:** One interval for every sensitive item, or letting the armorer count the weapons.
 - **Exercise:** SSG Training-C counted the rifles in October. Can SSG Training-C count them in November? **Answer key:** No. Not the same person two months running.
 - **Next watch:** Ep 17. "That's property. Next week the motor pool: a fault written on paper that never reached the system."
 - **Sources:**
-  - POLICY: inventory accuracy 100 percent for sensitive property (PB.16, Verified); sensitive item intervals and who counts (PB.19, PB.20, Verified); CIIC Q sits in two intervals inside AR 710-4, so send viewers to the item's CIIC and the APO's plan (PB.21, Likely); AR 15-6 inside a mandatory FLIPL for sensitive items (PB.41, Verified as corrected); unaccounted sensitive items need AR 15-6 and AR 190-11 reporting (PB.28, Verified).
+  - POLICY: inventory accuracy 100 percent for sensitive property (PB.16, Verified); sensitive item intervals and who counts (PB.19, PB.20, Verified); CIIC Q sits in two intervals inside AR 710-4, so send viewers to the item's CIIC and the APO's plan (PB.21, Likely); AR 15-6 inside a mandatory FLIPL for sensitive items (PB.41, Verified as corrected); the DA Form 3056 report within 72 hours as a mandatory exhibit to FLIPLs involving arms, ammunition and explosives (AR 735-5 para 4-2c, read by the verifier in its note on PB.41; re-read before quoting); unaccounted sensitive items need AR 15-6 and AR 190-11 reporting (PB.28, Verified).
   - SYSTEM: count sheets ZMI21, count entry MI04, differences MI20 (PB.49, PB.50, Verified as of 2011; currency PB.70, Needs CAC); ParaLine runs sensitive item inventories on a tablet and updates the GCSS-Army hand receipt (PB.60, Verified, August 2026); handheld inventory pilots (PB.61, Verified, 2024).
   - SOP: the APO's written inventory plan.
   - ADVICE: "Read the CIIC before you read the calendar."
@@ -319,9 +319,9 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
   - Confirm: the line shows issued, the mechanic installs it, the work order closes, and then the operational status is updated as its own step.
   - Status update: "The starter for TRN-12 was issued to the work order and installed. Work order closed. TRN-12 is FMC."
 - **Case B (one fact changed):** The line carries the interchangeable or substitute indicator. The reservation is for TRN-NIIN-A, and what is on the shelf is substitute TRN-NIIN-B. Pause: "Why won't it issue? What do you change?" Reveal: a reservation flagged for a substitute will not process until the work order's component is changed to the substitute on hand. Change the component, then issue it.
-  - Status update: "The starter on the shelf is the approved substitute. I changed the work order to it and issued it. Installation is today."
+  - Status update: "The starter on the shelf is the approved substitute. I changed the work order to it and issued it. Installation is today. Unknown: whether it fits without other parts; SGT Training-J confirms at install."
 - **Evidence to read:** the work order component line, the parts list line and its indicator, shop stock showing the substitute on hand.
-- **Frames:** Tee on camera for the open and the pause. Full frame for the component line beside the shelf record, material numbers boxed together.
+- **Frames:** Tee on camera for the open and the pause. Full frame for the component line beside the shelf record. Box the material number on the work order line, then on the shelf record.
 - **Common error:** Treating "received" as "installed."
 - **Exercise:** A part shows received Monday. Thursday it still shows not issued. What do you check? **Answer key:** Whether it was issued to the work order, then whether it is on the shelf. One example SOP sets NMC parts installed within 24 hours of receipt; use yours.
 - **Next watch:** Ep 20. "The part's on the truck. Next week, closing the job without leaving anything behind."
@@ -344,7 +344,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
   - Decide: enter time, select the activity, complete the notification, close the order and save. Then update TRN-07's operational status from NMCM to FMC.
   - Confirm: the ESR shows TRN-07 FMC.
   - Status update: "TRN-07's work order is closed with both parts issued. TRN-07 is FMC."
-- **Case B (one fact changed):** One part was received and is on hand, but the mechanic used bench stock and never issued it. Pause: "Close it now? What happens to that part?" Reveal: do not close yet. Issue the part to the work order, or return or release it as your SOP says. Left alone, it stays on the order's parts list as received and not issued.
+- **Case B (one fact changed):** One part was received and is on hand, but the mechanic used bench stock and never issued it. Pause: "Close it now? What happens to that part?" Reveal: do not close yet. Return the part or release its reservation as your SOP says. Do not issue it: a goods issue records the part as used while it sits on the shelf. Left alone, it stays on the order's parts list as received and not issued.
   - Status update: "TRN-07 is fixed. One reserved part was not used. It's going back per SOP before I close the order. Unknown: whether bench stock needs a reorder."
 - **Evidence to read:** the work order's two component lines, the parts list (required, withdrawn), the completion confirmation, the operational status.
 - **Frames:** Tee on camera for the open and the debrief. Full frame for the required and withdrawn columns.
@@ -370,7 +370,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
   - Confirm: the dispatch prints with its usage form.
   - Status update: "TRN-07 is dispatched for the range, three days, signed by the XO."
 - **Case B (one fact changed):** The annual service's planned date was 45 days ago and the service is not done. Pause: "Can it roll? How late is too late?" Reveal: no. Where the TM allows a 10 percent variance, a 365-day service has a 36.5-day window. Past it, the vehicle is administratively NMC and not available for use or dispatch. Schedule the service or dispatch another vehicle.
-  - Status update: "TRN-07 can't be dispatched. Its annual service is past the window. TRN-12 goes in its place. Service is scheduled for Monday."
+  - Status update: "TRN-07 can't be dispatched. Its annual service is past the window. TRN-12 goes in its place. Service is scheduled for Monday. Unknown: whether the service turns up a fault that keeps it down past Monday."
 - **Evidence to read:** the maintenance plan (cycle, planned date), the dispatch request, the operator's qualification record.
 - **Frames:** Tee on camera for the open and the call. Full frame for the planned date and today's date together, with the 36.5-day window drawn on a card.
 - **Common error:** Dispatching now and doing the service "when we get back."
@@ -392,10 +392,10 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
   - Check: planned date, completion date, the 36.5-day window.
   - Find: inside the window.
   - Decide: record it on the scheduled date. The next service counts from the original schedule. The vehicle was never administratively NMC.
-  - Confirm: the service schedule shows the next due date a year from 1 March.
-  - Status update: "TRN-12's annual was done inside the window and recorded on 1 March 2027. Next one is due 1 March 2028."
+  - Confirm: the service schedule shows the next due date, 365 days from 1 March 2027.
+  - Status update: "TRN-12's annual was done inside the window and recorded on 1 March 2027. The schedule shows the next one due 29 February 2028, 365 days on, because 2028 is a leap year."
 - **Case B (one fact changed):** It is done 45 days late. Pause: "Same date? Was it deadlined?" Reveal: outside the window. The vehicle was administratively NMC from the end of the window until completion. Record the actual date, and the system schedules the next service from it.
-  - Status update: "TRN-12's annual was done on 15 April 2027, 45 days late. It was administratively NMC for about eight and a half days, from the end of the window until the service was done. Next one is due 15 April 2028. Unknown: whether any dispatch went out in those days."
+  - Status update: "TRN-12's annual was done on 15 April 2027, 45 days late. It was administratively NMC for about eight and a half days, from the end of the window until the service was done. The schedule shows the next one due 14 April 2028, 365 days on. Unknown: whether any dispatch went out in those days."
 - **Evidence to read:** the maintenance plan, two completion dates, the service schedule list, the service packet.
 - **Frames:** Tee on camera for the open and the reveal. Full frame for a date line with the planned date, the window end and both completion dates marked.
 - **Common error:** Recording a service outside the window on its scheduled date.
@@ -446,7 +446,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
   - Confirm: every manual record has a matching system entry after reconnect.
   - Status update: "We're on paper until the link is back. Every dispatch and fault is on a form and the tracker. Unknown: when the link returns."
 - **Case B (one fact changed):** The unit is fielded DISCOPS. Pause: "Still paper?" Reveal: no. DISCOPS lets the unit keep dispatching, creating faults and work orders, and posting goods movements offline for up to seven days. The device syncs when it reconnects.
-  - Status update: "We're working offline in DISCOPS. Day two of seven. It syncs on reconnect."
+  - Status update: "We're working offline in DISCOPS. Day two of seven. It syncs on reconnect. Unknown: when the link returns."
 - **Evidence to read:** blank training copies of the manual forms; for Case B, no DISCOPS screen (its screens are not public), described in words.
 - **Frames:** Tee on camera for most of this one. Full frame for the blank forms.
 - **Common error:** Keeping no record during the outage, or letting DISCOPS run past seven days without a plan.
@@ -522,7 +522,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
   - Confirm: the property system shows the balance on hand reduced.
   - Status update: "The compressor is unserviceable from wear. Turn-in started today with the inspection attached."
 - **Case B (one fact changed):** The inspection shows damage other than wear: it fell from an unsecured vehicle. Pause: "Turn it in now? What comes first?" Reveal: a preliminary inquiry. With negligence suspected, the path is a voluntary DA Form 7923, if within its limits, or a FLIPL, using the actual or estimated cost of damage. No loss transaction is posted. The records are adjusted by the turn-in, with the approved 7923 or the financial liability officer's release attached.
-  - Status update: "The compressor was damaged in a fall. The commander has a preliminary inquiry. Turn-in waits for the liability decision. Unknown: whether anyone is liable."
+  - Status update: "The compressor was damaged in a fall. The commander has a preliminary inquiry. The turn-in goes in with the approved 7923 or the financial liability officer's release attached. Unknown: whether anyone is liable."
 - **Evidence to read:** the technical inspection and its cause, the shortage list, a fictional DA 7923 or eFLIPL summary.
 - **Frames:** Tee on camera for the open and the reveal. Full frame for the inspection, the cause line boxed.
 - **Common error:** Posting a loss for an item that is damaged and in hand.
@@ -531,7 +531,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 - **Sources:**
   - POLICY: turn-in rules (PB.31, Verified); report and inquire (PB.36, Verified); DA Form 7923 limits (PB.39, Verified); mandatory FLIPL cases (PB.40, Verified); liability limits (PB.44, Verified); damage other than wear and the turn-in path (PB.48, Verified).
   - ADVICE: "Read the cause on the inspection before you pick the form."
-- **Verify before recording:** the transaction a unit uses to turn in a property book item (no public source found); how actual and estimated cost of damage come out of maintenance records. Use an item that is not a controlled cryptographic item. **Fallback:** show no turn-in screen; the decision rests on AR 710-4 and AR 735-5.
+- **Verify before recording:** with the PBO, how the 10-day turn-in start (PB.31) runs alongside a liability action, since PB.48 says only what the turn-in carries; the transaction a unit uses to turn in a property book item (no public source found); how actual and estimated cost of damage come out of maintenance records. Use an item that is not a controlled cryptographic item. **Fallback:** show no turn-in screen; the decision rests on AR 710-4 and AR 735-5.
 
 ### Episode 28. The Change of Command Inventory: 30 Days, Two Extensions and an Absent Commander
 
@@ -570,8 +570,8 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
   - Decide: save the selection and review it every week in the platoon maintenance meeting.
   - Confirm: the next week's pull opens with the platoon's vehicles only.
   - Status update: "Two of our trucks are NMC. TRN-12 waits on a starter with a ship date. I'll check it again Thursday."
-- **Case B (one fact changed):** 2LT Training-F has no GCSS-Army role. Pause: "Wait for the slide?" Reveal: no. Ask for access through maintenance control. The maintenance control officer is the platoon leader's primary GCSS-Army trainer under DA Pam 750-1. Until access arrives, use the maintenance control officer's pull for your vehicles (ADVICE).
-  - Status update: "I don't have access yet. It's requested. I'm reading our lines from the maintenance control officer's pull until it comes through."
+- **Case B (one fact changed):** 2LT Training-F has no GCSS-Army role. Pause: "Wait for the slide?" Reveal: no. The maintenance control officer is the platoon leader's primary GCSS-Army trainer under DA Pam 750-1. Ask them how access is requested in your unit, and request it. Until access arrives, use the maintenance control officer's pull for your vehicles (ADVICE).
+  - Status update: "I don't have access yet. It's requested. I'm reading our lines from the maintenance control officer's pull until it comes through. Unknown: when access arrives."
 - **Evidence to read:** the ESR lines for one platoon's bumper numbers, a 5988-E fault list.
 - **Frames:** Tee on camera for the open and the debrief. Full frame for the ESR lines, each status read aloud.
 - **Common error:** Briefing the platoon's readiness from the battalion slide.
@@ -581,7 +581,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
   - POLICY: the maintenance control officer pulls reports and is the primary trainer for platoon leaders on their own 5988-Es and ESR (NAV.25, Verified, official DA Pam 750-1); the XO ensures platoon leaders are trained in GCSS-Army (NAV.28, Verified); Z_EQUST is the ESR (NAV.24, Verified).
   - SYSTEM: ESR variants can limit to pacing items or equipment types (MX.13, Likely); ESR access through the battalion maintenance team and a weekly platoon meeting (NAV.47, unsettled, army.mil 2025); saving an ESR template as a variant (NAV.15, not re-checked).
   - ADVICE: "Pull your own, every week."
-- **Verify before recording:** the GCSS-Army role that gives ESR view access and how it is requested; whether a variant can filter by bumper or admin number. **Fallback:** if a variant cannot filter to a platoon, teach reading the company ESR for your lines.
+- **Verify before recording:** the GCSS-Army role that gives ESR view access and how it is requested (one 2025 article says through the battalion maintenance team, NAV.47, unsettled, so it is not said on camera); whether a variant can filter by bumper or admin number. **Fallback:** if a variant cannot filter to a platoon, teach reading the company ESR for your lines.
 
 ### Episode 30. The XO's Morning Check in GCSS-Army
 
@@ -589,7 +589,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 - **Target role:** Company or battalion executive officer
 - **Objective:** The XO runs a short daily check of deadlined equipment and unfunded requests and knows when a request has waited too long.
 - **Opening line:** "Everyone says check GCSS. Which screens, in what order, and what does normal look like?"
-- **Case A (routine morning):** The ESR shows the same two deadlined vehicles as yesterday. The unfunded request list shows two requests entered yesterday afternoon that funded by noon.
+- **Case A (routine morning):** The ESR shows the same two deadlined vehicles as yesterday. The two requests entered yesterday afternoon are gone from the unfunded request list, and the order status report shows both funded.
   - Check: the ESR, then the unfunded request list.
   - Find: nothing new.
   - Decide: brief it and move on.
@@ -647,8 +647,8 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
   - Decide: brief four and name where it came from.
   - Confirm: both sources and their times are on the slide.
   - Status update: "Four NMC, per the ESR at 0800 and the dashboard refreshed at 0600."
-- **Case B (one fact changed):** A fault on TRN-07 was closed in GCSS-Army at 0730, after the dashboard's last refresh. Pause: "Which number? Do you fix one?" Reveal: brief the live ESR number, state the dashboard's refresh time, and expect it to catch up. Do not "fix" either.
-  - Status update: "Three NMC on the live ESR at 0800. The dashboard shows four because it refreshed at 0600, before TRN-07's work order closed."
+- **Case B (one fact changed):** TRN-07's work order was closed and its operational status set to FMC at 0730 local, after the dashboard's last refresh at 0600 local. GCSS-Army shows its times in GMT, so convert the system time before comparing. Pause: "Which number? Do you fix one?" Reveal: brief the live ESR number, state the dashboard's refresh time, and expect it to catch up. Do not "fix" either.
+  - Status update: "Three NMC on the live ESR at 0800. The dashboard shows four because it refreshed at 0600, before TRN-07 went FMC at 0730. Unknown: when the dashboard refreshes next."
 - **Evidence to read:** a dashboard tile with its refresh time, the ESR, the closed work order's time.
 - **Frames:** Tee on camera for the open and the call. Full frame for the two numbers with their times, side by side.
 - **Common error:** Picking a number without saying where it came from and when.
@@ -656,9 +656,9 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 - **Next watch:** Ep 33. "That's the leader's picture. Next week, a habit that saves every clerk ten minutes a day."
 - **Sources:**
   - POLICY: readiness data pulled automatically from GCSS-Army on a scheduled date (NAV.36, Verified, AR 750-1); TAT scorecards in Sustainment Enterprise Analytics (NAV.31, Verified, official DA Pam 750-1).
-  - SYSTEM: BI reports extracted daily from the core system, so they can lag by up to a day (NAV.10, Likely); Sustainment Enterprise Analytics replaced the earlier dashboard on Power BI (NAV.53, unsettled, 2025).
+  - SYSTEM: GCSS-Army time stamps are logged in GMT (supply facts 2.29, Likely); BI reports extracted daily from the core system, so they can lag by up to a day (NAV.10, Likely); Sustainment Enterprise Analytics replaced the earlier dashboard on Power BI (NAV.53, unsettled, 2025).
   - ADVICE: "Every number carries its source and its time." This repeats Season 1, Episode 11.
-- **Verify before recording:** the dashboard's refresh cadence and where it shows the last refresh; the current dashboard name. **Fallback:** name no product on screen; say "your dashboard" and teach the rule.
+- **Verify before recording:** the dashboard's refresh cadence, where it shows the last refresh, and which time zone it uses; that GCSS-Army shows the work order close time in GMT; the current dashboard name. **Fallback:** name no product on screen; say "your dashboard" and teach the rule.
 
 ### Episode 33. Stop Retyping Your Storage Location: Defaults and Saved Variants
 
@@ -699,39 +699,41 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 - **Case B (one fact changed):** The active layout is a shared one that hides a row. The export looks finished and has five rows. Pause: "Send it?" Reveal: stop. Switch to your own layout, re-run, match the row count to the screen, then export.
   - Status update: "The first file missed TRN-12 because of a shared layout. The corrected file has all six, from the ESR run at 0840. Unknown: whether anyone briefed from the first file."
 - **Evidence to read:** the ESR rows and the exported spreadsheet's rows.
-- **Frames:** Full frame for the screen beside the spreadsheet, row counts boxed.
+- **Frames:** Full frame for the screen beside the spreadsheet. Box the screen's row count, then the file's.
 - **Common error:** Briefing from an export without checking it against the screen.
 - **Exercise:** The export has five rows and the screen six. What now? **Answer key:** Find the missing row before sending anything.
-- **Next watch:** Ep 35. "Next week, what to do when your screen doesn't look like mine."
+- **Next watch:** Ep 35. "Next week, you're stuck and the fastest answer is online. What you can post, and what you can't."
 - **Sources:**
   - SYSTEM: export to spreadsheet steps (NAV.12, Likely, 2015 aid); check the display variant first (NAV.11, unsettled, official FAQ); list layouts exist (NAV.16, Likely); the ESR downloads to Excel and can run by work center (MX.13, Likely).
   - ADVICE: "Count the rows before you hit send."
 - **Verify before recording:** the ESR column names; whether a layout or filter can hide rows on Z_EQUST; the export control in the current build. **Fallback:** if layouts cannot hide rows, Case B becomes "the selection ran on one work center and missed a vehicle in another," which MX.13 supports.
 
-### Episode 35. Your Screen Doesn't Match the Video: Tiles, DISCOPS and the T-Code Path
+### Episode 35. Stuck at the Screen? Ask for Help Without Posting Your Screen
 
 - **Week / date / playlist:** 35, 2027-08-31, Work Faster
-- **Target role:** All GCSS-Army users
-- **Objective:** When a screen differs from a lesson, the viewer keeps the same check order, finds the same record by a different path, and confirms the path in the End User Manual Plus.
-- **Opening line:** "Your screen doesn't look like mine. That's fine. The record you're after hasn't moved. Only the path to it has."
-- **Case A (the T-code path):** A clerk's build shows the transaction code screens used in this series.
-  - Check: the order of the check from Season 1: request, flow, receipt, issue, signature.
-  - Find: each record where the lesson showed it.
-  - Decide: follow the lesson.
-  - Confirm: the record matches.
-  - Status update: "S6's toner request is open with status BB, per the order status report."
-- **Case B (one fact changed):** The clerk's unit is fielded a tile-based screen, such as DISCOPS. Pause: "Is the lesson useless?" Reveal: no. The check order and the records are the same. Find the tile for each step, and confirm the path in the End User Manual Plus or with your unit's trainer.
-  - Status update: "S6's toner request is open with status BB. Same record, found through the tile screen. I confirmed the path in the End User Manual Plus."
-- **Evidence to read:** the five-step check card; no DISCOPS or tile screen is shown, because none is public.
-- **Frames:** Tee on camera for most of this one. Full frame for the check card.
-- **Common error:** Deciding a lesson does not apply because the screen looks different.
-- **Exercise:** Where do you confirm the current path for a maintenance transaction? **Answer key:** The End User Manual Plus. DA Pam 750-1 sends users there.
+- **Target role:** Any GCSS-Army user who asks for help online
+- **Objective:** Given a problem the viewer cannot solve at the terminal, they write a help request that gives the transaction, the step and the exact message, and they decide whether anything on their screen can be shown in public.
+- **Opening line:** "You're stuck, and the fastest answer is in a group online. Before you snap a picture of the screen, look at what's on it."
+- **Case A (asking in words):** SPC Training-A runs the inbound delivery list for TRN1 and gets a message they don't understand.
+  - Check: what the help request needs: the transaction, the step, the button pressed, and the exact message text.
+  - Find: all four can be written out with no document number, storage location or quantity.
+  - Decide: post the question in words, or ask the help desk, which added an AI chatbot for GCSS-Army in April 2026.
+  - Confirm: the posted question carries no record from the live system.
+  - Status update: "I asked about the message on the inbound delivery list in words, no screen. Waiting on an answer. Unknown: whether the answer fits our build; I'll check it against the End User Manual Plus with SSG Training-C before I act on it."
+- **Case B (one fact changed):** Same question, but SPC Training-A wants to attach a phone photo of the live screen. It shows real document numbers, the unit's storage location and a list of backordered Class IX parts. Pause: "Post it? What's on that screen that isn't yours to share?" Reveal: do not post it. AR 530-1 says not to publish photographs that display sensitive or critical information, and its sample lists name critical item shortages, Class IX demand, and the volume and priority of requisitions. Describe the problem in words, rebuild it on fictional training records, or take it to the help desk or your unit's trainer.
+  - Status update: "I didn't post the screen. It showed our backordered Class IX parts. The question is posted in words, and the help desk has a ticket. Unknown: which answer comes first."
+- **Evidence to read:** a fictional message line, the four parts of a good help request, and the AR 530-1 sample critical information list as a full-frame card.
+- **Frames:** Tee on camera for the open, the pause and the debrief. Full frame for the help request card and the AR 530-1 card, one line boxed at a time.
+- **Common error:** Posting a live screen to get a fast answer.
+- **Exercise:** Your screen shows only a transaction code and an error message, no records. Can you post it? **Answer key:** Check the whole screen first, including the storage location and any document numbers. Army organizations have published transaction code lists themselves, so naming the code is not the problem; the records are. Your unit's critical information list may add more (SOP).
 - **Next watch:** Ep 36. "Next week, the capstone: one Monday in the motor pool."
 - **Sources:**
-  - POLICY: DA Pam 750-1 sends users to the End User Manual Plus for job aids and transaction codes (NAV.3, Verified).
-  - SYSTEM: DISCOPS is tile-based and removes the need to memorize codes (NAV.64, Verified, 2026); no public source dated 2025 or 2026 retires the transaction codes, and the new layers run beside them (NAV.70, Likely; MX.73, Likely); apps are not meant to replace GCSS-Army (NAV.61, Verified, 2026); My Workplace tiles exist (NAV.19, NAV.20, unsettled), so no tile is named on screen.
-  - ADVICE: "The check order outlasts the screen."
-- **Verify before recording:** nothing system-specific is shown. Confirm that the End User Manual Plus is still the reference DA Pam names. **Fallback:** none needed.
+  - POLICY: AR 530-1 para 2-22f, do not publish photographs displaying sensitive or critical information (CMP.11, Verified); critical information can be unclassified (CMP.14, Verified); sample critical information and indicators (CMP.15, CMP.16, Verified); an individual may ask an OPSEC officer to review a product, and the commander's critical information list guides releasability (CMP.13, Verified).
+  - SYSTEM: Army organizations published GCSS-Army transaction code lists (CMP.49, Verified for the Army G-4 pocket guide, 2017); the exposure sits in live records, not in the code (CMP.18, Likely; CMP.50, not re-checked).
+  - CONTEXT: Soldiers learn GCSS-Army through social media groups and experienced users (AUD.1, Verified); the help desk added an AI chatbot for GCSS-Army in April 2026 (AUD.7, Verified).
+  - SOP: your unit's critical information list.
+  - ADVICE: the four parts of a good help request.
+- **Verify before recording:** that the help desk chatbot is still offered on the GCSS-Army service portal; nothing system-specific is shown. **Fallback:** if the chatbot is gone, Case A sends the question to the help desk without naming the chatbot.
 
 ### Episode 36. Capstone: Monday in the Motor Pool
 
@@ -739,21 +741,21 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 - **Target role:** All Season 2 and 3 roles
 - **Objective:** The viewer works three motor pool problems in one session, orders them by urgency, and gives one status update that names each record and each unknown.
 - **Opening line:** "Monday, 0700. Three problems before the maintenance meeting. Let's work them in the right order."
-- **Case A:** The ESR shows TRN-12 NMCS with a starter on the parts list, received and not issued (Episode 19). A request for TRN-07's mirror has sat unfunded since Friday (Episode 30). The light set transfer to HHC is waiting on approval (Episode 13).
+- **Case A:** The ESR shows TRN-12 NMCS, but its starter shows received and not issued on the parts list (Episodes 18 and 19). A request for TRN-07's mirror has sat unfunded since Friday (Episode 30). The light set transfer to HHC is waiting on approval (Episode 13).
   - Check: each record in turn.
-  - Find: the starter can be issued today; the mirror request needs a call to whoever funds it; the transfer waits on the battalion commander.
-  - Decide: issue the starter first, because it returns a vehicle to FMC today. Call about the request second. Note the transfer in the update.
-  - Confirm: TRN-12's work order shows the part issued.
-  - Status update: "TRN-12's starter is issued and going in this morning. TRN-07's mirror request is unfunded since Friday; the S8 has it. The light set transfer waits on the battalion commander."
+  - Find: the starter is on hand, so TRN-12 is no longer waiting on supply and its NMCS status is stale; the mirror request needs a call to whoever funds it; the transfer waits on the battalion commander.
+  - Decide: issue the starter first and set TRN-12 to NMCM, because it can return to FMC today. Call about the request second. Note the transfer in the update.
+  - Confirm: TRN-12's work order shows the part issued, and the ESR shows NMCM.
+  - Status update: "TRN-12's starter is issued and going in this morning; it shows NMCM until the install is done. TRN-07's mirror request is unfunded since Friday; the S8 has it. The light set transfer waits on the battalion commander. Unknown: when the S8 funds the mirror."
 - **Case B (one fact changed):** At 0745 a dispatch request lands for TRN-07 for Wednesday. TRN-07's annual service is past its window (Episode 21). Pause: "What moves to the top?" Reveal: the dispatch. TRN-07 cannot roll. Tell the requester now, offer TRN-12 once it is FMC, and schedule TRN-07's service.
   - Status update: "TRN-07 can't be dispatched Wednesday; its annual is past the window. TRN-12 can go once the starter is in. TRN-07's service is scheduled. Unknown: whether TRN-12 is done by Wednesday."
 - **Evidence to read:** the ESR, the parts list, the unfunded request list, the maintenance plan, the dispatch request.
 - **Frames:** Tee on camera for the open, the reprioritization and the debrief. Full frame for each record as it is worked.
 - **Common error:** Working problems in the order they arrived.
 - **Exercise:** Add a fourth problem: a found water trailer. Where does it go in the order? **Answer key:** Last today; it starts with research and threatens no mission (Episode 26).
-- **Next watch:** back to the master playlist, or the reserve episode Tee releases next.
-- **Sources:** as cited in Episodes 13, 19, 21 and 30.
-- **Verify before recording:** whatever its source episodes still have open.
+- **Next watch:** one end-screen card, for whichever episode Tee releases the following week.
+- **Sources:** as cited in Episodes 13, 18, 19, 21 and 30.
+- **Verify before recording:** whatever its source episodes still have open. **Fallback:** where a source episode used its fallback, the capstone uses the same fallback version of that problem.
 
 ---
 
@@ -767,17 +769,19 @@ These are held because the decision each one teaches is not yet proven, or becau
 | Service Won't Close: Work Order Priority Mismatch | One Reddit post; the workarounds are unverified (AUD.32, unsettled) | EUM+ or the help desk names the approved fix | Same as above |
 | New Commander, Same License: The Reissue That Fails | The cause is unproven; the post gives only the error text (AUD.33, unsettled) | The help desk or master driver office states the cause | Same as above |
 | Tiles: Starting a Count in My Workplace | Tile names and access steps are not public (NAV.19 to NAV.22) | Tee sees the tiles on a live system | Not confirmed by the Playlist 9 verify batch (2027-07-27): drop it |
-| Can I Post This Screen to Ask for Help? | Ready. AR 530-1 bars publishing photos of sensitive or critical information, and its examples include critical item shortages, Class IX demand and requisition volume and priority (CMP.11, CMP.15, CMP.16, Verified). Soldiers learn GCSS-Army from social media groups (AUD.1, Verified) | Tee's ruling on format: a Short pair at launch, or a 6 to 8 minute special | None; it can ship whenever ruled |
+| Your Screen Doesn't Match the Video: Tiles, DISCOPS and the T-Code Path | Its Case B does not change the decision: the check order and the records stay the same, and no tile or DISCOPS screen is public to show (NAV.64, Verified; NAV.70, Likely). It moved out of week 35, and "Stuck at the Screen?" took the slot | Rebuild as a channel trailer or a pinned Short, if Tee rules for it | None needed |
 | What Your GCSS-Army Hours Buy on a 2026 SAP Job Posting | Tee's ruling. GCSS-Army is "desired" and SAP functional analyst experience is "required" on the 2026 EBS-C analyst posting (AUD.42, AUD.55, Likely). The training routes named (AUD.48, AUD.51 to AUD.53) are unsettled, and both postings have closed | Ruling, then live postings re-pulled within two weeks of recording | No live posting found that matches: drop it |
 
 ---
 
 ## 7. Shorts slate
 
-Proposed: two Shorts per long-form, Thursday and Saturday of the same week. The count is Tee's ruling. Format follows the face-on Shorts canon (`docs/devon/TQO_CANON_face-on-shorts-format_v1_2026-10-31.md`): HeyGen avatar, a 50/50 split with the record on top and Tee below, each render carded before it bills, and one comment keyword with a real deliverable delivered within 24 hours.
+Proposed: two Shorts per long-form, Thursday and Saturday of the same week. The count is Tee's ruling. Format follows the face-on Shorts canon (`docs/devon/TQO_CANON_face-on-shorts-format_v1_2026-10-31.md`): HeyGen avatar, a 50/50 split with proof on top and Tee below, each render carded before it bills, and one comment keyword with a real deliverable delivered within 24 hours.
 
-- **Short 1, "The call":** the episode's Case B pause, 45 to 75 seconds. The record, the one changed fact, "What do you do?", then the answer and "the full lesson is on the channel."
-- **Short 2, "The mistake":** the episode's common error, shown on the record, then the fix.
+One exception, which is Tee's ruling: the canon asks for "a real screen recording of the tool being taught, never a staged screen" on top. For GCSS-Army that would put a live system and live records on camera, which the instructor skill forbids and AR 530-1's photograph rule warns against (CMP.11, CMP.15, Verified). These Shorts put the episode's mock training record on top instead, labelled TRAINING ILLUSTRATION and TRAINING DATA, FICTIONAL. No GCSS-Army Short renders until this exception is ruled.
+
+- **Short 1, "The call":** the episode's Case B pause, 45 to 75 seconds. The mock record, the one changed fact, "What do you do?", then the answer, ending on the comment keyword.
+- **Short 2, "The mistake":** the episode's common error, shown on the mock record, then the fix, ending on the same keyword.
 - **Keyword deliverable:** the episode's check card, the 3 to 5 step routine from its debrief, as a one-page PDF on fictional records. No keyword goes live until its card exists and a way to send it within 24 hours has been tested. If that delivery route does not exist by the first Short, Shorts ship without a keyword (kill condition).
 
 | Wk | Thu Short date | Sat Short date | Keyword |
@@ -816,7 +820,7 @@ Proposed: two Shorts per long-form, Thursday and Saturday of the same week. The 
 | 32 | 2027-08-12 | 2027-08-14 | NUMBER |
 | 33 | 2027-08-19 | 2027-08-21 | DEFAULT |
 | 34 | 2027-08-26 | 2027-08-28 | EXPORT |
-| 35 | 2027-09-02 | 2027-09-04 | SCREEN |
+| 35 | 2027-09-02 | 2027-09-04 | ASK |
 | 36 | 2027-09-09 | 2027-09-11 | MOTORPOOL |
 
 ---
@@ -825,18 +829,33 @@ Proposed: two Shorts per long-form, Thursday and Saturday of the same week. The 
 
 Every quality gate below carries a time gate: a budget ceiling and a kill condition.
 
-**Per long-form episode, counted back from its Tuesday:**
+**Per playlist, counted back from its first episode's Tuesday (P):** verification runs once per playlist, so every brief in the playlist locks together.
 
 | When | Gate | Budget | Kill condition |
 |---|---|---|---|
-| T minus 21 days | Brief locked; its verify items join the playlist batch | n/a | Brief not locked: the next ready episode moves up |
-| T minus 14 days | Playlist verify batch done by Tee (CAC terminal or EUM+) | 2 hours per playlist | An item fails: apply that episode's Fallback. The decision itself fails: swap in the next ready episode or a reserve |
-| T minus 10 days | TTS-ready script, run through tee-voice and the instructor review checklist | 1 working day | Checklist not clean after two revision rounds: slip one week |
-| T minus 7 days | Render (balance checked and carded before it bills) | Per the render card | Render fails twice: slip one week |
-| T minus 3 days | Tee watches the cut end to end | 1 viewing plus notes | Not watched by T minus 1: slip one week. Nothing publishes unwatched |
-| T | Publish, with AI use set to Yes in Studio | n/a | Any compliance line missing: do not publish |
+| P minus 21 days | All of the playlist's briefs locked; their verify items sent as one batch | 1 working day per playlist | A brief not locked: it moves behind the playlist's last episode, and the next ready episode takes its slot |
+| P minus 14 days | Verify batch done (section 8, "Who verifies") | 2 hours per playlist | An item fails: apply that episode's Fallback. The decision itself fails: swap in a reserve or the next ready episode |
 
-**Verify batch due dates** (T minus 21 days before each playlist's first episode, so the batch finishes by T minus 14):
+**Per long-form episode, counted back from its own Tuesday (T):**
+
+| When | Gate | Budget | Kill condition |
+|---|---|---|---|
+| T minus 10 days | TTS-ready script, run through tee-voice and the instructor review checklist | 1 working day | Checklist not clean after two revision rounds: slip one week |
+| T minus 7 days | Render, balance checked and carded before it bills | The amount on the card; anything more needs a new card | Render fails twice: slip one week |
+| T minus 3 days | Tee watches the cut end to end | One full viewing plus notes | Not watched by T minus 1: slip one week. Nothing publishes unwatched |
+| T | Publish, with AI use set to Yes in Studio | 30 minutes for upload and metadata | Any compliance line missing: do not publish |
+
+**Per Short (if Shorts are ruled in):**
+
+| When | Gate | Budget | Kill condition |
+|---|---|---|---|
+| After the long-form's T minus 3 watch | Short scripts cut from the watched long-form's Case B and common error | 1 hour for both | Long-form not watched: no Shorts that week |
+| Before its Thursday or Saturday | One render per Short, carded before it bills | The amount on the card; one re-render needs a new card | Render fails twice: drop that Short |
+| Before publish | Tee watches the Short end to end; its keyword card exists and the 24-hour delivery route is tested | One viewing | Not watched, or no card: publish without the keyword, or not at all |
+
+**Who verifies.** Every "Verify before recording" item needs someone with current GCSS-Army access, because the End User Manual Plus and the live system both need a CAC (the addendum's property book bottom line and gap list). Nothing in this plan confirms that Tee, retired, holds that access today. If he does not, a current user he trusts reads the screens and EUM+ for him, without screenshots or copies. If neither is available, every episode records on its Fallback, which drops the system screens and teaches the decision from the regulations. Seasons 2 and 3 then lose most of their transaction codes but keep every Case A and Case B. Who verifies is a ruling.
+
+**Verify batch due dates** (P minus 21 days, so the batch finishes by P minus 14):
 
 | Playlist | First episode | Batch due |
 |---|---|---|
@@ -861,6 +880,8 @@ Before the Playlist 5 and 6 batches, Tee pulls the official DA Pam 750-1 from ar
 
 The GCSS-Army briefs do not fit the current V5 NCO script lane, and nothing here changes V5.
 
+- Tee's direction of 2026-12-01 for TQO and NCO Forge: presenter-led long form with an application example in every video, motion graphics, a high-virality thumbnail and metadata, repurposed to every platform including YouTube Shorts. For the two cuts approved that day he ruled to run them through TQO FINAL V5 (`qEkGOUsNyVaRAmm6`) for "everything after the rendering": script doctor, QA/QC, Jev, packaging and publishing. The recommended route below follows that split.
+
 - `n8n/tqo-v5/build_script_prompt.js` (lines 15 to 30, read 2026-12-02) writes the NCO script for an audience of service members 6 to 24 months from separation, opens on hook formulas such as "Most people are doing this wrong", and picks one of five pillars. GCSS-Army fits pillar 1, Military Foundation, but the prompt has no Case A and Case B, no frame rules, no fictional-record rule and no verify list. The instructor skill bans hype and urgency theater, which those hook formulas can slide into.
 - The avatar route for face-on work is Tee's 2026-11-26 ruling: HeyGen's filmed twin, with the owned lane in MuseTalk workflow `snRyzuQhPxkidipW`.
 - The n8n data table `nco_content` held 56 rows when read at 15:04 UTC on 2026-12-02: 25 Idea, 15 Scripted, 14 Published, 1 Error and 1 Archived. That leaves 41 rows in Idea, Scripted or Error, all leadership, workbook and transition topics across the shows The Forge, NCO After Action, NCO, NCO Forge, Before You Pin, The Hard Conversation and Resume to Robot. What happens to them under the pivot is a ruling. Changing any row is an n8n write and is gated.
@@ -876,7 +897,7 @@ These stay Tee's rulings. The new research moves several of them.
 2. **Voice-clone consent record.** Still a blocker before Episode 1 publishes.
 3. **Northrop Grumman.** The public record names it prime contractor on a GCSS-Army task order on 10 Dec 2007, worth up to $600 million over seven years (CMP.31, Likely), with a $299 million modification on 20 Aug 2012 running to 30 Sep 2017 (CMP.33, Likely). No public source says whether a former trainer may name the company; that sits in Tee's own employment papers (CMP.37, Needs CAC). Never show Northrop Grumman-prepared training material or its logo.
 4. **Teaching transaction codes publicly.** Army organizations have published T-code lists themselves: the Army G-4 hip-pocket guide, file stamp 21 Sep 2017 (CMP.49, Verified). The AR 530-1 exposure sits in live records on a screen, the kinds of items its appendices list (CMP.15, CMP.16, Verified; CMP.18, Likely). Fictional records only, as the skill already requires.
-5. **Army marks (new).** The Army Trademark Licensing Program page lists "U.S. Army" and "United States Army" among Army marks, says company branding with Army marks needs a license, and says even incidental use of insignia must be reviewed by the Army (CMP.28, Likely after re-check; CMP.30 refuted). House rule for this series: no Army seal, emblem, logo, insignia or "Official" in any title, thumbnail or banner. "GCSS-Army" appears only as the name of the system being taught. Whether to ask ATLP (usarmy.trademark-licensing@army.mil) to look at the titles and thumbnails before launch is a ruling.
+5. **Army marks (new).** The Army Trademark Licensing Program page lists "U.S. Army" and "United States Army" among Army marks, says company branding with Army marks needs a license, and says even incidental use of insignia must be reviewed by the Army (CMP.28, Likely after re-check, and the verifier's full read of the ATLP page recorded under CMP.30 in the addendum's refuted list). House rule for this series: no Army seal, emblem, logo, insignia or "Official" in any title, thumbnail or banner. "GCSS-Army" appears only as the name of the system being taught. Whether to ask ATLP (usarmy.trademark-licensing@army.mil) to look at the titles and thumbnails before launch is a ruling.
 6. **Retired rank.** JER 2-503 lets a retiree use a military title when retired status is clear, and bars any use that suggests DoD sponsorship or endorsement (CMP.25, unsettled: the JER PDF could not be re-read). Use "SFC (Ret.)" if the title is used at all.
 7. **SAP (new).** SAP's public naming guide for partners and other third parties says not to put "SAP" in a company or social media account name, and allows referential phrases such as "based on" (CMP.38 unsettled; CMP.39, Likely as corrected: "based on", not "built on"). Recommended description line: "GCSS-Army is based on SAP software. SAP is a trademark or registered trademark of SAP SE in Germany and other countries." Never "SAP" in a series or channel name.
 8. **AI use field (corrects v1).** Set AI use to Yes on every upload. The help page requires disclosure when content "makes a real person appear to say or do something they didn't do", and the avatar delivers lines Tee did not perform on camera; the page does not address avatars of the creator directly (CMP.42, CMP.46, Likely). This matches the disclosure line already in every description.
@@ -890,14 +911,16 @@ These stay Tee's rulings. The new research moves several of them.
 Asked on cards in the session, recommended option first. Listed here so the doc stands alone.
 
 1. Start date: 2027-01-05 (Playlist 1 verify batch due 2026-12-15), a later Tuesday, or no fixed date until Episode 1 clears its verify list.
-2. The 41 leadership, workbook and transition rows in Idea, Scripted or Error: park them, interleave them, or finish them before the pivot.
-3. Shorts per long-form: two, three or none for now.
-4. The career bridge episode: one standalone episode after week 36, a later playlist, or drop it.
-5. Production route for the GCSS-Army episodes: a separate lane outside V5 until a GCSS template exists, a GCSS template inside the V5 NCO branch (an n8n change, its own PR and ruling), or the current V5 NCO branch as is.
-6. Independence statement wording.
-7. An ATLP look at titles and thumbnails before launch, or launch on the house rule.
-8. Naming Northrop Grumman on camera.
-9. The instructor skill's disclosure line: update it to "AI use: Yes" (a canon edit).
+2. Who verifies: Tee on his own GCSS-Army access, a current user he trusts reading for him, or no live checks (every episode on its Fallback).
+3. The 41 leadership, workbook and transition rows in Idea, Scripted or Error: park them, interleave them, or finish them before the pivot.
+4. Shorts per long-form: two, one or none for now.
+5. The Shorts screen exception: mock training records on top in place of the canon's real screen recording, or no GCSS-Army Shorts.
+6. Production route for the GCSS-Army episodes: scripts written with the instructor skill outside V5, then V5's post-render stages as ruled on 2026-12-01; a GCSS template inside the V5 NCO branch (an n8n change, its own PR and ruling); or the current V5 NCO branch as is.
+7. Independence statement wording.
+8. An ATLP look at titles and thumbnails before launch, or launch on the house rule.
+9. Naming Northrop Grumman on camera.
+10. The career bridge episode: one standalone episode after week 36, a later playlist, or drop it.
+11. The instructor skill's disclosure line: update it to "AI use: Yes" (a canon edit).
 
 ---
 
