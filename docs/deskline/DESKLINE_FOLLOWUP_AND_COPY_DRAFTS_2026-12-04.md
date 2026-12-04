@@ -61,7 +61,13 @@ Approved by Tee on a card on 2026-12-04, with the button target open for a rulin
 
 - Heading: Want this set up for you?
 - Line: Deskline sets up missed-call recovery on supported phone accounts. Standard setup is $497 one time, plus any applicable tax.
-- Button: label depends on its target (see Open 3). Checkout target: "See setup scope and price". Email target: "Request a setup review".
+- Button: Request a setup review. Target: an email to tdveal74@tqohq.online. Ruled by Tee on a card on 2026-12-04.
+
+### Opt-in page, new line under the form
+
+Ruled by Tee on a card on 2026-12-04 to cover consent for follow-up email.
+
+- Line: You will also get three short emails about missed-call recovery. Unsubscribe anytime.
 
 ### Price plan 3530781 public name
 
@@ -70,8 +76,8 @@ Current: "Deskline Setup", then an em dash, then "one-time". The dash breaks the
 ## Open for Tee
 
 1. Sender authentication for tqohq.online: confirm it reads Verified under Settings, Email in systeme.io. The API does not expose it.
-2. Email footer and consent: CAN-SPAM requires a valid physical postal address and a working unsubscribe link in commercial email. Confirm systeme.io adds both to every email. The opt-in page never says follow-up emails will be sent; leads outside the US may need that consent. Either add one disclosure line to the opt-in page or rule that sends go to US leads only.
-3. Button target: the order page asks the buyer to tick that they accepted a written scope of work, which a new lead does not have yet. Option: point the button at the scope request (email) instead of the order page.
+2. Email footer and consent: CAN-SPAM requires a valid physical postal address and a working unsubscribe link in commercial email. Confirm systeme.io adds both to every email. Consent: settled on 2026-12-04 with the opt-in disclosure line above, which Tee publishes before the first send.
+3. Button target: settled on 2026-12-04. The button sends an email scope request, because the order page asks buyers to confirm a written scope a new lead does not have.
 4. Stripe: the payment-methods read lists Stripe card, Klarna, Apple Pay and Google Pay, which suggests a live connection. Unverified until Tee runs a test checkout.
 5. Tax: the order page already discloses "plus any applicable tax", and the copy above now says the same. Whether tax is actually charged depends on systeme.io tax settings, unverified.
 6. Reply-to: Email 3 says "Reply to this email". Confirm the sequence's reply-to is tdveal74@tqohq.online.
