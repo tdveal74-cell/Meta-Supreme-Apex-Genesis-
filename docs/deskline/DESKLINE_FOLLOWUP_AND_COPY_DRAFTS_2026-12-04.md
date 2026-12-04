@@ -6,7 +6,7 @@ Facts used, each read from the live account or its public pages on 2026-12-04: f
 
 ## Sequence: trigger on tag `lead-missed-call`
 
-### Email 1, sent right after opt-in
+### Email 1, day 0, right after opt-in
 
 Subject: Your missed-call checklist
 
@@ -21,7 +21,7 @@ A notepad is enough for this. You do not need new software to start.
 Tee
 Deskline
 
-### Email 2, two days later
+### Email 2, day 2
 
 Subject: What to say when you call back
 
@@ -29,16 +29,16 @@ Hi,
 
 Step 4 on the checklist is the first response after a missed call. Here is one example you can adapt, written for a made-up plumbing company:
 
-"Hi, this is Northside Plumbing returning your call from earlier. Sorry we missed you. What can we help with? If it is easier, reply with a good time and we will call you back."
+Sent as a text: "Hi, this is Northside Plumbing. Sorry we missed your call earlier. What can we help with? If it is easier, reply with a good time and we will call you back."
 
 It has four parts: who you are, that you saw the missed call, a question about what they need, and one clear next step. Change the words so it sounds like you. Keep the four parts.
 
-If you send it as a text, confirm the caller agreed to texts and that you handle opt-outs before you turn anything on.
+If you use automated calls or texts, confirm consent, opt-out handling and the requirements that apply to your business before you turn anything on.
 
 Tee
 Deskline
 
-### Email 3, five days after opt-in
+### Email 3, day 5
 
 Subject: If you want it set up for you
 
@@ -46,7 +46,7 @@ Hi,
 
 If working through the checklist yourself is not how you want to spend your week, Deskline can set it up with you.
 
-Here is how it works. You email me your business type, service area and how missed calls are handled today. We agree a written scope that covers what gets set up, the timing and any ongoing provider costs. Setup is $497, one time, and you pay only after the scope is agreed.
+Here is how it works. You email me your business type, service area and how missed calls are handled today. We agree a written scope that covers what gets set up, the timing and any ongoing provider costs. Standard setup covers one business, one phone number and one missed-call workflow, and it is $497 one time plus any applicable tax. Anything beyond that is agreed separately. You pay only after the scope is agreed.
 
 Reply to this email to start. Please do not send customer records or payment details.
 
@@ -60,8 +60,8 @@ Deskline
 Approved by Tee on a card on 2026-12-04, with the button target open for a ruling (see Open).
 
 - Heading: Want this set up for you?
-- Line: Deskline sets up missed-call recovery for your business. One-time setup, $497.
-- Button: See what setup includes
+- Line: Deskline sets up missed-call recovery on supported phone accounts. Standard setup is $497 one time, plus any applicable tax.
+- Button: label depends on its target (see Open 3). Checkout target: "See setup scope and price". Email target: "Request a setup review".
 
 ### Price plan 3530781 public name
 
@@ -70,7 +70,8 @@ Current: "Deskline Setup", then an em dash, then "one-time". The dash breaks the
 ## Open for Tee
 
 1. Sender authentication for tqohq.online: confirm it reads Verified under Settings, Email in systeme.io. The API does not expose it.
-2. Postal address in the email footer: US law (CAN-SPAM) requires a valid physical postal address in commercial email. Confirm systeme.io adds one from the account settings.
-3. Button target: the order page says scope is agreed before purchase, so a button that goes straight to checkout skips that step. Option: point the button at the scope request (email) instead of the order page.
+2. Email footer and consent: CAN-SPAM requires a valid physical postal address and a working unsubscribe link in commercial email. Confirm systeme.io adds both to every email. The opt-in page never says follow-up emails will be sent; leads outside the US may need that consent. Either add one disclosure line to the opt-in page or rule that sends go to US leads only.
+6. Reply-to: Email 3 says "Reply to this email". Confirm the sequence's reply-to is tdveal74@tqohq.online.
+3. Button target: the order page asks the buyer to tick that they accepted a written scope of work, which a new lead does not have yet. Option: point the button at the scope request (email) instead of the order page.
 4. Stripe: the payment-methods read lists Stripe card, Klarna, Apple Pay and Google Pay, which suggests a live connection. Unverified until Tee runs a test checkout.
-5. Tax: the price plan's tax behavior is exclusive and tax is not disabled, so tax may be added on top of $497. Unverified.
+5. Tax: the order page already discloses "plus any applicable tax", and the copy above now says the same. Whether tax is actually charged depends on systeme.io tax settings, unverified.
