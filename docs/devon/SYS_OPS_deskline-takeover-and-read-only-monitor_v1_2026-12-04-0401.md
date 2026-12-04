@@ -11,15 +11,15 @@ Status record for the Deskline arc of 2026-12-04. Deskline is Tee's missed-call 
 The systeme.io public API (`https://api.systeme.io/api/`, header `X-API-Key`), through a network secret saved by Tee on the TQO cloud environment.
 
 - The first key Tee made read his main systeme.io account: 1 contact, 0 tags, 0 funnels. Each systeme.io account has its own keys. The Deskline sub-account key replaced it. Funnel 7775397 being visible is the check that a key reads Deskline.
-- Funnel 7775397 "Deskline Opt-in" to offer, four steps: opt-in `/9c583b98`, thank-you `/09767966`, order `/5081fa6e`, confirmation `/c2f5b2b3`.
-- Offer 5480433 on product 3474820. Price plan 3530781: 49700 usd cents, one shot, Stripe card. The order page discloses "plus any applicable tax" and a standard scope of one business, one number and one workflow.
+- Funnel 7775397, named "Deskline Opt-in" then an arrow then "Offer", four steps: opt-in `/9c583b98`, thank-you `/09767966`, order `/5081fa6e`, confirmation `/c2f5b2b3`.
+- Offer 5480433 on product 3474820, sold by Stripe card per the offer's sale settings. Price plan 3530781: 49700 usd cents, one shot, tax behavior exclusive; the offer has tax not disabled. The order page discloses "plus any applicable tax" and a standard scope of one business, one number and one workflow.
 - Automation rule 2503657, active: form subscribed, add tag. Tag `lead-missed-call`. Two contacts, both tagged, created 2026-11-05 between 6 and 8 PM ET, likely Tee's own tests (unverified).
-- Zero campaigns, automation emails, newsletters, webhooks, coupons, courses, communities, booking events and SMS templates. No Twilio account.
+- Zero campaigns, automation emails, newsletters, webhooks, coupons, courses, communities, booking events and SMS templates. The SMS phone-numbers read answered "Twilio account not found".
 - The payment-methods read for usd lists Stripe card, Klarna, Apple Pay and Google Pay. That suggests Stripe is connected; only a test checkout by Tee settles it.
 
 ## What was built
 
-1. `docs/deskline/DESKLINE_FOLLOWUP_AND_COPY_DRAFTS_2026-12-04.md`: three follow-up emails on the `lead-missed-call` tag (day 0, day 2, day 5), the thank-you block that replaces "Create Your Free Account", one opt-in disclosure line and a dash-free name for price plan 3530781. A fresh critic returned PASS-WITH-CONDITIONS with nine findings and no blockers; the order page claims were re-read live before acting and all nine were fixed. Merged as PR #508, merge commit `532daff`, after all six CI jobs passed on head `ee618c7`.
+1. `docs/deskline/DESKLINE_FOLLOWUP_AND_COPY_DRAFTS_2026-12-04.md`: three follow-up emails on the `lead-missed-call` tag (day 0, day 2, day 5), the thank-you block that replaces "Create Your Free Account", one opt-in disclosure line and a dash-free name for price plan 3530781. A fresh critic returned PASS-WITH-CONDITIONS with nine findings and no blockers; the order page claims were re-read live before acting and all nine were fixed. Merged as PR #508, merge commit `532daff`, after all five GitHub Actions jobs passed on head `ee618c7`.
 2. n8n workflow `hPvXccBnE37KjhLK` "Deskline Monitor (read only)", 17 nodes, published at version `718b189c`. Read back after publishing: `active` true and `activeVersionId` equal to `versionId`. It reads seven systeme.io collections and the opt-in and order pages, writes one row to data table `deskline_receipts` (`nOb2OJTKOw5jxcCd`) and emails Tee on the shared SMTP credential `AgSGuaA2pnZsrZcJ` only on the first run or a finding the last emailed receipt did not carry. It never writes to systeme.io and never contacts a lead; receipts keep contact ids and counts only.
 3. Test run 10987 succeeded: every finding matched the audit, row 1 written, first receipt emailed, `emailed` flipped to yes after the send. Test run 10988 succeeded: row 2 written, no email, which is the designed behavior for a repeated finding. The n8n credential `XvesPOcGQOQx5WN9` "Systeme.io" reads the Deskline sub-account.
 
@@ -32,7 +32,7 @@ The systeme.io public API (`https://api.systeme.io/api/`, header `X-API-Key`), t
 ## Unverified
 
 - Whether the n8n server runs on Eastern time, so whether cron `40 7 * * *` means 7:40 AM ET. A check of the first scheduled run is set for 2026-12-04 at 14:15Z.
-- Whether Stripe is connected and whether tax is charged on top of $497.
+- Whether Stripe is connected, and whether tax is charged on top of $497. The tax fields above allow it; they do not show a tax is configured.
 
 ## Where the record lives
 
