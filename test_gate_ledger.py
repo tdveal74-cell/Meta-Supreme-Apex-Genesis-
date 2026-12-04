@@ -2235,9 +2235,13 @@ def test_systeme_writes_are_gated(server, verb):
 
 @pytest.mark.parametrize("server", SYSTEME_SERVERS)
 @pytest.mark.parametrize("verb", SYSTEME_READS)
-def test_systeme_reads_pass_without_a_signal(server, verb):
+def test_systeme_reads_are_gated_for_now(server, verb):
+    # Ruled by Tee 2026-12-04 on a card, "Gate all tools for now": no word rule
+    # separated systeme.io reads from writes, so reads need a signal too until
+    # an exact read list from the live connector replaces this.
     tool = f"mcp__{server}__{verb}"
-    assert gate.classify(tool, {}) == (None, False), tool
+    cls, gated = gate.classify(tool, {})
+    assert cls == verb and gated, tool
 
 
 # Compound names that start with a read word but act, measured passing as reads
@@ -2261,9 +2265,20 @@ def test_systeme_compound_names_that_act_are_gated(server, verb):
     assert cls == verb and gated, tool
 
 
-@pytest.mark.parametrize("verb", ("listContacts", "getContact", "get_contact_tags", "list_funnel_steps"))
-def test_systeme_plain_reads_pass(verb):
-    assert gate.classify(f"mcp__claude_ai_Systeme_io__{verb}", {}) == (None, False)
+# Names the third 2026-12-04 verifier found passing the word rule, before every
+# systeme.io tool was gated.
+SYSTEME_ROUND_THREE = (
+    "get_contact_unenroll", "find_order_fulfill", "list_invoice_bill",
+    "lookup_coupon_redeem", "getCouponRedeem", "show_member_suspend",
+    "view_order_ship", "search_contact_block", "get-affiliate-payout",
+    "listContacts", "getContact",
+)
+
+
+@pytest.mark.parametrize("verb", SYSTEME_ROUND_THREE)
+def test_every_systeme_tool_is_gated(verb):
+    cls, gated = gate.classify(f"mcp__claude_ai_Systeme_io__{verb}", {})
+    assert cls == verb and gated, verb
 
 
 # Names the second 2026-12-04 verifier found still passing after the denylist.
