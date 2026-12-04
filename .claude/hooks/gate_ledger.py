@@ -203,6 +203,40 @@ READ_VERB = re.compile(
     r"send_feedback|test_workflow$)",
     re.I,
 )
+# systeme.io reads are stricter than READ_VERB, which is a bare prefix: a
+# critic on 2026-12-04 measured checkout_create, get_or_create_contact and
+# preview_and_send passing as reads. On a systeme server a tool is a read only
+# when its first word is a whole read word and no word in its name is a write
+# word, so a compound name that also acts is gated. This tightens only; it
+# implements Tee's ruling of 2026-12-04, "Gate writes, reads free".
+SYSTEME = "systeme"
+SYSTEME_READ_FIRST = frozenset({
+    "get", "list", "search", "read", "describe", "fetch", "query", "show", "find",
+    "count", "view", "lookup", "status", "whoami", "ping", "help", "inspect",
+})
+SYSTEME_WRITE_WORD = frozenset({
+    "create", "update", "upsert", "delete", "remove", "add", "readd", "send", "post",
+    "put", "patch", "publish", "unpublish", "charge", "refund", "checkout", "pay",
+    "apply", "replace", "set", "reset", "unsubscribe", "subscribe", "reply", "enroll",
+    "tag", "untag", "move", "copy", "duplicate", "import", "export", "upload",
+    "schedule", "cancel", "archive", "restore", "merge", "assign", "activate",
+    "deactivate", "enable", "disable", "start", "stop", "trigger", "run", "execute",
+    "write", "edit", "change", "save", "submit", "broadcast", "email", "mail",
+})
+
+
+def _words(name):
+    spaced = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", name)
+    return [w for w in re.split(r"[^A-Za-z0-9]+", spaced.lower()) if w]
+
+
+def _is_systeme_read(verb):
+    words = _words(verb)
+    if not words or words[0] not in SYSTEME_READ_FIRST:
+        return False
+    return not any(w in SYSTEME_WRITE_WORD for w in words)
+
+
 # Hostinger tools carry their own prefix, so they are caught under any server
 # name, a UUID included.
 HOSTINGER_WRITE = re.compile(
@@ -1091,6 +1125,8 @@ def classify(tool_name, tool_input, cwd="", now=None, shape_only=False):
         return suffix, True
     if "desktop_commander" in server and suffix in DESKTOP_COMMANDER_GATED_READS:
         return suffix, True
+    if SYSTEME in server:
+        return (None, False) if _is_systeme_read(suffix) else (suffix, True)
     if any(_is_server(server, name) and suffix in reads
            for name, reads in SERVER_READS.items()):
         return None, False

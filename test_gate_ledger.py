@@ -2238,3 +2238,29 @@ def test_systeme_writes_are_gated(server, verb):
 def test_systeme_reads_pass_without_a_signal(server, verb):
     tool = f"mcp__{server}__{verb}"
     assert gate.classify(tool, {}) == (None, False), tool
+
+
+# Compound names that start with a read word but act, measured passing as reads
+# by the 2026-12-04 critic before the systeme rule was tightened.
+SYSTEME_COMPOUND_WRITES = (
+    "get_or_create_contact", "find_or_create_contact", "checkout_create",
+    "check_and_charge", "prepare_email_broadcast", "validate_and_publish_page",
+    "preview_and_send", "status_update", "resolve_refund",
+    "calculate_and_apply_discount", "lookup_and_delete", "list_and_delete_contacts",
+    "search_and_replace", "view_and_unsubscribe", "help_desk_reply", "readd_tag",
+    "count_down_timer_create", "http-post", "createContact", "sendEmail",
+    "getOrCreateContact", "download_contacts",
+)
+
+
+@pytest.mark.parametrize("server", SYSTEME_SERVERS)
+@pytest.mark.parametrize("verb", SYSTEME_COMPOUND_WRITES)
+def test_systeme_compound_names_that_act_are_gated(server, verb):
+    tool = f"mcp__{server}__{verb}"
+    cls, gated = gate.classify(tool, {})
+    assert cls == verb and gated, tool
+
+
+@pytest.mark.parametrize("verb", ("listContacts", "getContact", "get_contact_tags", "list_funnel_steps"))
+def test_systeme_plain_reads_pass(verb):
+    assert gate.classify(f"mcp__claude_ai_Systeme_io__{verb}", {}) == (None, False)
