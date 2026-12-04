@@ -2264,3 +2264,21 @@ def test_systeme_compound_names_that_act_are_gated(server, verb):
 @pytest.mark.parametrize("verb", ("listContacts", "getContact", "get_contact_tags", "list_funnel_steps"))
 def test_systeme_plain_reads_pass(verb):
     assert gate.classify(f"mcp__claude_ai_Systeme_io__{verb}", {}) == (None, False)
+
+
+# Names the second 2026-12-04 verifier found still passing after the denylist.
+SYSTEME_ROUND_TWO = (
+    "get_or_insert_contact", "getOrInsertContact", "get_and_mark_read",
+    "read_and_mark_as_read", "fetch_and_sync", "fetchAndSync", "find_and_invite",
+    "search_and_destroy", "searchAndDestroy", "get_and_resend", "get_or_provision",
+    "get_or_new", "list_and_notify", "list_and_approve", "listAndApprove",
+    "get_and_complete_order", "status_and_retry", "lookup_and_register",
+    "get_and_lock", "get_and_grant", "get_and_purge", "get_then_dispatch",
+    "getContactAndSENDEmail", "get_mark_read", "list_void_orders",
+)
+
+
+@pytest.mark.parametrize("verb", SYSTEME_ROUND_TWO)
+def test_systeme_round_two_names_are_gated(verb):
+    cls, gated = gate.classify(f"mcp__claude_ai_Systeme_io__{verb}", {})
+    assert cls == verb and gated, verb

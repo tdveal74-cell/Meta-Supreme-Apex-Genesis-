@@ -207,8 +207,12 @@ READ_VERB = re.compile(
 # critic on 2026-12-04 measured checkout_create, get_or_create_contact and
 # preview_and_send passing as reads. On a systeme server a tool is a read only
 # when its first word is a whole read word and no word in its name is a write
-# word, so a compound name that also acts is gated. This tightens only; it
-# implements Tee's ruling of 2026-12-04, "Gate writes, reads free".
+# word, so a compound name that also acts is gated. A second verifier the same
+# day found verbs no denylist names (get_or_insert_contact, get_and_mark_read,
+# fetch_and_sync), so any name joining clauses with and, or or then is gated
+# whatever its verbs, and a run of capitals is split (SENDEmail is send, email).
+# This tightens only; it implements Tee's ruling of 2026-12-04, "Gate writes,
+# reads free". An exact list of reads from the live connector is the end state.
 SYSTEME = "systeme"
 SYSTEME_READ_FIRST = frozenset({
     "get", "list", "search", "read", "describe", "fetch", "query", "show", "find",
@@ -222,17 +226,27 @@ SYSTEME_WRITE_WORD = frozenset({
     "schedule", "cancel", "archive", "restore", "merge", "assign", "activate",
     "deactivate", "enable", "disable", "start", "stop", "trigger", "run", "execute",
     "write", "edit", "change", "save", "submit", "broadcast", "email", "mail",
+    "insert", "mark", "sync", "invite", "destroy", "resend", "provision", "notify",
+    "approve", "complete", "retry", "register", "lock", "unlock", "grant", "revoke",
+    "clone", "regenerate", "purge", "dispatch", "void", "capture", "transfer",
+    "new", "sendemail",
 })
 
 
+SYSTEME_CLAUSE_JOIN = frozenset({"and", "or", "then"})
+
+
 def _words(name):
-    spaced = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", name)
+    spaced = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1_\2", name)
+    spaced = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", spaced)
     return [w for w in re.split(r"[^A-Za-z0-9]+", spaced.lower()) if w]
 
 
 def _is_systeme_read(verb):
     words = _words(verb)
     if not words or words[0] not in SYSTEME_READ_FIRST:
+        return False
+    if any(w in SYSTEME_CLAUSE_JOIN for w in words[1:]):
         return False
     return not any(w in SYSTEME_WRITE_WORD for w in words)
 
