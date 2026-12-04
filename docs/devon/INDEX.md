@@ -112,6 +112,7 @@ older docs share the topic.
 - n8n-cloud-to-vps-migration-verified: SYS_OPS_n8n-cloud-to-vps-migration-verified_v1_2026-09-10.md (2026-09-10), 0 older
 - n8n-telemetry-adversary: SYS_OPS_n8n-telemetry-adversary_v1_2026-09-10.md (2026-09-10), 0 older
 - n8n-verb-gauntlet-six-ticks: SYS_OPS_n8n-verb-gauntlet-six-ticks_v1_2026-09-10.md (2026-09-10), 0 older
+- nco-forge-gcss-calendar-v2: SYS_OPS_nco-forge-gcss-calendar-v2_v1_2026-12-02-1656.md (2026-12-02), 0 older
 - nco-sources-and-the-expansion-fix: SYS_OPS_nco-sources-and-the-expansion-fix_v1_2026-10-07-1316.md (2026-10-07), 0 older
 - nco30-rebuilt-on-the-clean-source-and-row-46-at-91: SYS_OPS_nco30-rebuilt-on-the-clean-source-and-row-46-at-91_v1_2026-10-28-0328.md (2026-10-28), 0 older
 - nebius-mcp-on-editforge-vps: SYS_OPS_nebius-mcp-on-editforge-vps_v1_2026-10-16-2056.md (2026-10-16), 0 older
