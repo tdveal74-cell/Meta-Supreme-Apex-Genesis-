@@ -2297,3 +2297,15 @@ SYSTEME_ROUND_TWO = (
 def test_systeme_round_two_names_are_gated(verb):
     cls, gated = gate.classify(f"mcp__claude_ai_Systeme_io__{verb}", {})
     assert cls == verb and gated, verb
+
+
+@pytest.mark.parametrize("server", SYSTEME_SERVERS + ("n8n_systeme", "wavespeed_systeme"))
+@pytest.mark.parametrize("verb,tool_input", [
+    ("test_workflow", {}), ("merge_pull_request", {}),
+    ("generate_image", {"estimate_only": True}), ("add_data_table_rows", {}),
+])
+def test_no_earlier_branch_passes_a_systeme_call(server, verb, tool_input):
+    # The systeme check runs before the ledger only, reflection row and
+    # WaveSpeed estimate branches, which a 2026-12-04 verifier found passing.
+    cls, gated = gate.classify(f"mcp__{server}__{verb}", tool_input)
+    assert cls == verb and gated, (server, verb)

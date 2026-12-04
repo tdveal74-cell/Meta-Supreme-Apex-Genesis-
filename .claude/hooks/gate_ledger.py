@@ -1081,6 +1081,11 @@ def classify(tool_name, tool_input, cwd="", now=None, shape_only=False):
     suffix = parts[-1]
     server = parts[1].lower() if len(parts) > 2 else ""
     server = SERVER_ALIASES.get(server, server)
+    # First, before any branch that can pass a call: every systeme.io tool is
+    # gated (see SYSTEME). A verifier on 2026-12-04 found test_workflow and
+    # merge_pull_request passing as ledger only when this ran later.
+    if SYSTEME in server:
+        return suffix, True
     if suffix in LEDGER_ONLY_SUFFIXES:
         return suffix, False
     if suffix == "add_data_table_rows" and _is_reflection_row(
@@ -1100,8 +1105,6 @@ def classify(tool_name, tool_input, cwd="", now=None, shape_only=False):
     if HOSTINGER_WRITE.match(suffix):
         return suffix, True
     if "desktop_commander" in server and suffix in DESKTOP_COMMANDER_GATED_READS:
-        return suffix, True
-    if SYSTEME in server:
         return suffix, True
     if any(_is_server(server, name) and suffix in reads
            for name, reads in SERVER_READS.items()):
