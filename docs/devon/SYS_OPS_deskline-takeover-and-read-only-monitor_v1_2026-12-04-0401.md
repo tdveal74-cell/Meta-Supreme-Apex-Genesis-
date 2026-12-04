@@ -29,9 +29,14 @@ The systeme.io public API (`https://api.systeme.io/api/`, header `X-API-Key`), t
 - No page in systeme.io was edited. Tee pastes the thank-you block, the opt-in line and the price plan rename himself.
 - The claude.ai systeme.io connector was not connected. If it is, it grants write access and is not on the outward gate list until that is ruled.
 
+## Settled after the first draft of this doc (2026-12-04, about 04:05Z)
+
+- Time zone: the server default could not be proved Eastern (the Build 12 feeder, which fires at 07:00Z daily, sets America/New_York on itself). On Tee's card the monitor's workflow setting `timezone` was set to America/New_York and read back. The setting lives on the workflow, not the version, so `activeVersionId` stayed `718b189c`. A check of the first scheduled run is set for 14:15Z; it should have fired at 12:40Z.
+- The first receipt reached Tee's Gmail: one thread, subject "Deskline: first receipt", from and to Tee's own address.
+- Sending domain DNS for tqohq.online, read over DNS-over-HTTPS: SPF is `v=spf1 include:_spf.google.com ~all` (Google only, no systeme.io include), DMARC is `p=none`, MX is Google. No DKIM record answered at the selectors tried (sio1, sio2, systeme, s1, s2, google, default, k1); systeme.io's selector is not known from here. Sender authentication for systeme.io is not complete on the SPF side, so Deskline mail from that address should not send until Tee adds the records systeme.io shows.
+
 ## Unverified
 
-- Whether the n8n server runs on Eastern time, so whether cron `40 7 * * *` means 7:40 AM ET. A check of the first scheduled run is set for 2026-12-04 at 14:15Z.
 - Whether Stripe is connected, and whether tax is charged on top of $497. The tax fields above allow it; they do not show a tax is configured.
 
 ## Where the record lives
@@ -48,7 +53,7 @@ ARTIFACT: Deskline takeover: read-only systeme.io audit, follow-up and copy draf
 DATE: 2026-12-04
 DECISIONS: Deskline runs fully autonomous inside fixed limits with no exception path, and every send, publish, price change or delete goes to Tee on a card; the agent runs in n8n; build both the follow-up drafts and the page copy fixes; the thank-you free block becomes paid setup copy with a "Request a setup review" button that opens an email scope request; consent is covered by an opt-in disclosure line; the read-only monitor is published (Tee, cards of 2026-12-04)
 FINDINGS: no follow-up email of any kind exists, so leads are only tagged; the first API key read Tee's main account, not Deskline; the approved checkout button skipped the order page's written scope step; the first drafts stated $497 without the tax and standard scope the order page discloses; the price plan name carries an em dash; Stripe appears connected but is unverified
-OPEN: Tee pastes the thank-you block, opt-in line and price plan rename; Tee confirms sender auth, footer postal address and unsubscribe link, and reply-to; Tee runs a Stripe test checkout; whether tax is charged; load the three emails into systeme.io as drafts and put turning them on to Tee on a card; confirm the monitor's time zone from its first scheduled run
+OPEN: Tee adds the systeme.io sender records for tqohq.online (SPF lists Google only); Tee pastes the thank-you block, opt-in line and price plan rename; Tee confirms sender auth, footer postal address and unsubscribe link, and reply-to; Tee runs a Stripe test checkout; whether tax is charged; load the three emails into systeme.io as drafts and put turning them on to Tee on a card; confirm the monitor's first scheduled run fired at 7:40 AM ET
 STATUS: drafts merged as PR #508; monitor hPvXccBnE37KjhLK published and proved by test runs 10987 and 10988; nothing sent to any lead and nothing changed in systeme.io
 TOKEN: dcp_claude_f18d1fd0d3e6a354456d28bfbbe62973b702de8f
 ```
