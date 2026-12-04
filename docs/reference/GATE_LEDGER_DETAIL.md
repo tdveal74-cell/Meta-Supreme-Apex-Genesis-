@@ -25,7 +25,7 @@ is the number; this paragraph is not.
 - Gated: every n8n write (publish, unpublish, archive, execute, update,
   restore, data table writes, folder moves); every tool on a server named
   Railway, Airtable, Vercel, Supabase, Hostinger, Rakazo, Blotato, Docusign,
-  Zapier, Remote Desktop Commander, Runpod, Graphify, WaveSpeed or VideoGen except a read (get, list, search, describe, query and the like, listed
+  Zapier, Remote Desktop Commander, Runpod, Graphify, WaveSpeed or VideoGen except a read, every systeme.io tool including reads (ruled 2026-12-04, "Gate all tools for now", until an exact read list from the live connector replaces it) (get, list, search, describe, query and the like, listed
   in `READ_VERB`), and except a WaveSpeed generate, edit or extend call that only asks for a price (`estimate_only` true); GitHub Actions triggers; Drive trash; a curl that writes to a
   non-local host; a wget that posts to one; `gh workflow run`, `gh api` writes
   and GraphQL mutations, `gh release`, `gh repo`, `gh secret` and `gh variable`

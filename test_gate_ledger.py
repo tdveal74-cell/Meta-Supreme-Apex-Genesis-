@@ -2208,3 +2208,104 @@ def test_oversize_does_not_hide_content_from_the_unicode_guard(tmp_path):
     result = gate.run("pre", p, NOW)
     assert result["hookSpecificOutput"]["permissionDecision"] == "deny"
     assert "U+202E" in result["hookSpecificOutput"]["permissionDecisionReason"]
+
+
+# systeme.io, ruled by Tee 2026-12-04 on a card, "Gate writes, reads free". The
+# connector was not yet connected when this was written, so the tool names
+# below are representative of the platform's actions, not read from a live
+# listing. Any non-read verb on a server named for systeme is gated.
+SYSTEME_SERVERS = ("systeme", "systeme-io", "claude_ai_Systeme_io", "claude_ai_systeme_io")
+SYSTEME_WRITES = (
+    "create_contact", "update_contact", "delete_contact", "add_tag_to_contact",
+    "send_email", "create_campaign", "update_price_plan", "publish_page",
+    "update_funnel_step", "create_coupon",
+)
+SYSTEME_READS = (
+    "get_contacts", "list_funnels", "list_tags", "get_price_plan", "search_contacts",
+)
+
+
+@pytest.mark.parametrize("server", SYSTEME_SERVERS)
+@pytest.mark.parametrize("verb", SYSTEME_WRITES)
+def test_systeme_writes_are_gated(server, verb):
+    tool = f"mcp__{server}__{verb}"
+    cls, gated = gate.classify(tool, {})
+    assert cls == verb and gated, tool
+
+
+@pytest.mark.parametrize("server", SYSTEME_SERVERS)
+@pytest.mark.parametrize("verb", SYSTEME_READS)
+def test_systeme_reads_are_gated_for_now(server, verb):
+    # Ruled by Tee 2026-12-04 on a card, "Gate all tools for now": no word rule
+    # separated systeme.io reads from writes, so reads need a signal too until
+    # an exact read list from the live connector replaces this.
+    tool = f"mcp__{server}__{verb}"
+    cls, gated = gate.classify(tool, {})
+    assert cls == verb and gated, tool
+
+
+# Compound names that start with a read word but act, measured passing as reads
+# by the 2026-12-04 critic before the systeme rule was tightened.
+SYSTEME_COMPOUND_WRITES = (
+    "get_or_create_contact", "find_or_create_contact", "checkout_create",
+    "check_and_charge", "prepare_email_broadcast", "validate_and_publish_page",
+    "preview_and_send", "status_update", "resolve_refund",
+    "calculate_and_apply_discount", "lookup_and_delete", "list_and_delete_contacts",
+    "search_and_replace", "view_and_unsubscribe", "help_desk_reply", "readd_tag",
+    "count_down_timer_create", "http-post", "createContact", "sendEmail",
+    "getOrCreateContact", "download_contacts",
+)
+
+
+@pytest.mark.parametrize("server", SYSTEME_SERVERS)
+@pytest.mark.parametrize("verb", SYSTEME_COMPOUND_WRITES)
+def test_systeme_compound_names_that_act_are_gated(server, verb):
+    tool = f"mcp__{server}__{verb}"
+    cls, gated = gate.classify(tool, {})
+    assert cls == verb and gated, tool
+
+
+# Names the third 2026-12-04 verifier found passing the word rule, before every
+# systeme.io tool was gated.
+SYSTEME_ROUND_THREE = (
+    "get_contact_unenroll", "find_order_fulfill", "list_invoice_bill",
+    "lookup_coupon_redeem", "getCouponRedeem", "show_member_suspend",
+    "view_order_ship", "search_contact_block", "get-affiliate-payout",
+    "listContacts", "getContact",
+)
+
+
+@pytest.mark.parametrize("verb", SYSTEME_ROUND_THREE)
+def test_every_systeme_tool_is_gated(verb):
+    cls, gated = gate.classify(f"mcp__claude_ai_Systeme_io__{verb}", {})
+    assert cls == verb and gated, verb
+
+
+# Names the second 2026-12-04 verifier found still passing after the denylist.
+SYSTEME_ROUND_TWO = (
+    "get_or_insert_contact", "getOrInsertContact", "get_and_mark_read",
+    "read_and_mark_as_read", "fetch_and_sync", "fetchAndSync", "find_and_invite",
+    "search_and_destroy", "searchAndDestroy", "get_and_resend", "get_or_provision",
+    "get_or_new", "list_and_notify", "list_and_approve", "listAndApprove",
+    "get_and_complete_order", "status_and_retry", "lookup_and_register",
+    "get_and_lock", "get_and_grant", "get_and_purge", "get_then_dispatch",
+    "getContactAndSENDEmail", "get_mark_read", "list_void_orders",
+)
+
+
+@pytest.mark.parametrize("verb", SYSTEME_ROUND_TWO)
+def test_systeme_round_two_names_are_gated(verb):
+    cls, gated = gate.classify(f"mcp__claude_ai_Systeme_io__{verb}", {})
+    assert cls == verb and gated, verb
+
+
+@pytest.mark.parametrize("server", SYSTEME_SERVERS + ("n8n_systeme", "wavespeed_systeme"))
+@pytest.mark.parametrize("verb,tool_input", [
+    ("test_workflow", {}), ("merge_pull_request", {}),
+    ("generate_image", {"estimate_only": True}), ("add_data_table_rows", {}),
+])
+def test_no_earlier_branch_passes_a_systeme_call(server, verb, tool_input):
+    # The systeme check runs before the ledger only, reflection row and
+    # WaveSpeed estimate branches, which a 2026-12-04 verifier found passing.
+    cls, gated = gate.classify(f"mcp__{server}__{verb}", tool_input)
+    assert cls == verb and gated, (server, verb)

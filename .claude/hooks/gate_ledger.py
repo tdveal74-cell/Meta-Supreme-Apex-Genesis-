@@ -133,6 +133,15 @@ NAMED_SERVERS = (
     # beside it as videogen-docs, whose four tools are all documentation reads,
     # listed by name in SERVER_READS below.
     "videogen",
+    # systeme.io, the funnel, email and checkout platform Deskline sells
+    # through. Ruled by Tee 2026-12-04 on a card, "Gate writes, reads free",
+    # when he chose to connect the claude.ai systeme.io connector, which can
+    # send email, publish pages, change prices and delete contacts. Matches the
+    # connector name and a direct "systeme" registration. Since the same day's
+    # "Gate all tools for now" card every tool on it is gated, reads included
+    # (see SYSTEME below). A connector that arrives under a UUID is covered
+    # only once SERVER_ALIASES maps it.
+    "systeme",
 )
 # Graphify's read tools, by exact name, read from the live connector on
 # 2026-10-22. Most of them start "graphify_" or name a noun (graph_stats,
@@ -195,6 +204,15 @@ READ_VERB = re.compile(
     r"send_feedback|test_workflow$)",
     re.I,
 )
+# Every systeme.io tool is gated, reads included. Ruled by Tee 2026-12-04 on a
+# card, "Gate all tools for now". Two verifiers that day showed no word rule
+# separates its reads from its writes: a denylist of write words left 12580 of
+# a fuzzed set of read-word-plus-verb names passing (get_contact_unenroll,
+# lookup_coupon_redeem, view_order_ship). An exact list of read tool names,
+# taken from the live connector's tool listing, is to replace this.
+SYSTEME = "systeme"
+
+
 # Hostinger tools carry their own prefix, so they are caught under any server
 # name, a UUID included.
 HOSTINGER_WRITE = re.compile(
@@ -1063,6 +1081,11 @@ def classify(tool_name, tool_input, cwd="", now=None, shape_only=False):
     suffix = parts[-1]
     server = parts[1].lower() if len(parts) > 2 else ""
     server = SERVER_ALIASES.get(server, server)
+    # First, before any branch that can pass a call: every systeme.io tool is
+    # gated (see SYSTEME). A verifier on 2026-12-04 found test_workflow and
+    # merge_pull_request passing as ledger only when this ran later.
+    if SYSTEME in server:
+        return suffix, True
     if suffix in LEDGER_ONLY_SUFFIXES:
         return suffix, False
     if suffix == "add_data_table_rows" and _is_reflection_row(
