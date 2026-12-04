@@ -133,6 +133,14 @@ NAMED_SERVERS = (
     # beside it as videogen-docs, whose four tools are all documentation reads,
     # listed by name in SERVER_READS below.
     "videogen",
+    # systeme.io, the funnel, email and checkout platform Deskline sells
+    # through. Ruled by Tee 2026-12-04 on a card, "Gate writes, reads free",
+    # when he chose to connect the claude.ai systeme.io connector, which can
+    # send email, publish pages, change prices and delete contacts. Matches the
+    # connector name and a direct "systeme" registration. Reads pass under
+    # READ_VERB. A connector that arrives under a UUID is covered only once
+    # SERVER_ALIASES maps it.
+    "systeme",
 )
 # Graphify's read tools, by exact name, read from the live connector on
 # 2026-10-22. Most of them start "graphify_" or name a noun (graph_stats,

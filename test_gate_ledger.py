@@ -2208,3 +2208,33 @@ def test_oversize_does_not_hide_content_from_the_unicode_guard(tmp_path):
     result = gate.run("pre", p, NOW)
     assert result["hookSpecificOutput"]["permissionDecision"] == "deny"
     assert "U+202E" in result["hookSpecificOutput"]["permissionDecisionReason"]
+
+
+# systeme.io, ruled by Tee 2026-12-04 on a card, "Gate writes, reads free". The
+# connector was not yet connected when this was written, so the tool names
+# below are representative of the platform's actions, not read from a live
+# listing. Any non-read verb on a server named for systeme is gated.
+SYSTEME_SERVERS = ("systeme", "systeme-io", "claude_ai_Systeme_io", "claude_ai_systeme_io")
+SYSTEME_WRITES = (
+    "create_contact", "update_contact", "delete_contact", "add_tag_to_contact",
+    "send_email", "create_campaign", "update_price_plan", "publish_page",
+    "update_funnel_step", "create_coupon",
+)
+SYSTEME_READS = (
+    "get_contacts", "list_funnels", "list_tags", "get_price_plan", "search_contacts",
+)
+
+
+@pytest.mark.parametrize("server", SYSTEME_SERVERS)
+@pytest.mark.parametrize("verb", SYSTEME_WRITES)
+def test_systeme_writes_are_gated(server, verb):
+    tool = f"mcp__{server}__{verb}"
+    cls, gated = gate.classify(tool, {})
+    assert cls == verb and gated, tool
+
+
+@pytest.mark.parametrize("server", SYSTEME_SERVERS)
+@pytest.mark.parametrize("verb", SYSTEME_READS)
+def test_systeme_reads_pass_without_a_signal(server, verb):
+    tool = f"mcp__{server}__{verb}"
+    assert gate.classify(tool, {}) == (None, False), tool
