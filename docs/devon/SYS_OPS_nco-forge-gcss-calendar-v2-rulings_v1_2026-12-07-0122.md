@@ -9,12 +9,12 @@ Tee answered every ruling on inline multiple-choice cards on 2026-12-07, after s
 1. **Start date:** Tuesday 2027-01-12, one week later than the 2026-12-02 draft.
 2. **Who verifies:** live checks on an SAP training system only. In his words on the card: "no live checks and l don't have access anymore but we a solution because I want live checks". On the follow-up card he chose the SAP training system over a current GCSS-Army user.
 3. **The 41 open NCO rows:** interleave them monthly beside the GCSS-Army series.
-4. **Shorts:** two per long-form.
+4. **Shorts:** two per long-form, Thursday and Saturday.
 5. **Shorts screen:** mock training records on top, as a GCSS-Army-only exception to the face-on Shorts canon.
 6. **Production route:** build a GCSS-Army template inside the V5 NCO branch.
 7. **Independence wording:** "NCO Forge is independent and not affiliated with or endorsed by the U.S. Army, DoD or the GCSS-Army program office."
 8. **ATLP:** email them and launch on the house rule without waiting.
-9. **Northrop Grumman:** never named, anywhere.
+9. **Northrop Grumman:** never named anywhere in the channel's content, including the on-camera background line.
 10. **Career bridge:** one standalone episode after week 36, only if live postings match.
 11. **Instructor skill:** update its disclosure line to "AI use: Yes".
 12. **CI:** dispatch it by hand on the pull request's head, since GitHub started no run for the pushes after the first.
@@ -29,7 +29,9 @@ Tee answered every ruling on inline multiple-choice cards on 2026-12-07, after s
 
 ## Checked after the rulings
 
-An independent verifier in its own worktree at 84bbca4 checked each ruling against the files. It recomputed every date clean (37 long-form rows, 37 Shorts rows, 10 batch rows, 24 brief headers), counted the 161 moved dates, found no dash or curly quote, and confirmed the receipt shape. It also found nine places that still read as before the rulings: the Shorts days presented as ruled, a contractor-trainer phrase in the skill, the skill's independence line, two section 1 and 2 sentences, live-system verify wording in two briefs and the Tiles reserve row, a conditional heading over the Shorts gates, and the career row still on the reserve bench. All were fixed in the commit after 84bbca4; the career row's evidence and conditions now sit under the section 4 table. The v1 Episode 1 script line and the ATLP signature were brought to the same rulings.
+An independent verifier in its own worktree at 84bbca4 checked each ruling against the files. It recomputed every date clean (37 long-form rows, 37 Shorts rows, 10 batch rows, 24 brief headers), counted the 161 moved dates, found no dash or curly quote, and confirmed the receipt shape. It also reported nine places that still read as before the rulings. Eight held up and were fixed in 06691c4: a contractor-trainer phrase in the skill, the skill's independence line, two section 1 and 2 sentences, live-system verify wording in two briefs and the Tiles reserve row, a conditional heading over the Shorts gates, and the career row still on the reserve bench, whose evidence and conditions now sit under the section 4 table. The v1 Episode 1 background line and the ATLP signature were brought to the same rulings. The ninth was wrong: it said the Thursday and Saturday days were never ruled, but the option Tee picked named both days. The verifier never saw the card text, and the edit it prompted was reverted after the card text was read back from the session.
+
+A second round at 742c773 ran three verifiers on those fixes and a fresh critic over the whole change, and every finding went to its own refuting verifier. Confirmed and fixed in the next commit: about twenty brief verify lines still read as live GCSS-Army checks, so section 5 now opens with the reading rule; v1's Episode 1 rundown spoke ZPROSTAT and ZEDF as flat fact over a mock selection screen, so it now names them as published with their sources and shows no Z screen; Episode 1's fictional dates now fall after its recording, and Episode 12 points to Episode 13; the Shorts publish gate now carries the compliance lines; the skill's description now says "widescreen long form", clearing a word on the banned list; section 12 gained the week 37 postings re-pull and the remaining v1 date moves; and the Northrop Grumman ruling now says its scope, the channel's content, which is what the card asked. Refuted or not needed: the critic's claim that section 11 added terms Tee never ruled (the card descriptions carried them; the one concrete date the plan chose is now labelled as the plan's).
 
 ## Not done here
 

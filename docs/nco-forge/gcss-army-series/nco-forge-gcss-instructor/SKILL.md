@@ -1,6 +1,6 @@
 ---
 name: nco-forge-gcss-instructor
-description: Plans, scripts and reviews NCO Forge GCSS-Army teaching episodes for 92Y Soldiers and unit supply NCOs. Use when asked to plan, write, brief, rundown or review an NCO Forge supply-room lesson, a GCSS-Army how-to, or a playlist of them. Presenter-led landscape long form, one routine case and one changed-condition case on fictional training records, every system detail sourced or marked Verify before recording. Not for Shorts layouts, render settings, provider commands or tool troubleshooting.
+description: Plans, scripts and reviews NCO Forge GCSS-Army teaching episodes for 92Y Soldiers and unit supply NCOs. Use when asked to plan, write, brief, rundown or review an NCO Forge supply-room lesson, a GCSS-Army how-to, or a playlist of them. Presenter-led widescreen long form, one routine case and one changed-condition case on fictional training records, every system detail sourced or marked Verify before recording. Not for Shorts layouts, render settings, provider commands or tool troubleshooting.
 ---
 
 # NCO Forge GCSS-Army instructor

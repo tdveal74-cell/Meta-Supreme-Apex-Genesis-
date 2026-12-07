@@ -21,8 +21,8 @@ The supply room playlists stay as Season 1, now dated. Twenty-four new long-form
 This research round found three things that change v1 itself:
 
 1. **YouTube's disclosure field has a new name.** The help page is now "Disclosing use of GenAI content", and the upload setting is "AI use" under Attributes (CMP.42, CMP.44, CMP.45, Likely). v1 section 5 step 8 and the instructor skill both said "altered or synthetic content label" when this was drafted. Tee ruled on 2026-12-07 to change both to "In YouTube Studio, under Attributes, set AI use to Yes." The repository copies of v1 and the skill now say so. The synced account copy of the skill is Tee's to update (section 12).
-2. **Episode 12's next watch.** v1 sends the viewer from the Season 1 capstone back to Episode 1. In this calendar it sends them to Episode 13.
-3. **Fictional dates in v1 records.** Some v1 records carry dates that will be in the past when the episode airs, for example the estimated ship date 2026-12-20 in Episode 7, which airs 2027-02-23. Move each fictional date to after its episode's recording date so no record looks stale on screen.
+2. **Episode 12's next watch.** v1 sent the viewer from the Season 1 capstone back to Episode 1. In this calendar, and now in v1, it sends them to Episode 13.
+3. **Fictional dates in v1 records.** Some v1 records carry dates that will be in the past when the episode airs, for example the estimated ship date 2026-12-20 in Episode 7, which airs 2027-02-23. Move each fictional date to after its episode's recording date so no record looks stale on screen. Episode 1's records in v1 now carry January 2027 dates; Episodes 2 to 12 are an open item in section 12.
 
 After Tee's 2026-12-07 rulings, v1 itself was updated in the same pull request: its two independence placeholders now carry the ruled wording, and its section 5 step 8 names the AI use setting.
 
@@ -147,6 +147,8 @@ Week 37 is conditional (ruled 2026-12-07) and moved here from the reserve bench.
 ## 5. Teaching briefs, weeks 13 to 36
 
 Briefs for weeks 1 to 12 are in v1 section 4 and are not repeated.
+
+Read every "Verify before recording" line below through section 8's rule (ruled 2026-12-07). Standard SAP items are checked live on the SAP training system. Anything specific to GCSS-Army (a Z or Y code, an /ISDFPS/ screen, a role, Army configuration, or a line that says "in GCSS-Army", "your build" or "the current build") cannot be checked live, so the episode records on its Fallback and names the item only as published.
 
 Fictional constants for Seasons 2 and 3, added to v1's (label every one on screen: TRAINING DATA, FICTIONAL):
 - Units: TRN Co. (v1) and TRN HHC, a second company in the same fictional battalion, with its own primary hand receipt.
@@ -780,7 +782,7 @@ These are held because the decision each one teaches is not yet proven, or becau
 
 ## 7. Shorts slate
 
-Ruled 2026-12-07: two Shorts per long-form. The days are proposed, not ruled: Thursday and Saturday of the same week. Format follows the face-on Shorts canon (`docs/devon/TQO_CANON_face-on-shorts-format_v1_2026-10-31.md`): HeyGen avatar, a 50/50 split with proof on top and Tee below, each render carded before it bills, and one comment keyword with a real deliverable delivered within 24 hours.
+Ruled 2026-12-07: two Shorts per long-form, Thursday and Saturday of the same week (the option Tee picked named both days). Format follows the face-on Shorts canon (`docs/devon/TQO_CANON_face-on-shorts-format_v1_2026-10-31.md`): HeyGen avatar, a 50/50 split with proof on top and Tee below, each render carded before it bills, and one comment keyword with a real deliverable delivered within 24 hours.
 
 One exception, ruled by Tee on 2026-12-07 for GCSS-Army only (the canon stays as it is for TQO): the canon asks for "a real screen recording of the tool being taught, never a staged screen" on top. For GCSS-Army that would put a live system and live records on camera, which the instructor skill forbids and AR 530-1's photograph rule warns against (CMP.11, CMP.15, Verified). These Shorts put the episode's mock training record on top instead, labelled TRAINING ILLUSTRATION and TRAINING DATA, FICTIONAL. The canon file carries a dated note pointing here.
 
@@ -856,7 +858,7 @@ Every quality gate below carries a time gate: a budget ceiling and a kill condit
 |---|---|---|---|
 | After the long-form's T minus 3 watch | Short scripts cut from the watched long-form's Case B and common error | 1 hour for both | Long-form not watched: no Shorts that week |
 | Before its Thursday or Saturday | One render per Short, carded before it bills | The amount on the card; one re-render needs a new card | Render fails twice: drop that Short |
-| Before publish | Tee watches the Short end to end; its keyword card exists and the 24-hour delivery route is tested | One viewing | Not watched, or no card: publish without the keyword, or not at all |
+| Before publish | Tee watches the Short end to end; its keyword card exists and the 24-hour delivery route is tested; AI use is set to Yes in Studio, and the disclosure and independence lines are in the description | One viewing | Not watched, or no card: publish without the keyword, or not at all. Any compliance line missing: do not publish |
 
 **Who verifies (ruled 2026-12-07).** Tee no longer holds GCSS-Army access, and he ruled for live checks on an SAP training system only. That splits every "Verify before recording" item in two.
 
@@ -918,15 +920,17 @@ Items ruled by Tee on 2026-12-07 say so. The rest are standing rules or open ite
 
 ## 11. Rulings (Tee, 2026-12-07, on cards)
 
+Each item gives the option Tee picked and the terms its card description carried. Where the plan made a term concrete, the item says so.
+
 1. Start date: Tuesday 2027-01-12. Every date in this calendar moved one week from the 2026-12-02 draft.
 2. Who verifies: live checks on an SAP training system only, because Tee no longer has GCSS-Army access. Army-specific codes record on their Fallback (section 8).
 3. The 41 leadership, workbook and transition rows: interleave them monthly, one a month beside the GCSS-Army series. Slot, order and V5 schedule are gated edits for a later card.
-4. Shorts: two per long-form.
+4. Shorts: two per long-form, Thursday and Saturday.
 5. Shorts screen: mock training records on top, labelled. A standing exception for GCSS-Army only; the canon file carries a dated note.
-6. Production route: a GCSS-Army template inside the V5 NCO branch, as its own n8n pull request with a publish ruling and a test run, by 2027-01-02.
+6. Production route: a GCSS-Army template inside the V5 NCO branch, as its own n8n pull request with a publish ruling and a test run, before Episode 1. The plan sets that as 2027-01-02, Episode 1's script gate.
 7. Independence wording: "NCO Forge is independent and not affiliated with or endorsed by the U.S. Army, DoD or the GCSS-Army program office."
 8. ATLP: email them and launch on the house rule without waiting.
-9. Northrop Grumman: never named, anywhere.
+9. Northrop Grumman: never named anywhere in the channel's content, including the on-camera background line. Nothing it prepared or branded appears on screen.
 10. Career bridge: one standalone episode after week 36, now week 37, only if live postings match.
 11. The instructor skill's disclosure line: updated to "AI use: Yes" in the repo copy.
 12. CI on this pull request: dispatch it by hand, since GitHub started no run for the later pushes.
@@ -944,6 +948,8 @@ Items ruled by Tee on 2026-12-07 say so. The rest are standing rules or open ite
 | File the voice-clone consent record | Tee | Before Episode 1 publishes |
 | Build the 36 keyword check cards and test the 24-hour delivery route | Production | Before the first Short |
 | Choose an SAP training system: provider, cost, and whether it runs ECC (as GCSS-Army does) or S/4HANA | Next session researches; Tee decides on a card | Before the Playlist 1 batch, 2026-12-22 |
+| Move each fictional date in v1 Episodes 2 to 12 past that episode's recording date (section 1 item 3; Episode 1 is done) | Scripter | At each episode's T minus 10 |
+| Re-pull live postings (the EBS-C analyst and GCSS-Army instructor types) and decide whether week 37 records or is dropped | Next session, or Tee | Within two weeks before week 37's recording, ahead of 2027-09-21 |
 | Build the GCSS-Army template in the V5 NCO branch: own PR, publish ruling, test run | Next session; Tee rules the publish | By 2027-01-02 |
 | Send the ATLP email from Tee's own account | Tee | Before Episode 1 publishes, 2027-01-12 |
 | Set the monthly leadership slot and the order of the 41 rows (gated n8n edit) | Next session, on a card | Before the first monthly slot |

@@ -113,6 +113,8 @@ Fictional constants used across the series (all **TRAINING DATA, FICTIONAL**):
 
 Document-number prefixes follow the published ASC table (facts 2.8, S10, Verified 2019).
 
+Ruled 2026-12-07: Tee no longer holds GCSS-Army access, and live checks run on an SAP training system only. Every Z or Y code in these briefs (ZPROSTAT, ZEDF, ZMB59 and the rest) cannot be checked live. Name it as published, with its source, and never show it on a mock screen as today's layout. Read every "Verify before recording" line below that way: standard SAP items are checked on the training system, and Army-specific items are said on camera as published, not as confirmed. `NCO_FORGE_GCSS_CONTENT_CALENDAR_v2_2026-12-02.md` section 8 has the full rule.
+
 ### Episode 1. Before You Reorder: How to Check Order History in GCSS-Army
 
 - **Week / playlist:** 1, Find It
@@ -351,7 +353,7 @@ The full recordable script for Episode 1 is in section 5.
 - **Evidence to read:** the four-line briefing card beside the records.
 - **Frames:** Tee on camera for most of this one; it is a judgment episode. Full frame for the card and the two conflicting records.
 - **Common error:** Briefing the system's number as fact.
-- **Exercise:** Rewrite "the toner is lost" as a defensible update. **Answer key:** "System shows four received on 18 Nov and four issued to S6 the same day. S6's signature covers two. Two are unaccounted for. I'm checking with the clerk who posted it and will report by 1600 tomorrow."
+- **Exercise:** Rewrite "the toner is lost" as a defensible update. **Answer key:** "System shows four received on 4 Jan and four issued to S6 the same day. S6's signature covers two. Two are unaccounted for. I'm checking with the clerk who posted it and will report by 1600 tomorrow."
 - **Next watch:** Ep 12. "Put the whole series to work in one Monday morning."
 - **Sources:**
   - ADVICE: the briefing format.
@@ -374,7 +376,7 @@ The full recordable script for Episode 1 is in section 5.
 - **Frames:** Alternating. Full frame for each record; Tee on camera for the triage and the brief.
 - **Common error:** Working complaints in the order they were shouted.
 - **Exercise:** Order the three by urgency and say why. **Answer key:** Toner first (needs action), then batteries (pick up today), then cleaning supplies (closed; tell S4).
-- **Next watch:** Ep 1. "Training a new clerk? Start them here."
+- **Next watch:** Ep 13. "Season 1 is done. Next week, moving property between platoons: sub-hand receipt or lateral transfer."
 - **Sources:** ZPROSTAT (2.1), ZEDF (2.5), VL06I (2.11), status codes (2.19), goods receipt (2.22), with the grades given in those episodes.
 - **Verify before recording:** every Verify item from Episodes 1, 3, 6, 7 and 11.
 
@@ -398,7 +400,7 @@ The full recordable script for Episode 1 is in section 5.
 | Received quantity | 0 |
 | Order | 7100004521 |
 | Status | BB |
-| Estimated ship date | 2026-12-14 |
+| Estimated ship date | 2027-01-21 |
 
 **Record 2. Document flow (training illustration), Case A**
 
@@ -412,12 +414,12 @@ Same request, ordered 4, received 4, status closed.
 
 1000088812, then 7100004521, then inbound delivery 1800077310. The receipt itself is read from Record 3 and Record 5, not from the flow.
 
-**Record 5. Material document list (training illustration), Case B.** On-screen caption: "Column labels pending verification." The Goods recipient, Posted by and time columns are Needs CAC (facts 2.30 and checklist item 7). Tee confirms them before recording, or the script drops them.
+**Record 5. Material document list (training illustration), Case B.** On-screen caption: "Column labels pending verification." The Goods recipient, Posted by and time columns are Needs CAC (facts 2.30 and checklist item 7). Under the 2026-12-07 ruling they are checked as standard MB51 behavior on the SAP training system; GCSS-Army's own labels stay unconfirmed, which the caption says. If the training system does not show them, the script drops them.
 
 | Movement | Quantity | Goods recipient | Posted by | Date / time (GMT) |
 |---|---|---|---|---|
-| Goods receipt | 4 | (none) | SPC Training-A | 2026-11-18 14:22 |
-| Goods issue | 4 | S6 SECTION | SPC Training-A | 2026-11-18 15:05 |
+| Goods receipt | 4 | (none) | SPC Training-A | 2027-01-04 14:22 |
+| Goods issue | 4 | S6 SECTION | SPC Training-A | 2027-01-04 15:05 |
 
 **Record 6. Stock on hand, TRN1, material TRN-TONER-0004:** 0
 
@@ -425,7 +427,7 @@ Same request, ordered 4, received 4, status closed.
 
 | Date | Item | Qty | Section | Signature |
 |---|---|---|---|---|
-| 18 Nov | Toner cartridge | 2 | S6 | SGT Training-D |
+| 4 Jan | Toner cartridge | 2 | S6 | SGT Training-D |
 | (blank line, no second entry) | | | | |
 
 ### Rundown
@@ -436,18 +438,18 @@ Same request, ordered 4, received 4, status closed.
 | 0:12 to 0:40 | "By the end of this, you'll find any request in GCSS-Army and say whether it's open, shipped or received, and what that does not prove. We'll work two cases. First, a request that's still open. Then one the system says arrived, and the section says didn't." | Tee on camera. Lower third: "Objective: open, shipped or received, and what it doesn't prove." |
 | 0:40 to 0:58 | "I'm Tee. Retired Sergeant First Class, former 92Y. I trained Soldiers on GCSS-Army during its fielding. Everything you'll see today is training data. None of it is real." | Tee on camera. Disclosure card: "Presented with a synthetic voice and synthetic likeness of Terrance Veal, used with his consent." Then "TRAINING DATA, FICTIONAL. Training illustrations, not GCSS-Army screens." |
 | 0:58 to 1:35 | "Here's why this matters. If you reorder something that's already on its way, now you've got two requests, and only one need. Somebody's going to spend time untangling it, and it might be you. Two minutes in the record saves that." | Tee on camera. |
-| 1:35 to 2:20 | "Start with the order status report, ZPROSTAT. Put in your storage location and a date range wide enough to catch the request. If you know the material number, use it. Execute." | Full frame. Training illustration of the selection screen; box on storage location TRN1, then on the date range. Caption: "ZPROSTAT: Order Status Report." |
-| 2:20 to 3:05 | "There's our toner. Read across with me. Document number, ending 0041. Ordered quantity, four. Received, zero. Status, B-B. That's backordered. And an estimated ship date of the fourteenth." | Full frame, Record 1. Pointer moves field by field. Each field holds at least three seconds. |
+| 1:35 to 2:20 | "Start with the order status report. Army training material publishes it as ZPROSTAT; check the name on your system. Search by your storage location and a date range wide enough to catch the request. If you know the material number, use it." | Full frame. Text card, no selection screen: "Order Status Report, published as ZPROSTAT (GCSS-Army training lesson; Army G-4 pocket guide, 2017). Search by storage location, date range, material." |
+| 2:20 to 3:05 | "There's our toner. Read across with me. Document number, ending 0041. Ordered quantity, four. Received, zero. Status, B-B. That's backordered. And an estimated ship date of the twenty-first." | Full frame, Record 1. Pointer moves field by field. Each field holds at least three seconds. |
 | 3:05 to 3:25 | "Backordered. Before you tell the section anything, and before you reorder, what do you check next? Pause it." | Tee on camera. On screen: "What do you check next?" Five-second hold. |
-| 3:25 to 4:20 | "Now the document flow, ZEDF. Put in that document number. You see a 10, the purchase requirement. Then a 71, the unit's request. What you don't see is an 18. When an 18 shows up, the SSA has issued it. No 18, no shipment." | Full frame, Record 2. Each document boxed as read. Empty slot labeled "18-series: not present." |
+| 3:25 to 4:20 | "Now the document flow. The GCSS-Army training lesson publishes it as ZEDF; check the name on your system. Look up that document number. You see a 10, the purchase requirement. Then a 71, the unit's request. What you don't see is an 18. When an 18 shows up, the SSA has issued it. No 18, no shipment." | Full frame, Record 2. Each document boxed as read. Empty slot labeled "18-series: not present." |
 | 4:20 to 4:35 | "Status and flow agree. The request is alive, and it hasn't shipped. So do you reorder?" | Tee on camera. |
-| 4:35 to 5:30 | "Don't reorder. The first request is alive. It's backordered, with a date. Here's what you tell the section. 'Your toner request is still open. It's backordered at the supply level, with an estimated ship date of 14 December. Nothing has shipped yet. I'll check it again at Thursday's review and tell you if the date moves. What I don't know is whether that date holds.'" | Tee on camera. Status update card, full frame, with the line "Unknown: whether the date holds." |
+| 4:35 to 5:30 | "Don't reorder. The first request is alive. It's backordered, with a date. Here's what you tell the section. 'Your toner request is still open. It's backordered at the supply level, with an estimated ship date of 21 January. Nothing has shipped yet. I'll check it again at Thursday's review and tell you if the date moves. What I don't know is whether that date holds.'" | Tee on camera. Status update card, full frame, with the line "Unknown: whether the date holds." |
 | 5:30 to 6:05 | "Now change one fact. Same request. But this time, the record says all four arrived, and the section says they got two." | Tee on camera. |
 | 6:05 to 7:05 | "Order status report. Ordered four, received four, closed. Document flow: 10, 71, and now an 18, inbound delivery ending 7310. The SSA issued it, and the status report says our supply room received four." | Full frame, Records 3 and 4. Quantities "4" and "4" boxed together. |
 | 7:05 to 7:25 | "So the system says four. The section says two. Stop here. What do you check next? Pause it." | Tee on camera. On screen: "What do you check after the receipt?" Five-second hold. |
 | 7:25 to 8:45 | "Here's what I'd check. What happened after the receipt. Pull the material document list for that material in our storage location. First line, goods receipt, four, posted at 14:22. That time is GMT, so convert it. Second line, goods issue, four, Goods Recipient S6 Section, at 15:05. Stock on hand now: zero. So the system says all four went to S6." | Full frame, Record 5, then Record 6. Each line boxed in turn. Caption: "Times shown in GMT." |
-| 8:45 to 9:40 | "Now the evidence the section actually got them. Our issue log. S6 signed for two on the eighteenth. No second line. That's the gap. The goods receipt proves the supply room received four. The goods issue says we gave S6 four. The signature proves they took two." | Full frame, Record 7, then a three-row comparison card: "Received: 4 (system). Issued: 4 (system). Signed for: 2 (log)." |
-| 9:40 to 10:35 | "This is the judgment call. A system receipt is our record. It is not proof the section has it. Don't reorder, and don't fix the record yourself. Take it to your supply sergeant today. Here's the update to the section. 'The system shows four received on 18 November and four issued to S6 the same day. Your signature on our log covers two. I don't know yet where the other two are. I'm not reordering. I'm checking with the clerk who posted the issue, and the supply sergeant has it. I'll get back to you by 1600 tomorrow. Please check your area too.'" | Tee on camera, then the status update card, full frame, with "Unknown: location of 2 cartridges." |
+| 8:45 to 9:40 | "Now the evidence the section actually got them. Our issue log. S6 signed for two on the fourth. No second line. That's the gap. The goods receipt proves the supply room received four. The goods issue says we gave S6 four. The signature proves they took two." | Full frame, Record 7, then a three-row comparison card: "Received: 4 (system). Issued: 4 (system). Signed for: 2 (log)." |
+| 9:40 to 10:35 | "This is the judgment call. A system receipt is our record. It is not proof the section has it. Don't reorder, and don't fix the record yourself. Take it to your supply sergeant today. Here's the update to the section. 'The system shows four received on 4 January and four issued to S6 the same day. Your signature on our log covers two. I don't know yet where the other two are. I'm not reordering. I'm checking with the clerk who posted the issue, and the supply sergeant has it. I'll get back to you by 1600 tomorrow. Please check your area too.'" | Tee on camera, then the status update card, full frame, with "Unknown: location of 2 cartridges." |
 | 10:35 to 11:40 | "Notice I never had you memorize a screen. I gave you an order: request, flow, receipt, issue, signature. Work it that way on any line, and you'll know what the record proves, what it doesn't, and who acts next. The mistake I'd watch for is reading 'received' as 'the section has it.' Those are two different facts." | Tee on camera. A five-step card builds on the side: Request, Flow, Receipt, Issue, Signature. |
 | 11:40 to 12:15 | "Your turn. A line shows B-B with a ship date, and the section asks if they should buy it some other way. What do you say? Answer: tell them what the record shows, and take the buying question to your supply sergeant. Don't reorder in the system." | Full frame: the exercise card, then the answer card. |
 | 12:15 to 12:40 | "You saw a 10, a 71 and an 18 today. Next week, I'll show you what every one of those prefixes tells you before you open a single screen. That's next." | Tee on camera. End screen with the Episode 2 card. |
@@ -473,8 +475,8 @@ Same request, ordered 4, received 4, status closed.
 
 ### Before recording Episode 1
 
-1. Confirm ZPROSTAT and ZEDF in your current build, with column labels. Change the mock labels to match.
-2. Confirm the ZMB59 or MB51 columns for user and time, and whether times show in GMT.
+1. ZPROSTAT and ZEDF cannot be checked live (ruled 2026-12-07). They are named as published, with source, and no mock selection screen is shown (calendar v2 section 8). The record mocks keep the caption "labels to verify".
+2. Check the MB51 columns for user and time on the SAP training system. ZMB59 is named only as published. Whether GCSS-Army shows times in GMT stays Likely (2.28 to 2.30).
 3. Confirm Goods Recipient carries to the goods issue.
 4. Confirm whether your unit orders toner through GCSS-Army or GPC. If GPC, swap the item for one ordered through the SSA (batteries or cleaning supplies) and keep the script.
 5. Confirm whether your SOP uses an issue log. If not, Record 7 becomes "the signed issue document your SOP requires."
