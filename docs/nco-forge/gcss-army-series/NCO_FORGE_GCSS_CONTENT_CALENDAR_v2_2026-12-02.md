@@ -20,7 +20,7 @@ The supply room playlists stay as Season 1, now dated. Twenty-four new long-form
 
 This research round found three things that change v1 itself:
 
-1. **YouTube's disclosure field has a new name.** The help page is now "Disclosing use of GenAI content", and the upload setting is "AI use" under Attributes (CMP.42, CMP.44, CMP.45, Likely). v1 section 5 step 8 and the instructor skill both say "altered or synthetic content label". The step should read "In YouTube Studio, Attributes, set AI use to Yes." The skill line is not changed here; that is a canon edit and goes to Tee.
+1. **YouTube's disclosure field has a new name.** The help page is now "Disclosing use of GenAI content", and the upload setting is "AI use" under Attributes (CMP.42, CMP.44, CMP.45, Likely). v1 section 5 step 8 and the instructor skill both said "altered or synthetic content label" when this was drafted. Tee ruled on 2026-12-07 to change both to "In YouTube Studio, under Attributes, set AI use to Yes." The repository copies of v1 and the skill now say so. The synced account copy of the skill is Tee's to update (section 12).
 2. **Episode 12's next watch.** v1 sends the viewer from the Season 1 capstone back to Episode 1. In this calendar it sends them to Episode 13.
 3. **Fictional dates in v1 records.** Some v1 records carry dates that will be in the past when the episode airs, for example the estimated ship date 2026-12-20 in Episode 7, which airs 2027-02-23. Move each fictional date to after its episode's recording date so no record looks stale on screen.
 
@@ -38,7 +38,7 @@ The most-viewed tutorials found are old. Read from YouTube's public feeds on 202
 
 What the titles show: supply room tasks (order shortages, shortage annex, serial search, turn-in) and maintenance tasks (dispatch, ESR, 5988-E, services) draw the views. No title found frames a decision case (AUD.41, an inference from titles, not re-checked). Search volume for any title in this calendar is unmeasured: the vidIQ account showed 0 credits when checked earlier today, renewing 2026-12-17.
 
-So the order runs from the supply room (Season 1, 92Y) to hand receipts (same audience, the next job up), then maintenance (92A shop office and the motor pool), then property loss (commanders and supply sergeants), then the leader's view, and last the speed episodes. Two of those come last because their facts are the weakest: they rest on undated trainer aids and need someone with current GCSS-Army access to confirm them before they can be scripted (section 8 covers who).
+So the order runs from the supply room (Season 1, 92Y) to hand receipts (same audience, the next job up), then maintenance (92A shop office and the motor pool), then property loss (commanders and supply sergeants), then the leader's view, and last the speed episodes. Two of those come last because their facts are the weakest: they rest on undated trainer aids, and their Army-specific screens cannot be checked live under the 2026-12-07 ruling, so each one that needs a screen records on its Fallback line (section 8).
 
 ---
 
@@ -139,6 +139,8 @@ Long-form episodes publish Tuesdays, starting 2027-01-12 (ruled by Tee on 2026-1
 | 35 | 2027-09-07 | 9 Work Faster | Stuck at the Screen? Ask for Help Without Posting Your Screen | A: the question goes online in words, with no record from the system, so post it. B: the planned photo shows real document numbers and backordered Class IX parts, so do not post it. | All users |
 | 36 | 2027-09-14 | 8 Leader's Picture | Capstone: Monday in the Motor Pool | A: three problems from Seasons 2 and 3, ordered by urgency, each with its record. B: a dispatch request lands for a vehicle past its service window, so the order changes. | All |
 | 37 | 2027-09-21 | Bonus (conditional) | What Your GCSS-Army Hours Buy on a 2026 SAP Job Posting | A: a fictional SSG with years of SSA work reads a GCSS-Army instructor posting that asks for military logistics experience, which the SSG has, so apply. B: the same SSG reads an SAP analyst posting where GCSS-Army is only desired and SAP functional analyst experience is required, so build an SAP credential first. | Transitioning 92Y, 92A and warrant officers |
+
+Week 37 is conditional (ruled 2026-12-07) and moved here from the reserve bench. Its facts: GCSS-Army is "desired" and SAP functional analyst experience is "required" on the 2026 EBS-C analyst posting (AUD.42, AUD.55, Likely). The training routes named (AUD.48, AUD.51 to AUD.53) are unsettled, and both postings have closed. It records only if postings re-pulled within two weeks of recording still match. If none does, it is dropped.
 
 ---
 
@@ -333,7 +335,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
   - SYSTEM: parts flow from the work order reservation (MX.42, Likely, ATP 4-33); the parts availability list, its indicators and the substitute rule (MX.43, Likely, 2013 and 2016 guides); movement 261 issues to a work order (MX.45, Likely); the parts-received-not-installed view is disputed between IW37N and IWBK (MX.44, Needs CAC); status update after close is a separate step (MX.39, Likely).
   - SOP: NMC parts installed within 24 hours of receipt (MX.48, an example SOP, not policy).
   - ADVICE: "Issue it, install it, then update the status."
-- **Verify before recording:** the indicator set and the substitute rule on the live system; which transaction your unit uses for parts received not installed; the goods movement steps. **Fallback:** if the substitute rule cannot be confirmed, Case B becomes "the part was received to the shelf and never issued to the work order," which needs no disputed fact.
+- **Verify before recording:** the indicator set and the substitute rule, as standard SAP behavior on the SAP training system (section 8); which transaction your unit uses for parts received not installed; the goods movement steps. **Fallback:** if the substitute rule cannot be confirmed, Case B becomes "the part was received to the shelf and never issued to the work order," which needs no disputed fact.
 
 ### Episode 20. Closing the Job Without Leaving Parts Behind
 
@@ -636,7 +638,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
   - SYSTEM: release strategy codes A to H, suffix 1 for a request and 5 for an order (NAV.41, Verified as of 1 Jul 2026 in one state SOP and listed in the Smart Book); release strategy is a review of flagged orders and ZPARK is a financial hold (NAV.42, Likely); which comes first is disputed: one state SOP says funding then release strategy, DA Pam 750-1 words the span the other way (NAV.40, Likely after re-check).
   - SOP: local thresholds (one state SOP uses $50,000 and 100 each; do not present those as Army-wide).
   - ADVICE: "Money holds and rule holds go to different people."
-- **Verify before recording:** on screen, which hold comes first in your build, where a unit user sees the release strategy code, and your thresholds. **Fallback:** if release strategy comes before funding, Case B becomes "held by a release strategy code before it ever reaches funding," and the decision is unchanged.
+- **Verify before recording:** which hold comes first in your build (ZPARK is Army-specific, so this cannot be checked live and records on the Fallback, section 8), where a unit user sees the release strategy code, and your thresholds. **Fallback:** if release strategy comes before funding, Case B becomes "held by a release strategy code before it ever reaches funding," and the decision is unchanged.
 
 ### Episode 32. Dashboard Says Four, ESR Says Three: Which Number Do You Brief?
 
@@ -771,15 +773,14 @@ These are held because the decision each one teaches is not yet proven, or becau
 | The Dispatch That Won't Close ("usage entry required") | Rests on one 2025 Reddit post seen through mirror snippets (AUD.30, AUD.31, unsettled) | EUM+ or the help desk confirms the close rule and the error text | Not confirmed by the Playlist 6 verify batch (2027-05-11): drop it |
 | Service Won't Close: Work Order Priority Mismatch | One Reddit post; the workarounds are unverified (AUD.32, unsettled) | EUM+ or the help desk names the approved fix | Same as above |
 | New Commander, Same License: The Reissue That Fails | The cause is unproven; the post gives only the error text (AUD.33, unsettled) | The help desk or master driver office states the cause | Same as above |
-| Tiles: Starting a Count in My Workplace | Tile names and access steps are not public (NAV.19 to NAV.22) | Tee sees the tiles on a live system | Not confirmed by the Playlist 9 verify batch (2027-08-03): drop it |
+| Tiles: Starting a Count in My Workplace | Tile names and access steps are not public (NAV.19 to NAV.22) | A public source names the tiles and their access steps. Tiles are Army configuration, which the SAP training system cannot show, and Tee no longer holds GCSS-Army access | Not confirmed by the Playlist 9 verify batch (2027-08-03): drop it |
 | Your Screen Doesn't Match the Video: Tiles, DISCOPS and the T-Code Path | In this plan's judgment its Case B does not change the decision: the check order and the records stay the same. Tile names and screens are not public (NAV.19 to NAV.22), though DISCOPS is known to be tile-based (NAV.64, Verified). It moved out of week 35, and "Stuck at the Screen?" took the slot | Rebuild as a channel trailer or a pinned Short, if Tee rules for it | None needed |
-| What Your GCSS-Army Hours Buy on a 2026 SAP Job Posting | Ruled 2026-12-07: one standalone episode after week 36, now week 37 in section 4. GCSS-Army is "desired" and SAP functional analyst experience is "required" on the 2026 EBS-C analyst posting (AUD.42, AUD.55, Likely). The training routes named (AUD.48, AUD.51 to AUD.53) are unsettled, and both postings have closed | Live postings re-pulled within two weeks of recording | No live posting found that matches: drop it |
 
 ---
 
 ## 7. Shorts slate
 
-Ruled 2026-12-07: two Shorts per long-form, Thursday and Saturday of the same week. Format follows the face-on Shorts canon (`docs/devon/TQO_CANON_face-on-shorts-format_v1_2026-10-31.md`): HeyGen avatar, a 50/50 split with proof on top and Tee below, each render carded before it bills, and one comment keyword with a real deliverable delivered within 24 hours.
+Ruled 2026-12-07: two Shorts per long-form. The days are proposed, not ruled: Thursday and Saturday of the same week. Format follows the face-on Shorts canon (`docs/devon/TQO_CANON_face-on-shorts-format_v1_2026-10-31.md`): HeyGen avatar, a 50/50 split with proof on top and Tee below, each render carded before it bills, and one comment keyword with a real deliverable delivered within 24 hours.
 
 One exception, ruled by Tee on 2026-12-07 for GCSS-Army only (the canon stays as it is for TQO): the canon asks for "a real screen recording of the tool being taught, never a staged screen" on top. For GCSS-Army that would put a live system and live records on camera, which the instructor skill forbids and AR 530-1's photograph rule warns against (CMP.11, CMP.15, Verified). These Shorts put the episode's mock training record on top instead, labelled TRAINING ILLUSTRATION and TRAINING DATA, FICTIONAL. The canon file carries a dated note pointing here.
 
@@ -849,7 +850,7 @@ Every quality gate below carries a time gate: a budget ceiling and a kill condit
 | T minus 3 days | Tee watches the cut end to end | One full viewing plus notes | Not watched by T minus 1: slip one week. Nothing publishes unwatched |
 | T | Publish, with AI use set to Yes in Studio | 30 minutes for upload and metadata | Any compliance line missing: do not publish |
 
-**Per Short (if Shorts are ruled in):**
+**Per Short:**
 
 | When | Gate | Budget | Kill condition |
 |---|---|---|---|
@@ -946,4 +947,4 @@ Items ruled by Tee on 2026-12-07 say so. The rest are standing rules or open ite
 | Build the GCSS-Army template in the V5 NCO branch: own PR, publish ruling, test run | Next session; Tee rules the publish | By 2027-01-02 |
 | Send the ATLP email from Tee's own account | Tee | Before Episode 1 publishes, 2027-01-12 |
 | Set the monthly leadership slot and the order of the 41 rows (gated n8n edit) | Next session, on a card | Before the first monthly slot |
-| Update the synced account copy of the instructor skill (AI use line, Northrop Grumman rule) | Tee, in account skills | Before Episode 1 is scripted |
+| Update the synced account copy of the instructor skill (AI use line, Northrop Grumman rule, background line, independence statement) | Tee, in account skills | Before Episode 1 is scripted |

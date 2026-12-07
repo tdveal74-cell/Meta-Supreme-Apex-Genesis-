@@ -25,5 +25,5 @@ My questions:
 Thank you for your time.
 
 Terrance Veal
-SFC, U.S. Army (Retired)
+SFC (Ret.)
 NCO Forge
