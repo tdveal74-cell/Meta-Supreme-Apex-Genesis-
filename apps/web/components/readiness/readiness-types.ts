@@ -14,13 +14,14 @@
 //   2. No agent identity. A task carries a goal, a plan and a state. Nothing
 //      on it names which agent owns it.
 
-// TaskState in services/agent_runtime/contracts.py. Six values, lower case.
+// TaskState in services/agent_runtime/contracts.py. Lowercase wire values.
 // The v1 control plane spec guessed IDLE, THINKING, EXECUTING, BLOCKED and
 // FAILED; only FAILED has a counterpart here, and it is spelled "failed".
 export const TASK_STATES = [
   "planned",
   "running",
   "waiting_approval",
+  "waiting_owner",
   "completed",
   "failed",
   "cancelled",
@@ -92,6 +93,8 @@ export type AgentTaskView = {
   context: Record<string, unknown>;
   plan: AgentPlanView;
   state: string;
+  owner_handoff?: { next_action: string; workflow_url?: string; lookup_key?: string } | null;
+  outcome?: { plan_finished: boolean; declared_checks: string; final_approval: string };
   current_step: number;
   observations: ObservationView[];
   checkpoints: TaskCheckpointView[];

@@ -23,9 +23,9 @@ HASH = "a" * 64
 def draft() -> dict:
     """A draft as a client sends it to authorize: no command id, DEVON mints one."""
     return {
-        "project_id": "project-tqo-001",
-        "cut_id": "cut-tqo-001",
-        "property": "tqo",
+        "project_id": "project-acx-001",
+        "cut_id": "cut-acx-001",
+        "property": "ascension-caudex",
         "deliverable": "long-form",
         "source": {"uri": "https://media.example/source.mp4", "sha256": HASH},
         "identity": {
@@ -34,7 +34,7 @@ def draft() -> dict:
             "version": "tee-identity-v1",
             "consent_recorded": True,
         },
-        "canon": {"version": "tqo-canon-v1", "locked": True},
+        "canon": {"version": "acx-canon-v1", "locked": True},
         "operations": [
             {"id": "motion", "type": "generate-full-motion", "params": {"maxCredits": 30}},
             {"id": "preview", "type": "render-preview", "params": {}},
@@ -53,6 +53,10 @@ class FakeEditForge:
     async def execute(self, command):
         self.executed.append(command)
         return {"execution": {"commandId": command["commandId"], "status": "queued"}}
+
+    async def execution(self, command_id, *, poll):
+        assert poll is False
+        return {"execution": {"command": next(c for c in self.executed if c["commandId"] == command_id)}}
 
     async def action(self, command_id, action):
         self.actions.append((command_id, action))

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { API_BASE } from "@/lib/api-base";
-import { dispatchGoal, dispatchRequest, parseDispatchTask, taskRunLimit, type DispatchTask } from "@/lib/agent-dispatch";
+import { estateWorkflowUrl, dispatchGoal, dispatchRequest, parseDispatchTask, taskRunLimit, type DispatchTask } from "@/lib/agent-dispatch";
 
 type Pending = { taskId: string; requestId: string; token: string; step: DispatchTask["plan"]["steps"][number] };
 function readToken() {
@@ -112,7 +112,13 @@ export function AgentDispatchPanel() {
         <button className={button} disabled={busy} onClick={() => void decide("approve")}>Approve this step</button>{" "}<button className={button} disabled={busy} onClick={() => void decide("refuse")}>Refuse this step</button>
       </section>}
       <div className="space-y-3">{loaded && tasks.length === 0 && <p>No tasks returned for this account.</p>}{tasks.map(task => <section key={task.task_id} className="space-y-2 rounded-xl border border-white/15 p-4">
-        <h2 className="font-medium">{task.goal}</h2><p className="text-xs text-white/60">{task.task_id} · {task.state}{task.context?.parent_task_id ? ` · child of ${task.context.parent_task_id}` : ""}</p>
+        <h2 className="font-medium">{task.goal}</h2><p className="text-xs text-white/60">{task.task_id} · {task.state === "completed" ? "plan finished" : task.state.replaceAll("_", " ")}{task.context?.parent_task_id ? ` · child of ${task.context.parent_task_id}` : ""}</p>
+        {task.state === "waiting_owner" && task.owner_handoff && <div className="text-sm">
+          <p>{task.owner_handoff.next_action}</p>
+          {task.owner_handoff.lookup_key && <code className="break-all">{task.owner_handoff.lookup_key}</code>}
+          {estateWorkflowUrl(task.owner_handoff.workflow_url) && <a className="block text-sky-300 underline" href={task.owner_handoff.workflow_url}>Open owning workflow</a>}
+        </div>}
+        {task.state === "completed" && task.outcome && <p className="text-sm">Declared checks {task.outcome.declared_checks.toLowerCase()}. Final approval {task.outcome.final_approval}.</p>}
         <details><summary className="cursor-pointer text-sm">Review plan and result</summary><pre className="mt-2 overflow-auto whitespace-pre-wrap break-all text-xs">{JSON.stringify({ plan: task.plan, summary: task.final_summary, failure: task.failure_reason }, null, 2)}</pre></details>
         <button className={button} disabled={busy || !loaded || (!!pending && pending.taskId !== task.task_id) || !["planned", "waiting_approval", "running"].includes(task.state)} onClick={() => void run(task)}>Run / continue task</button>
       </section>)}</div>

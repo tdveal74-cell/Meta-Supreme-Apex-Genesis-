@@ -197,14 +197,15 @@ async def test_validate_is_read_only_and_render_spends_exact_approval_once() -> 
 
 
 @pytest.mark.asyncio
-async def test_execution_read_redacts_transport_urls_and_verifies_receipt() -> None:
+@pytest.mark.parametrize("wrapped", [False, True])
+async def test_execution_read_redacts_transport_urls_and_verifies_receipt(wrapped) -> None:
     async def read_status():
         return {"configured": True}
 
     async def read_execution(command_id: str, poll: bool):
         assert command_id == "cmd-20260829-001"
         assert poll is False
-        return {
+        execution = {
             "id": command_id,
             "status": "completed",
             "revisionId": "rev-001",
@@ -228,6 +229,8 @@ async def test_execution_read_redacts_transport_urls_and_verifies_receipt() -> N
                 ],
             },
         }
+
+        return {"execution": execution} if wrapped else execution
 
     registry = ToolRegistry()
     EditForgeCapabilityAdapter(
