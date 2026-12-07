@@ -273,7 +273,22 @@ t('the staged job is refused when it names an undeclared input, an unsafe patter
 
 section('\n-- through the server, which is where the claim hook lives --');
 let BASE;
+// This suite tests the repair package's independent envelope claim after a
+// fresh upstream dispatch. The broker never contacts a network in these tests.
+const dispatches = new Map();
+global.fetch = async (url, options) => {
+  assert.strictEqual(url, 'https://n8n.editforge.online/webhook/estate-worker-redeem-v1');
+  const wire = JSON.parse(options.body);
+  if (dispatches.get(wire.ticket) !== wire.body_sha256) return {ok:false, status:409};
+  dispatches.delete(wire.ticket);
+  return {ok:true,json:async()=>({...wire,consumed:true})};
+};
 const req = (method, p, body) => new Promise((resolve, reject) => {
+  if (body?.type === 'tsws_repair' && !Object.hasOwn(body, 'estate_dispatch')) {
+    const ticket = crypto.randomBytes(32).toString('hex');
+    dispatches.set(ticket, require('./estate-dispatch.js').hash(body));
+    body = {...body, estate_dispatch:{ticket,work_key:'tsws/repair/' + body.params.envelope_id}};
+  }
   const payload = body === undefined ? null : JSON.stringify(body);
   const headers = { authorization: `Bearer ${TOKEN}` };
   if (payload) { headers['content-type'] = 'application/json'; headers['content-length'] = Buffer.byteLength(payload); }
@@ -291,11 +306,17 @@ async function poll(id) {
   }
   throw new Error('job never finished');
 }
-t('/health lists tsws_repair among 25 job types', async () => {
+t('/health lists tsws_repair among 26 job types', async () => {
   const r = await req('GET', '/health');
   assert.strictEqual(r.status, 200);
   assert.ok(r.body.jobs.includes('tsws_repair'));
-  assert.strictEqual(r.body.job_count, 25);
+  assert.strictEqual(r.body.job_count, 26);
+});
+t('a raw repair without a grant holds before creating any claim or artifact', async () => {
+  const p = envelope();
+  const res = await req('POST', '/jobs', {type:'tsws_repair',params:p,estate_dispatch:null});
+  assert.strictEqual(res.status,409);
+  assert.ok(!fs.existsSync(path.join(ROOT,'repair',p.envelope_id)));
 });
 t('a submitted envelope is claimed at submit, runs to done, and its second submit is a 409, not a 500', async () => {
   const p = envelope();
