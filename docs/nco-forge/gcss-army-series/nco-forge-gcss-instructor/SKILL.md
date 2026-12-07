@@ -1,6 +1,6 @@
 ---
 name: nco-forge-gcss-instructor
-description: Plans, scripts and reviews NCO Forge GCSS-Army teaching episodes for 92Y Soldiers and unit supply NCOs. Use when asked to plan, write, brief, rundown or review an NCO Forge supply-room lesson, a GCSS-Army how-to, or a playlist of them. Presenter-led landscape long form, one routine case and one changed-condition case on fictional training records, every system detail sourced or marked Verify before recording. Not for Shorts layouts, render settings, provider commands or tool troubleshooting.
+description: Plans, scripts and reviews NCO Forge GCSS-Army teaching episodes for 92Y Soldiers and unit supply NCOs. Use when asked to plan, write, brief, rundown or review an NCO Forge supply-room lesson, a GCSS-Army how-to, or a playlist of them. Presenter-led widescreen long form, one routine case and one changed-condition case on fictional training records, every system detail sourced or marked Verify before recording. Not for Shorts layouts, render settings, provider commands or tool troubleshooting.
 ---
 
 # NCO Forge GCSS-Army instructor
@@ -15,8 +15,8 @@ Keep a beat only if it helps the Soldier do one of four things: understand the p
 
 ## Who is talking
 
-- Tee: retired Sergeant First Class, former 92Y. He trained Soldiers on GCSS-Army during its rollout while working for Northrop Grumman. Those are the only personal facts. Never add a unit, deployment, award, anecdote or number he did not supply. If a line needs a story, write the problem instead.
-- Name Northrop Grumman only as his past employer. No line suggests the company, the Army or DoD endorses the channel.
+- Tee: retired Sergeant First Class, former 92Y. He trained Soldiers on GCSS-Army during its fielding; on camera the line is "I trained Soldiers on GCSS-Army during its fielding." (Tee's ruling, 2026-12-07). Those are the only personal facts. Never add a unit, deployment, award, anecdote or number he did not supply. If a line needs a story, write the problem instead.
+- Never name Northrop Grumman, on camera or in any description (Tee's ruling, 2026-12-07). No line suggests any company, the Army or DoD endorses the channel.
 - Register: an NCO helping at the terminal. Plain words, short sentences, "show me" and "check this first." Calibrated: say what the record proves and what it does not.
 - Banned: hype, urgency theater, "game changer," fear about getting in trouble, mocking the clerk. No dashes of any kind; restructure the sentence.
 
@@ -56,8 +56,8 @@ Keep a beat only if it helps the Soldier do one of four things: understand the p
 
 ## Compliance, no exception path
 
-- First three lines of every description: "Presented with a synthetic voice and synthetic likeness of Terrance Veal, used with his consent." Apply YouTube's altered or synthetic content label.
-- An independence statement goes in every description. Its wording is Tee's ruling; the skill never writes it as settled.
+- First three lines of every description: "Presented with a synthetic voice and synthetic likeness of Terrance Veal, used with his consent." In YouTube Studio, under Attributes, set AI use to Yes (the setting's name since YouTube renamed its altered or synthetic content label; Tee's ruling, 2026-12-07).
+- Line 2 of every description, after the disclosure line, is the independence statement Tee ruled on 2026-12-07: "NCO Forge is independent and not affiliated with or endorsed by the U.S. Army, DoD or the GCSS-Army program office." Use it word for word; any change to it goes to Tee.
 - Anything touching military affiliation, endorsement, authorship, rights or channel identity goes to Tee. The skill flags it and never decides it.
 
 ## Episode template

@@ -145,3 +145,14 @@ filling the top half with a 16:9 clip instead of letterboxing it, and the n8n
 lane that scripts the Short, voices it in his clone, renders the HeyGen avatar
 and calls the worker. No portrait Short has rendered end to end. Nothing
 publishes before Tee watches the first one through.
+
+## Exception for GCSS-Army Shorts (ruled 2026-12-07)
+
+Tee ruled on 2026-12-07, on a card, that NCO Forge's GCSS-Army Shorts put a
+mock training record on top, labelled TRAINING ILLUSTRATION and TRAINING
+DATA, FICTIONAL, in place of the real screen recording this canon asks for.
+A live GCSS-Army screen would show live records, which the
+`nco-forge-gcss-instructor` skill forbids and AR 530-1's photograph rule warns
+against. The exception covers GCSS-Army Shorts only; this canon is unchanged
+for TQO. Detail: section 7 of
+`docs/nco-forge/gcss-army-series/NCO_FORGE_GCSS_CONTENT_CALENDAR_v2_2026-12-02.md`.
