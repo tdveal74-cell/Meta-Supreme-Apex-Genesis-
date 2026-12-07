@@ -1,0 +1,50 @@
+# NCO Forge GCSS-Army calendar v2: Tee's twelve rulings and what they changed
+
+Status record for pull request #507 on `claude/happy-goldberg-ioo7uy`, written 2026-12-07 at 0122Z, the stamp in its name. It follows `SYS_OPS_nco-forge-gcss-calendar-v2_v1_2026-12-02-1656.md`, which recorded the build and its checks with every ruling still open. Nothing here was rendered, published or spent, and no n8n row or workflow was changed.
+
+## The rulings
+
+Tee answered every ruling on inline multiple-choice cards on 2026-12-07, after saying in chat: "all rulings on inline cards multiple choice".
+
+1. **Start date:** Tuesday 2027-01-12, one week later than the 2026-12-02 draft.
+2. **Who verifies:** live checks on an SAP training system only. In his words on the card: "no live checks and l don't have access anymore but we a solution because I want live checks". On the follow-up card he chose the SAP training system over a current GCSS-Army user.
+3. **The 41 open NCO rows:** interleave them monthly beside the GCSS-Army series.
+4. **Shorts:** two per long-form.
+5. **Shorts screen:** mock training records on top, as a GCSS-Army-only exception to the face-on Shorts canon.
+6. **Production route:** build a GCSS-Army template inside the V5 NCO branch.
+7. **Independence wording:** "NCO Forge is independent and not affiliated with or endorsed by the U.S. Army, DoD or the GCSS-Army program office."
+8. **ATLP:** email them and launch on the house rule without waiting.
+9. **Northrop Grumman:** never named, anywhere.
+10. **Career bridge:** one standalone episode after week 36, only if live postings match.
+11. **Instructor skill:** update its disclosure line to "AI use: Yes".
+12. **CI:** dispatch it by hand on the pull request's head, since GitHub started no run for the pushes after the first.
+
+## What changed in the repository
+
+1. `docs/nco-forge/gcss-army-series/NCO_FORGE_GCSS_CONTENT_CALENDAR_v2_2026-12-02.md`. Every schedule date moved one week by script (161 dates); the long-form, Shorts, batch and brief-header dates were then recomputed from 2027-01-12 with no mismatch. Section 8's "Who verifies" splits checks into standard SAP transactions, checked live on the training system, and Army-specific codes (Z and Y codes, /ISDFPS/ screens, roles, Army configuration), which record on each episode's Fallback and are named only as text with their public source. Section 9 records the V5 template route with a 2027-01-02 deadline and a kill condition, and the monthly interleave. Section 10 carries the ruled independence wording, the Northrop Grumman rule and the ATLP decision. Section 11 lists the rulings, section 12 the new open items, and a conditional week 37 holds the career episode.
+2. `docs/nco-forge/gcss-army-series/NCO_FORGE_GCSS_SERIES_PLAN_v1_2026-12-02.md`. Both independence placeholders carry the ruled wording. Section 5 step 8 names the AI use setting. Section 6 marks the independence and Northrop Grumman items ruled. The twelve-week table points to the dated calendar.
+3. `docs/nco-forge/gcss-army-series/nco-forge-gcss-instructor/SKILL.md`, the repository copy. Northrop Grumman is never named, and the disclosure step names the AI use setting. The synced account copy of the skill is separate and was not changed; Tee updates it.
+4. `docs/devon/TQO_CANON_face-on-shorts-format_v1_2026-10-31.md`. A dated note records the GCSS-Army exception and points to the calendar. Nothing above the note changed.
+5. `docs/nco-forge/gcss-army-series/ATLP_EMAIL_DRAFT_2026-12-07.md`. The email for Tee to send from his own account.
+
+## Not done here
+
+- The V5 GCSS-Army template is not built. It is an n8n change with its own pull request and a publish ruling.
+- No SAP training system has been chosen; provider and cost are unresearched.
+- The monthly leadership slot and the order of the 41 rows are not set; both are gated n8n edits.
+- The ATLP email is drafted, not sent.
+- The voice-clone consent record, the reading of Army Directive 2026-17, and the official DA Pam 750-1 check stay open from the 2026-12-02 record.
+
+## DEVON RECEIPT
+
+```text
+AREA: NCO
+TYPE: SYS_OPS
+ARTIFACT: docs/devon/SYS_OPS_nco-forge-gcss-calendar-v2-rulings_v1_2026-12-07-0122.md
+DATE: 2026-12-07
+DECISIONS: Tee ruled on cards: start Tuesday 2027-01-12; live checks on an SAP training system only, as he no longer has GCSS-Army access; interleave the 41 open NCO rows monthly; two Shorts per long-form; mock records on top as a GCSS-Army-only Shorts exception; build a GCSS-Army template inside the V5 NCO branch; independence wording without Northrop Grumman; email ATLP and launch anyway; never name Northrop Grumman; career episode as a conditional week 37; skill disclosure line to AI use; dispatch CI by hand.
+FINDINGS: Army-specific codes (Z and Y codes, /ISDFPS/ screens, roles) cannot be checked live under the ruling and record on each episode's Fallback; 161 schedule dates moved one week and were recomputed clean.
+OPEN: Build and test the V5 GCSS-Army template by 2027-01-02; choose an SAP training system before 2026-12-22; Tee sends the ATLP email; set the monthly leadership slot (gated); update the account copy of the skill; voice-clone consent record; Army Directive 2026-17; official DA Pam 750-1 check.
+STATUS: Rulings applied in the repository; PR #507 awaits a CI run on its head before merge.
+TOKEN: dcp_claude_f18d1fd0d3e6a354456d28bfbbe62973b702de8f
+```

@@ -1,6 +1,6 @@
 # NCO Forge GCSS-Army content calendar v2: 36 weeks, every long-form worked on a real problem
 
-Prepared 2026-12-02 for Tee. This is planning and writing only. Nothing was rendered, published or spent, and no live system was changed.
+Prepared 2026-12-02 for Tee; his rulings of 2026-12-07 are applied throughout (section 11). This is planning and writing only. Nothing was rendered, published or spent, and no live system was changed.
 
 Built with `nco-forge-gcss-instructor` (`nco-forge-gcss-instructor/SKILL.md` in this folder). Weeks 1 to 12 are the twelve supply room episodes from `NCO_FORGE_GCSS_SERIES_PLAN_v1_2026-12-02.md`, unchanged except for the three corrections in section 1. Weeks 13 to 36 are new. Their facts come from `GCSS_ARMY_FACTS_ADDENDUM_2026-12-02.md` in this folder, cited by item number (for example PB.22) with the grade that held up on independent re-check. Weeks 1 to 12 keep citing `GCSS_ARMY_SUPPLY_FACTS_2026-12-02.md`.
 
@@ -22,7 +22,9 @@ This research round found three things that change v1 itself:
 
 1. **YouTube's disclosure field has a new name.** The help page is now "Disclosing use of GenAI content", and the upload setting is "AI use" under Attributes (CMP.42, CMP.44, CMP.45, Likely). v1 section 5 step 8 and the instructor skill both say "altered or synthetic content label". The step should read "In YouTube Studio, Attributes, set AI use to Yes." The skill line is not changed here; that is a canon edit and goes to Tee.
 2. **Episode 12's next watch.** v1 sends the viewer from the Season 1 capstone back to Episode 1. In this calendar it sends them to Episode 13.
-3. **Fictional dates in v1 records.** Some v1 records carry dates that will be in the past when the episode airs, for example the estimated ship date 2026-12-20 in Episode 7, which airs 2027-02-16. Move each fictional date to after its episode's recording date so no record looks stale on screen.
+3. **Fictional dates in v1 records.** Some v1 records carry dates that will be in the past when the episode airs, for example the estimated ship date 2026-12-20 in Episode 7, which airs 2027-02-23. Move each fictional date to after its episode's recording date so no record looks stale on screen.
+
+After Tee's 2026-12-07 rulings, v1 itself was updated in the same pull request: its two independence placeholders now carry the ruled wording, and its section 5 step 8 names the AI use setting.
 
 The v1 description template gains one line, a policy version stamp, because the governing regulations all changed in 2026 and older guidance still cites the replaced editions (MX.4, Verified): "Policy as of recording: AR 710-4 (15 Apr 2026), AR 735-5 (30 Apr 2026), AR 750-1 and DA Pam 750-1 (29 Apr 2026)." Each episode names only the publications it uses.
 
@@ -96,46 +98,47 @@ So the order runs from the supply room (Season 1, 92Y) to hand receipts (same au
 
 ## 4. The 36-week calendar
 
-Long-form episodes publish Tuesdays, starting 2027-01-05 (proposed; Tee's ruling). A different start date moves every date by the same number of weeks. All long-form episodes are 16:9, presenter led, 10 to 15 minutes measured from the rendered file.
+Long-form episodes publish Tuesdays, starting 2027-01-12 (ruled by Tee on 2026-12-07; the draft of 2026-12-02 had 2027-01-05, and every date moved one week). Week 37 is a conditional bonus episode, ruled the same day. All long-form episodes are 16:9, presenter led, 10 to 15 minutes measured from the rendered file.
 
 | Wk | Date | Playlist | Long-form title | Worked example: Case A, then Case B (one fact changed) | Role |
 |---|---|---|---|---|---|
-| 1 | 2027-01-05 | 1 Find It | Before You Reorder: How to Check Order History in GCSS-Army | A: the toner request is open with status BB and no 18, so do not reorder. B: the system shows four received, but the section signed for two, so a receipt is not proof of delivery; elevate. | 92Y clerk |
-| 2 | 2027-01-12 | 1 Find It | GCSS-Army Document Numbers: What 71, 18 and 45 Tell You | A: the flow shows 10, 71, then 18, so it is ready or near ready. B: a 45 to National and no 18, so a longer wait; update the section. | 92Y clerk |
-| 3 | 2027-01-19 | 1 Find It | What's Ready at the SSA: Reading VL06I in GCSS-Army | A: the cleaning supplies line is on VL06I, so pick it up today. B: the toner is not on the list, so it is either not issued or already received; check the document flow. | 92Y clerk |
-| 4 | 2027-01-26 | 1 Find It | Order the Right Item: Find the Material Number in GCSS-Army History | A: one toner line in history, so request that material. B: two toner lines for two printers, so ask which printer before ordering. | 92Y clerk |
-| 5 | 2027-02-02 | 2 Discrepancy | Short at Pickup: Full or Partial Goods Receipt in GCSS-Army | A: six on the cart and six on the line, so post the full receipt. B: five on the cart, so post a partial receipt for five and tell the SSA. | 92Y clerk |
-| 6 | 2027-02-09 | 2 Discrepancy | Received but Never Delivered: Prove What Went to the Section | A: receipt, goods issue and signature all show 2, so it is closed. B: a receipt and no goods issue, so by the system it is still in the supply room; count the shelf. | Clerk, supply sergeant |
-| 7 | 2027-02-16 | 2 Discrepancy | GCSS-Army Supply Status Codes: When to Wait, When to Elevate | A: status BB with a ship date, so wait and update the section. B: status CA, rejected, so take it to the supply sergeant with the reason. | Clerk, supply sergeant |
-| 8 | 2027-02-23 | 2 Discrepancy | Cancel It or Receive It? Stopping a Request You No Longer Need | A: only a reservation exists, so change it after approval. B: an 18 already exists, so receive it and take the excess to the supply sergeant. | Supply sergeant |
-| 9 | 2027-03-02 | 3 Run the Room | The Weekly Open-Order Review in GCSS-Army | A: eight open lines, one 18 never received, so pick it up this week. B: two lines for the same item nine days apart, so ask the requester before stopping one. | Supply sergeant |
-| 10 | 2027-03-09 | 3 Run the Room | Shipped, Paid, Never Received: Goods Receipt Reconciliation | A: a 21-day-old delivery on VL06I, so tell the supply sergeant, then pick up and post. B: the item is already on the shelf, unposted, so count, then take it to the supply sergeant before posting. | Supply sergeant |
-| 11 | 2027-03-16 | 3 Run the Room | Brief the Boss: A Supply Status Update You Can Defend | A: ordered, received, issued and signed, so brief it closed. B: this week's shelf count disagrees, so brief both numbers and name the conflict. | Supply sergeant, NCOIC |
-| 12 | 2027-03-23 | 3 Run the Room | Capstone: Monday Morning in the Supply Room | A: three complaints, three records, three actions. B: the toner line turns CA ten minutes before the meeting, so it moves from waiting to needs action. | All |
-| 13 | 2027-03-30 | 4 Hand Receipts | Sub-Hand Receipt or Lateral Transfer? Moving Property in GCSS-Army | A: a light set moves between two platoons under one commander's hand receipt, so the supply room changes the sub-hand receipt. B: it is going to another company, so it is a lateral transfer with command approval and PBO posting. | Supply sergeant, SHR holders |
-| 14 | 2027-04-06 | 4 Hand Receipts | The Serial Number Doesn't Match: Typo or Substitution? | A: two digits transposed and the plate serial exists nowhere else, so an administrative adjustment. B: the plate serial is on another unit's record, so no adjustment; it goes to the APO and an AR 735-5 investigation. | Supply sergeant, PHRH |
-| 15 | 2027-04-13 | 4 Hand Receipts | Missing a Component: Order It Now or Adjust First? | A: a TM change added the component after the last signature, so record the shortage and order it against that vehicle. B: it was on the old receipt and was lost, so an AR 735-5 adjustment comes before the order. | Supply sergeant, SHR holders |
-| 16 | 2027-04-20 | 4 Hand Receipts | Sensitive Item Inventories: Monthly or Quarterly, and Who Counts? | A: night vision devices, quarterly, any hand receipt holder the commander directs. B: rifles, monthly by serial number, never the armorer and never the same person two months running. | Supply sergeant, PHRH |
-| 17 | 2027-04-27 | 5 Fault to Fix | Wrote It on the 5988-E: Why Isn't the Fault in GCSS-Army? | A: a cracked mirror, not deadlining, keyed per SOP and fixed at services. B: a brake fault that deadlines the truck, so it is fixed before the mission and the repair clock starts. | Operator, ERPS, team leader |
-| 18 | 2027-05-04 | 5 Fault to Fix | Deadlined on the Floor, Up on the Report: Reading Status in GCSS-Army | A: the fault carries X and the operational status says NMCM, so the ESR is right. B: the X is there, but the operational status still says FMC, so fix the status now. | ERPS, motor sergeant, PL |
-| 19 | 2027-05-11 | 5 Fault to Fix | The Part Came In. Why Is the Truck Still Down? | A: the part shows on hand, so issue it to the work order and install. B: the line carries a substitute flag, so change the work order component first or nothing issues. | ERPS NCOIC, shop foreman |
-| 20 | 2027-05-18 | 5 Fault to Fix | Closing the Job Without Leaving Parts Behind | A: every part issued, so confirm time, close the work order, then update the operational status. B: one received part was never issued, so do not close yet. | Mechanic, ERPS |
-| 21 | 2027-05-25 | 6 Dispatch and Services | Licensed Driver, Full Tank, No Dispatch: The Service Window in GCSS-Army | A: the annual service is 20 days out, so dispatch. B: it is 45 days overdue, past the 10 percent window, so the vehicle is not available for dispatch. | ERPS, company leaders |
-| 22 | 2027-06-01 | 6 Dispatch and Services | Service Done Late: Is It Deadlined, and What Date Goes In? | A: done 25 days late, inside the window, so record the scheduled date. B: done 45 days late, so record the actual date and the next service moves. | Motor sergeant, ERPS |
-| 23 | 2027-06-08 | 6 Dispatch and Services | Normal or Alert Dispatch: Who Signs, and What the System Skips | A: a normal dispatch, signed by the company commander, with the system's checks. B: an alert dispatch, printed ahead, which bypasses GCSS-Army QA/QC, so the leader checks by hand. | Company leaders, ERPS |
-| 24 | 2027-06-15 | 6 Dispatch and Services | The Network Is Down: Paper Forms or DISCOPS? | A: no DISCOPS, so manual forms and a backlog to enter later. B: the unit has DISCOPS, so keep working offline up to seven days and sync on reconnect. | Shop office, XO |
-| 25 | 2027-06-22 | 7 Property Loss | Same $300 Shortage, Two Inventories: Loss Inquiry or FLIPL? | A: found on a cyclic inventory with no negligence, so a Loss Inquiry the commander approves. B: found on the change of command inventory and not repaid, so a FLIPL is mandatory. | Commander, XO, supply sergeant |
-| 26 | 2027-06-29 | 7 Property Loss | Found It Behind the Motor Pool: Found on Installation, or Not? | A: research finds an unposted transfer, so complete the original transaction. B: research finds nothing, so it becomes found on installation property. | Supply sergeant, PBO |
-| 27 | 2027-07-06 | 7 Property Loss | Broken by Wear or by Negligence? Turn-In or Liability First | A: fair wear and tear, so turn it in within 10 days. B: damage from a fall off an unsecured vehicle, so a liability action comes before the turn-in. | Supply sergeant, commander |
-| 28 | 2027-07-13 | 7 Property Loss | The Change of Command Inventory: 30 Days, Two Extensions and an Absent Commander | A: both commanders present, so a joint inventory within the window. B: the outgoing commander cannot be there, so a disinterested officer stands in. | Commanders, supply sergeant |
-| 29 | 2027-07-20 | 8 Leader's Picture | Platoon Leader: Pull Your Own ESR in GCSS-Army | A: the PL has access, so run it weekly for the platoon. B: no access yet, so request it through maintenance control and use the MCO's pull meanwhile. | PL, PSG |
-| 30 | 2027-07-27 | 8 Leader's Picture | The XO's Morning Check in GCSS-Army | A: yesterday's requests funded by noon, so brief and move on. B: a pacing-item request has sat unfunded for over a day, so escalate today. | XO |
-| 31 | 2027-08-03 | 8 Leader's Picture | Stuck Request: Waiting on Money or Held by a Rule? | A: the request still waits for funds, so call the money people. B: it is funded but held by a release strategy code, so money will not move it. | ERPS, motor sergeant, warrant officer |
-| 32 | 2027-08-10 | 8 Leader's Picture | Dashboard Says Four, ESR Says Three: Which Number Do You Brief? | A: both agree, so brief the number and name its source. B: a fault closed after the dashboard refreshed, so brief the live number and the refresh time. | XO, MCO, commander |
-| 33 | 2027-08-17 | 9 Work Faster | Stop Retyping Your Storage Location: Defaults and Saved Variants | A: one storage location, so a screen default is fastest. B: a second storage location, so the default silently drops it; use named variants. | Clerks |
-| 34 | 2027-08-24 | 9 Work Faster | The Spreadsheet That Dropped a Deadline: Check Before You Export | A: your own layout, all six vehicles in the export. B: a shared layout hides a row, so compare the row count before you send it. | ERPS, XO's clerk |
-| 35 | 2027-08-31 | 9 Work Faster | Stuck at the Screen? Ask for Help Without Posting Your Screen | A: the question goes online in words, with no record from the system, so post it. B: the planned photo shows real document numbers and backordered Class IX parts, so do not post it. | All users |
-| 36 | 2027-09-07 | 8 Leader's Picture | Capstone: Monday in the Motor Pool | A: three problems from Seasons 2 and 3, ordered by urgency, each with its record. B: a dispatch request lands for a vehicle past its service window, so the order changes. | All |
+| 1 | 2027-01-12 | 1 Find It | Before You Reorder: How to Check Order History in GCSS-Army | A: the toner request is open with status BB and no 18, so do not reorder. B: the system shows four received, but the section signed for two, so a receipt is not proof of delivery; elevate. | 92Y clerk |
+| 2 | 2027-01-19 | 1 Find It | GCSS-Army Document Numbers: What 71, 18 and 45 Tell You | A: the flow shows 10, 71, then 18, so it is ready or near ready. B: a 45 to National and no 18, so a longer wait; update the section. | 92Y clerk |
+| 3 | 2027-01-26 | 1 Find It | What's Ready at the SSA: Reading VL06I in GCSS-Army | A: the cleaning supplies line is on VL06I, so pick it up today. B: the toner is not on the list, so it is either not issued or already received; check the document flow. | 92Y clerk |
+| 4 | 2027-02-02 | 1 Find It | Order the Right Item: Find the Material Number in GCSS-Army History | A: one toner line in history, so request that material. B: two toner lines for two printers, so ask which printer before ordering. | 92Y clerk |
+| 5 | 2027-02-09 | 2 Discrepancy | Short at Pickup: Full or Partial Goods Receipt in GCSS-Army | A: six on the cart and six on the line, so post the full receipt. B: five on the cart, so post a partial receipt for five and tell the SSA. | 92Y clerk |
+| 6 | 2027-02-16 | 2 Discrepancy | Received but Never Delivered: Prove What Went to the Section | A: receipt, goods issue and signature all show 2, so it is closed. B: a receipt and no goods issue, so by the system it is still in the supply room; count the shelf. | Clerk, supply sergeant |
+| 7 | 2027-02-23 | 2 Discrepancy | GCSS-Army Supply Status Codes: When to Wait, When to Elevate | A: status BB with a ship date, so wait and update the section. B: status CA, rejected, so take it to the supply sergeant with the reason. | Clerk, supply sergeant |
+| 8 | 2027-03-02 | 2 Discrepancy | Cancel It or Receive It? Stopping a Request You No Longer Need | A: only a reservation exists, so change it after approval. B: an 18 already exists, so receive it and take the excess to the supply sergeant. | Supply sergeant |
+| 9 | 2027-03-09 | 3 Run the Room | The Weekly Open-Order Review in GCSS-Army | A: eight open lines, one 18 never received, so pick it up this week. B: two lines for the same item nine days apart, so ask the requester before stopping one. | Supply sergeant |
+| 10 | 2027-03-16 | 3 Run the Room | Shipped, Paid, Never Received: Goods Receipt Reconciliation | A: a 21-day-old delivery on VL06I, so tell the supply sergeant, then pick up and post. B: the item is already on the shelf, unposted, so count, then take it to the supply sergeant before posting. | Supply sergeant |
+| 11 | 2027-03-23 | 3 Run the Room | Brief the Boss: A Supply Status Update You Can Defend | A: ordered, received, issued and signed, so brief it closed. B: this week's shelf count disagrees, so brief both numbers and name the conflict. | Supply sergeant, NCOIC |
+| 12 | 2027-03-30 | 3 Run the Room | Capstone: Monday Morning in the Supply Room | A: three complaints, three records, three actions. B: the toner line turns CA ten minutes before the meeting, so it moves from waiting to needs action. | All |
+| 13 | 2027-04-06 | 4 Hand Receipts | Sub-Hand Receipt or Lateral Transfer? Moving Property in GCSS-Army | A: a light set moves between two platoons under one commander's hand receipt, so the supply room changes the sub-hand receipt. B: it is going to another company, so it is a lateral transfer with command approval and PBO posting. | Supply sergeant, SHR holders |
+| 14 | 2027-04-13 | 4 Hand Receipts | The Serial Number Doesn't Match: Typo or Substitution? | A: two digits transposed and the plate serial exists nowhere else, so an administrative adjustment. B: the plate serial is on another unit's record, so no adjustment; it goes to the APO and an AR 735-5 investigation. | Supply sergeant, PHRH |
+| 15 | 2027-04-20 | 4 Hand Receipts | Missing a Component: Order It Now or Adjust First? | A: a TM change added the component after the last signature, so record the shortage and order it against that vehicle. B: it was on the old receipt and was lost, so an AR 735-5 adjustment comes before the order. | Supply sergeant, SHR holders |
+| 16 | 2027-04-27 | 4 Hand Receipts | Sensitive Item Inventories: Monthly or Quarterly, and Who Counts? | A: night vision devices, quarterly, any hand receipt holder the commander directs. B: rifles, monthly by serial number, never the armorer and never the same person two months running. | Supply sergeant, PHRH |
+| 17 | 2027-05-04 | 5 Fault to Fix | Wrote It on the 5988-E: Why Isn't the Fault in GCSS-Army? | A: a cracked mirror, not deadlining, keyed per SOP and fixed at services. B: a brake fault that deadlines the truck, so it is fixed before the mission and the repair clock starts. | Operator, ERPS, team leader |
+| 18 | 2027-05-11 | 5 Fault to Fix | Deadlined on the Floor, Up on the Report: Reading Status in GCSS-Army | A: the fault carries X and the operational status says NMCM, so the ESR is right. B: the X is there, but the operational status still says FMC, so fix the status now. | ERPS, motor sergeant, PL |
+| 19 | 2027-05-18 | 5 Fault to Fix | The Part Came In. Why Is the Truck Still Down? | A: the part shows on hand, so issue it to the work order and install. B: the line carries a substitute flag, so change the work order component first or nothing issues. | ERPS NCOIC, shop foreman |
+| 20 | 2027-05-25 | 5 Fault to Fix | Closing the Job Without Leaving Parts Behind | A: every part issued, so confirm time, close the work order, then update the operational status. B: one received part was never issued, so do not close yet. | Mechanic, ERPS |
+| 21 | 2027-06-01 | 6 Dispatch and Services | Licensed Driver, Full Tank, No Dispatch: The Service Window in GCSS-Army | A: the annual service is 20 days out, so dispatch. B: it is 45 days overdue, past the 10 percent window, so the vehicle is not available for dispatch. | ERPS, company leaders |
+| 22 | 2027-06-08 | 6 Dispatch and Services | Service Done Late: Is It Deadlined, and What Date Goes In? | A: done 25 days late, inside the window, so record the scheduled date. B: done 45 days late, so record the actual date and the next service moves. | Motor sergeant, ERPS |
+| 23 | 2027-06-15 | 6 Dispatch and Services | Normal or Alert Dispatch: Who Signs, and What the System Skips | A: a normal dispatch, signed by the company commander, with the system's checks. B: an alert dispatch, printed ahead, which bypasses GCSS-Army QA/QC, so the leader checks by hand. | Company leaders, ERPS |
+| 24 | 2027-06-22 | 6 Dispatch and Services | The Network Is Down: Paper Forms or DISCOPS? | A: no DISCOPS, so manual forms and a backlog to enter later. B: the unit has DISCOPS, so keep working offline up to seven days and sync on reconnect. | Shop office, XO |
+| 25 | 2027-06-29 | 7 Property Loss | Same $300 Shortage, Two Inventories: Loss Inquiry or FLIPL? | A: found on a cyclic inventory with no negligence, so a Loss Inquiry the commander approves. B: found on the change of command inventory and not repaid, so a FLIPL is mandatory. | Commander, XO, supply sergeant |
+| 26 | 2027-07-06 | 7 Property Loss | Found It Behind the Motor Pool: Found on Installation, or Not? | A: research finds an unposted transfer, so complete the original transaction. B: research finds nothing, so it becomes found on installation property. | Supply sergeant, PBO |
+| 27 | 2027-07-13 | 7 Property Loss | Broken by Wear or by Negligence? Turn-In or Liability First | A: fair wear and tear, so turn it in within 10 days. B: damage from a fall off an unsecured vehicle, so a liability action comes before the turn-in. | Supply sergeant, commander |
+| 28 | 2027-07-20 | 7 Property Loss | The Change of Command Inventory: 30 Days, Two Extensions and an Absent Commander | A: both commanders present, so a joint inventory within the window. B: the outgoing commander cannot be there, so a disinterested officer stands in. | Commanders, supply sergeant |
+| 29 | 2027-07-27 | 8 Leader's Picture | Platoon Leader: Pull Your Own ESR in GCSS-Army | A: the PL has access, so run it weekly for the platoon. B: no access yet, so request it through maintenance control and use the MCO's pull meanwhile. | PL, PSG |
+| 30 | 2027-08-03 | 8 Leader's Picture | The XO's Morning Check in GCSS-Army | A: yesterday's requests funded by noon, so brief and move on. B: a pacing-item request has sat unfunded for over a day, so escalate today. | XO |
+| 31 | 2027-08-10 | 8 Leader's Picture | Stuck Request: Waiting on Money or Held by a Rule? | A: the request still waits for funds, so call the money people. B: it is funded but held by a release strategy code, so money will not move it. | ERPS, motor sergeant, warrant officer |
+| 32 | 2027-08-17 | 8 Leader's Picture | Dashboard Says Four, ESR Says Three: Which Number Do You Brief? | A: both agree, so brief the number and name its source. B: a fault closed after the dashboard refreshed, so brief the live number and the refresh time. | XO, MCO, commander |
+| 33 | 2027-08-24 | 9 Work Faster | Stop Retyping Your Storage Location: Defaults and Saved Variants | A: one storage location, so a screen default is fastest. B: a second storage location, so the default silently drops it; use named variants. | Clerks |
+| 34 | 2027-08-31 | 9 Work Faster | The Spreadsheet That Dropped a Deadline: Check Before You Export | A: your own layout, all six vehicles in the export. B: a shared layout hides a row, so compare the row count before you send it. | ERPS, XO's clerk |
+| 35 | 2027-09-07 | 9 Work Faster | Stuck at the Screen? Ask for Help Without Posting Your Screen | A: the question goes online in words, with no record from the system, so post it. B: the planned photo shows real document numbers and backordered Class IX parts, so do not post it. | All users |
+| 36 | 2027-09-14 | 8 Leader's Picture | Capstone: Monday in the Motor Pool | A: three problems from Seasons 2 and 3, ordered by urgency, each with its record. B: a dispatch request lands for a vehicle past its service window, so the order changes. | All |
+| 37 | 2027-09-21 | Bonus (conditional) | What Your GCSS-Army Hours Buy on a 2026 SAP Job Posting | A: a fictional SSG with years of SSA work reads a GCSS-Army instructor posting that asks for military logistics experience, which the SSG has, so apply. B: the same SSG reads an SAP analyst posting where GCSS-Army is only desired and SAP functional analyst experience is required, so build an SAP credential first. | Transitioning 92Y, 92A and warrant officers |
 
 ---
 
@@ -155,7 +158,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 
 ### Episode 13. Sub-Hand Receipt or Lateral Transfer? Moving Property in GCSS-Army
 
-- **Week / date / playlist:** 13, 2027-03-30, Hand Receipts
+- **Week / date / playlist:** 13, 2027-04-06, Hand Receipts
 - **Target role:** Supply sergeant and clerks; platoon leaders and platoon sergeants as sub-hand receipt holders
 - **Objective:** Given a request to move a piece of property, the viewer says whether it stays inside one primary hand receipt or crosses to another, and names who approves, who posts and who inventories.
 - **Opening line:** "Second Platoon wants the light set First Platoon isn't using. Before you touch the record, tell me whose hand receipt it's moving between."
@@ -180,7 +183,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 
 ### Episode 14. The Serial Number Doesn't Match: Typo or Substitution?
 
-- **Week / date / playlist:** 14, 2027-04-06, Hand Receipts
+- **Week / date / playlist:** 14, 2027-04-13, Hand Receipts
 - **Target role:** Supply sergeant, primary hand receipt holder, with the PBO
 - **Objective:** Given a serial number that does not match the record, the viewer decides between an administrative adjustment and an investigation, and says why the serial search decides it.
 - **Opening line:** "The serial on the generator doesn't match the hand receipt. Can you just fix the number? Not until you know where the other number lives."
@@ -205,7 +208,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 
 ### Episode 15. Missing a Component: Order It Now or Adjust First?
 
-- **Week / date / playlist:** 15, 2027-04-13, Hand Receipts
+- **Week / date / playlist:** 15, 2027-04-20, Hand Receipts
 - **Target role:** Supply sergeant, primary and sub-hand receipt holders
 - **Objective:** Given a component shortage on a hand receipt, the viewer decides whether it can be ordered now or needs an AR 735-5 adjustment first, and records it against the right end item.
 - **Opening line:** "The new truck commander says the kit is short a bracket. Do you just order one? Show me why it's short first."
@@ -230,7 +233,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 
 ### Episode 16. Sensitive Item Inventories: Monthly or Quarterly, and Who Counts?
 
-- **Week / date / playlist:** 16, 2027-04-20, Hand Receipts
+- **Week / date / playlist:** 16, 2027-04-27, Hand Receipts
 - **Target role:** Supply sergeant, primary hand receipt holder, sub-hand receipt holders, the appointed weapons inventory officer
 - **Objective:** Given a sensitive item, the viewer finds its interval from the item's CIIC and the APO's inventory plan, and names who may count it.
 - **Opening line:** "The commander says do the sensitive items inventory. Is it monthly or quarterly? Depends what's in the arms room, and who's holding the pen."
@@ -257,7 +260,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 
 ### Episode 17. Wrote It on the 5988-E: Why Isn't the Fault in GCSS-Army?
 
-- **Week / date / playlist:** 17, 2027-04-27, Fault to Fix
+- **Week / date / playlist:** 17, 2027-05-04, Fault to Fix
 - **Target role:** Operator and crew, team leader, ERPS clerk
 - **Objective:** Given a fault written at PMCS, the viewer says whether it deadlines the vehicle, how it reaches GCSS-Army under the unit SOP, and what clock starts when it does.
 - **Opening line:** "You wrote that fault up last week, and the new 5988-E doesn't show it. Paper isn't the system. Let's follow the fault."
@@ -283,7 +286,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 
 ### Episode 18. Deadlined on the Floor, Up on the Report: Reading Status in GCSS-Army
 
-- **Week / date / playlist:** 18, 2027-05-04, Fault to Fix
+- **Week / date / playlist:** 18, 2027-05-11, Fault to Fix
 - **Target role:** ERPS clerk, motor sergeant; platoon leaders and XOs who read the ESR
 - **Objective:** Given a deadlined vehicle, the viewer reads the fault's technical status and the vehicle's operational status separately and corrects the one that is wrong.
 - **Opening line:** "That truck's been X'd since Tuesday. Why does the slide still show it up? Because there are two statuses, and only one of them changed."
@@ -308,7 +311,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 
 ### Episode 19. The Part Came In. Why Is the Truck Still Down?
 
-- **Week / date / playlist:** 19, 2027-05-11, Fault to Fix
+- **Week / date / playlist:** 19, 2027-05-18, Fault to Fix
 - **Target role:** ERPS NCOIC and clerks, shop foreman, motor sergeant
 - **Objective:** Given a part received for a work order, the viewer finds it on the parts list, issues it to the work order, and clears a substitute flag that blocks the issue.
 - **Opening line:** "Supply says the starter came in Monday. It's Thursday and the truck's still X'd. A part on the shelf isn't a part on the truck."
@@ -334,7 +337,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 
 ### Episode 20. Closing the Job Without Leaving Parts Behind
 
-- **Week / date / playlist:** 20, 2027-05-18, Fault to Fix
+- **Week / date / playlist:** 20, 2027-05-25, Fault to Fix
 - **Target role:** Mechanic (E4 and above), ERPS clerk, shop foreman
 - **Objective:** Before closing a work order, the viewer checks that every reserved part was issued or released, confirms time, closes the order, and updates the vehicle's operational status as a separate step.
 - **Opening line:** "The truck's fixed. Can you close it and walk away? Not until every part on that order is accounted for."
@@ -359,7 +362,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 
 ### Episode 21. Licensed Driver, Full Tank, No Dispatch: The Service Window in GCSS-Army
 
-- **Week / date / playlist:** 21, 2027-05-25, Dispatch and Services
+- **Week / date / playlist:** 21, 2027-06-01, Dispatch and Services
 - **Target role:** ERPS clerk or dispatcher, company commander or XO, operator
 - **Objective:** Given a dispatch request, the viewer checks the vehicle's service window and says whether it can be dispatched.
 - **Opening line:** "Licensed driver, full tank, and the shop still won't give you a dispatch. Check the service date."
@@ -384,7 +387,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 
 ### Episode 22. Service Done Late: Is It Deadlined, and What Date Goes In?
 
-- **Week / date / playlist:** 22, 2027-06-01, Dispatch and Services
+- **Week / date / playlist:** 22, 2027-06-08, Dispatch and Services
 - **Target role:** Motor sergeant, maintenance supervisor, ERPS clerk
 - **Objective:** Given a late service, the viewer decides whether the vehicle was administratively NMC and which date the completion carries.
 - **Opening line:** "You finished the annual three weeks late. Was the truck deadlined, and when's the next one due? The window decides both."
@@ -409,7 +412,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 
 ### Episode 23. Normal or Alert Dispatch: Who Signs, and What the System Skips
 
-- **Week / date / playlist:** 23, 2027-06-08, Dispatch and Services
+- **Week / date / playlist:** 23, 2027-06-15, Dispatch and Services
 - **Target role:** Company commander, XO, ERPS clerk
 - **Objective:** Given a dispatch, the viewer says whether it is normal or alert, who authorizes it, and which checks a leader must make by hand when the system's checks are bypassed.
 - **Opening line:** "An alert dispatch is already printed and sitting in a folder. So is it approved? Let's find out who signs what."
@@ -435,7 +438,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 
 ### Episode 24. The Network Is Down: Paper Forms or DISCOPS?
 
-- **Week / date / playlist:** 24, 2027-06-15, Dispatch and Services
+- **Week / date / playlist:** 24, 2027-06-22, Dispatch and Services
 - **Target role:** Shop office (ERPS NCOIC, maintenance control supervisor), company XO
 - **Objective:** Given a network outage before a mission, the viewer chooses the right way to keep dispatch and fault records, by whether the unit is fielded DISCOPS.
 - **Opening line:** "No connection for three days, and you roll at 0600. How do you dispatch and track faults? Depends what your unit's been fielded."
@@ -460,7 +463,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 
 ### Episode 25. Same $300 Shortage, Two Inventories: Loss Inquiry or FLIPL?
 
-- **Week / date / playlist:** 25, 2027-06-22, Property Loss
+- **Week / date / playlist:** 25, 2027-06-29, Property Loss
 - **Target role:** Company commander (primary hand receipt holder), XO, supply sergeant
 - **Objective:** Given a shortage, the viewer says whether it qualifies for a Loss Inquiry Adjustment or requires a FLIPL, and why the inventory it was found on matters.
 - **Opening line:** "You're short one torque wrench out of a tool kit. Can the commander just sign it off? Depends which inventory found it."
@@ -485,7 +488,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 
 ### Episode 26. Found It Behind the Motor Pool: Found on Installation, or Not?
 
-- **Week / date / playlist:** 26, 2027-06-29, Property Loss
+- **Week / date / playlist:** 26, 2027-07-06, Property Loss
 - **Target role:** Supply sergeant, PBO
 - **Objective:** Given unaccounted property, the viewer runs causative research first and processes a found-on-installation gain only when the origin cannot be found.
 - **Opening line:** "There's a water trailer nobody claims. Can you just pick it up on your hand receipt? Not until you know how it got there."
@@ -511,7 +514,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 
 ### Episode 27. Broken by Wear or by Negligence? Turn-In or Liability First
 
-- **Week / date / playlist:** 27, 2027-07-06, Property Loss
+- **Week / date / playlist:** 27, 2027-07-13, Property Loss
 - **Target role:** Supply sergeant, company commander, PBO
 - **Objective:** Given an item maintenance says cannot be repaired, the viewer decides between a plain turn-in and a liability action before the turn-in.
 - **Opening line:** "The compressor came back from maintenance, not repairable. Turn it in, or start a FLIPL? Read the inspection first."
@@ -535,7 +538,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 
 ### Episode 28. The Change of Command Inventory: 30 Days, Two Extensions and an Absent Commander
 
-- **Week / date / playlist:** 28, 2027-07-13, Property Loss
+- **Week / date / playlist:** 28, 2027-07-20, Property Loss
 - **Target role:** Incoming and outgoing commanders, supply sergeant, XO
 - **Objective:** The viewer lays out a change of command inventory: when it starts, what the APO provides, how long it may run, and what happens when the outgoing commander cannot be present.
 - **Opening line:** "Thirty days to count everything the company owns. When does the clock start, and what if the outgoing commander isn't there?"
@@ -560,7 +563,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 
 ### Episode 29. Platoon Leader: Pull Your Own ESR in GCSS-Army
 
-- **Week / date / playlist:** 29, 2027-07-20, The Leader's Picture
+- **Week / date / playlist:** 29, 2027-07-27, The Leader's Picture
 - **Target role:** Platoon leader, platoon sergeant
 - **Objective:** The platoon leader pulls the Equipment Status Report for the platoon's vehicles, saves the selection, and reads it line by line, or gets access when they have none.
 - **Opening line:** "You only see readiness on the battalion slide. Your trucks deserve a closer look than that. Pull your own."
@@ -585,7 +588,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 
 ### Episode 30. The XO's Morning Check in GCSS-Army
 
-- **Week / date / playlist:** 30, 2027-07-27, The Leader's Picture
+- **Week / date / playlist:** 30, 2027-08-03, The Leader's Picture
 - **Target role:** Company or battalion executive officer
 - **Objective:** The XO runs a short daily check of deadlined equipment and unfunded requests and knows when a request has waited too long.
 - **Opening line:** "Everyone says check GCSS. Which screens, in what order, and what does normal look like?"
@@ -611,7 +614,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 
 ### Episode 31. Stuck Request: Waiting on Money or Held by a Rule?
 
-- **Week / date / playlist:** 31, 2027-08-03, The Leader's Picture
+- **Week / date / playlist:** 31, 2027-08-10, The Leader's Picture
 - **Target role:** ERPS clerk, motor sergeant, maintenance warrant officer
 - **Objective:** Given a request that has not moved, the viewer tells a funding hold from a release strategy hold and sends each to the right person.
 - **Opening line:** "Three days and nothing at the SSA. Is it waiting on money, or did a rule stop it? The fix is different."
@@ -637,7 +640,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 
 ### Episode 32. Dashboard Says Four, ESR Says Three: Which Number Do You Brief?
 
-- **Week / date / playlist:** 32, 2027-08-10, The Leader's Picture
+- **Week / date / playlist:** 32, 2027-08-17, The Leader's Picture
 - **Target role:** XO, maintenance control officer, company commander
 - **Objective:** Given two readiness numbers that disagree, the viewer briefs the one that fits the question and names each number's source and time.
 - **Opening line:** "The dashboard says four deadlined. The ESR you just pulled says three. The commander wants one number."
@@ -662,7 +665,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 
 ### Episode 33. Stop Retyping Your Storage Location: Defaults and Saved Variants
 
-- **Week / date / playlist:** 33, 2027-08-17, Work Faster
+- **Week / date / playlist:** 33, 2027-08-24, Work Faster
 - **Target role:** Unit supply clerk or ERPS clerk
 - **Objective:** The viewer sets screen defaults for one storage location, and switches to named selections when there are two.
 - **Opening line:** "Every morning you open the same report and type the same plant and storage location. Once you typed the wrong one and briefed the wrong numbers."
@@ -686,7 +689,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 
 ### Episode 34. The Spreadsheet That Dropped a Deadline: Check Before You Export
 
-- **Week / date / playlist:** 34, 2027-08-24, Work Faster
+- **Week / date / playlist:** 34, 2027-08-31, Work Faster
 - **Target role:** ERPS clerk supporting the XO
 - **Objective:** Before sending an export, the viewer checks the layout or selection and matches the row count to the screen.
 - **Opening line:** "The XO wanted the deadline report in a spreadsheet before the 0900 meeting. You sent it. The XO says a deadlined truck is missing."
@@ -710,7 +713,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 
 ### Episode 35. Stuck at the Screen? Ask for Help Without Posting Your Screen
 
-- **Week / date / playlist:** 35, 2027-08-31, Work Faster
+- **Week / date / playlist:** 35, 2027-09-07, Work Faster
 - **Target role:** Any GCSS-Army user who asks for help online
 - **Objective:** Given a problem the viewer cannot solve at the terminal, they write a help request that gives the transaction, the step, the button pressed and the exact message, and they decide whether anything on their screen can be shown in public.
 - **Opening line:** "You're stuck, and the fastest answer is in a group online. Before you snap a picture of the screen, look at what's on it."
@@ -737,7 +740,7 @@ Screen rule for every episode: mock screens carry "TRAINING ILLUSTRATION. Not a 
 
 ### Episode 36. Capstone: Monday in the Motor Pool
 
-- **Week / date / playlist:** 36, 2027-09-07, The Leader's Picture
+- **Week / date / playlist:** 36, 2027-09-14, The Leader's Picture
 - **Target role:** All Season 2 and 3 roles
 - **Objective:** The viewer works three motor pool problems in one session, orders them by urgency, and gives one status update that names each record and each unknown.
 - **Opening line:** "Monday, 0700. Three problems before the maintenance meeting. Let's work them in the right order."
@@ -765,20 +768,20 @@ These are held because the decision each one teaches is not yet proven, or becau
 
 | Reserve episode | Why it is held | What releases it | Kill condition |
 |---|---|---|---|
-| The Dispatch That Won't Close ("usage entry required") | Rests on one 2025 Reddit post seen through mirror snippets (AUD.30, AUD.31, unsettled) | EUM+ or the help desk confirms the close rule and the error text | Not confirmed by the Playlist 6 verify batch (2027-05-04): drop it |
+| The Dispatch That Won't Close ("usage entry required") | Rests on one 2025 Reddit post seen through mirror snippets (AUD.30, AUD.31, unsettled) | EUM+ or the help desk confirms the close rule and the error text | Not confirmed by the Playlist 6 verify batch (2027-05-11): drop it |
 | Service Won't Close: Work Order Priority Mismatch | One Reddit post; the workarounds are unverified (AUD.32, unsettled) | EUM+ or the help desk names the approved fix | Same as above |
 | New Commander, Same License: The Reissue That Fails | The cause is unproven; the post gives only the error text (AUD.33, unsettled) | The help desk or master driver office states the cause | Same as above |
-| Tiles: Starting a Count in My Workplace | Tile names and access steps are not public (NAV.19 to NAV.22) | Tee sees the tiles on a live system | Not confirmed by the Playlist 9 verify batch (2027-07-27): drop it |
+| Tiles: Starting a Count in My Workplace | Tile names and access steps are not public (NAV.19 to NAV.22) | Tee sees the tiles on a live system | Not confirmed by the Playlist 9 verify batch (2027-08-03): drop it |
 | Your Screen Doesn't Match the Video: Tiles, DISCOPS and the T-Code Path | In this plan's judgment its Case B does not change the decision: the check order and the records stay the same. Tile names and screens are not public (NAV.19 to NAV.22), though DISCOPS is known to be tile-based (NAV.64, Verified). It moved out of week 35, and "Stuck at the Screen?" took the slot | Rebuild as a channel trailer or a pinned Short, if Tee rules for it | None needed |
-| What Your GCSS-Army Hours Buy on a 2026 SAP Job Posting | Tee's ruling. GCSS-Army is "desired" and SAP functional analyst experience is "required" on the 2026 EBS-C analyst posting (AUD.42, AUD.55, Likely). The training routes named (AUD.48, AUD.51 to AUD.53) are unsettled, and both postings have closed | Ruling, then live postings re-pulled within two weeks of recording | No live posting found that matches: drop it |
+| What Your GCSS-Army Hours Buy on a 2026 SAP Job Posting | Ruled 2026-12-07: one standalone episode after week 36, now week 37 in section 4. GCSS-Army is "desired" and SAP functional analyst experience is "required" on the 2026 EBS-C analyst posting (AUD.42, AUD.55, Likely). The training routes named (AUD.48, AUD.51 to AUD.53) are unsettled, and both postings have closed | Live postings re-pulled within two weeks of recording | No live posting found that matches: drop it |
 
 ---
 
 ## 7. Shorts slate
 
-Proposed: two Shorts per long-form, Thursday and Saturday of the same week. The count is Tee's ruling. Format follows the face-on Shorts canon (`docs/devon/TQO_CANON_face-on-shorts-format_v1_2026-10-31.md`): HeyGen avatar, a 50/50 split with proof on top and Tee below, each render carded before it bills, and one comment keyword with a real deliverable delivered within 24 hours.
+Ruled 2026-12-07: two Shorts per long-form, Thursday and Saturday of the same week. Format follows the face-on Shorts canon (`docs/devon/TQO_CANON_face-on-shorts-format_v1_2026-10-31.md`): HeyGen avatar, a 50/50 split with proof on top and Tee below, each render carded before it bills, and one comment keyword with a real deliverable delivered within 24 hours.
 
-One exception, which is Tee's ruling: the canon asks for "a real screen recording of the tool being taught, never a staged screen" on top. For GCSS-Army that would put a live system and live records on camera, which the instructor skill forbids and AR 530-1's photograph rule warns against (CMP.11, CMP.15, Verified). These Shorts put the episode's mock training record on top instead, labelled TRAINING ILLUSTRATION and TRAINING DATA, FICTIONAL. No GCSS-Army Short renders until this exception is ruled.
+One exception, ruled by Tee on 2026-12-07 for GCSS-Army only (the canon stays as it is for TQO): the canon asks for "a real screen recording of the tool being taught, never a staged screen" on top. For GCSS-Army that would put a live system and live records on camera, which the instructor skill forbids and AR 530-1's photograph rule warns against (CMP.11, CMP.15, Verified). These Shorts put the episode's mock training record on top instead, labelled TRAINING ILLUSTRATION and TRAINING DATA, FICTIONAL. The canon file carries a dated note pointing here.
 
 - **Short 1, "The call":** the episode's Case B pause, 45 to 75 seconds. The mock record, the one changed fact, "What do you do?", then the answer, ending on the comment keyword.
 - **Short 2, "The mistake":** the episode's common error, shown on the mock record, then the fix, ending on the same keyword.
@@ -786,42 +789,43 @@ One exception, which is Tee's ruling: the canon asks for "a real screen recordin
 
 | Wk | Thu Short date | Sat Short date | Keyword |
 |---|---|---|---|
-| 1 | 2027-01-07 | 2027-01-09 | HISTORY |
-| 2 | 2027-01-14 | 2027-01-16 | PREFIX |
-| 3 | 2027-01-21 | 2027-01-23 | PICKUP |
-| 4 | 2027-01-28 | 2027-01-30 | MATERIAL |
-| 5 | 2027-02-04 | 2027-02-06 | PARTIAL |
-| 6 | 2027-02-11 | 2027-02-13 | ISSUE |
-| 7 | 2027-02-18 | 2027-02-20 | STATUS |
-| 8 | 2027-02-25 | 2027-02-27 | CANCEL |
-| 9 | 2027-03-04 | 2027-03-06 | REVIEW |
-| 10 | 2027-03-11 | 2027-03-13 | RECEIPT |
-| 11 | 2027-03-18 | 2027-03-20 | BRIEF |
-| 12 | 2027-03-25 | 2027-03-27 | MONDAY |
-| 13 | 2027-04-01 | 2027-04-03 | TRANSFER |
-| 14 | 2027-04-08 | 2027-04-10 | SERIAL |
-| 15 | 2027-04-15 | 2027-04-17 | COMPONENT |
-| 16 | 2027-04-22 | 2027-04-24 | SENSITIVE |
-| 17 | 2027-04-29 | 2027-05-01 | FAULT |
-| 18 | 2027-05-06 | 2027-05-08 | DEADLINE |
-| 19 | 2027-05-13 | 2027-05-15 | PARTS |
-| 20 | 2027-05-20 | 2027-05-22 | CLOSE |
-| 21 | 2027-05-27 | 2027-05-29 | DISPATCH |
-| 22 | 2027-06-03 | 2027-06-05 | SERVICE |
-| 23 | 2027-06-10 | 2027-06-12 | ALERT |
-| 24 | 2027-06-17 | 2027-06-19 | OFFLINE |
-| 25 | 2027-06-24 | 2027-06-26 | LOSS |
-| 26 | 2027-07-01 | 2027-07-03 | FOUND |
-| 27 | 2027-07-08 | 2027-07-10 | TURNIN |
-| 28 | 2027-07-15 | 2027-07-17 | CHANGE |
-| 29 | 2027-07-22 | 2027-07-24 | ESR |
-| 30 | 2027-07-29 | 2027-07-31 | MORNING |
-| 31 | 2027-08-05 | 2027-08-07 | HOLD |
-| 32 | 2027-08-12 | 2027-08-14 | NUMBER |
-| 33 | 2027-08-19 | 2027-08-21 | DEFAULT |
-| 34 | 2027-08-26 | 2027-08-28 | EXPORT |
-| 35 | 2027-09-02 | 2027-09-04 | ASK |
-| 36 | 2027-09-09 | 2027-09-11 | MOTORPOOL |
+| 1 | 2027-01-14 | 2027-01-16 | HISTORY |
+| 2 | 2027-01-21 | 2027-01-23 | PREFIX |
+| 3 | 2027-01-28 | 2027-01-30 | PICKUP |
+| 4 | 2027-02-04 | 2027-02-06 | MATERIAL |
+| 5 | 2027-02-11 | 2027-02-13 | PARTIAL |
+| 6 | 2027-02-18 | 2027-02-20 | ISSUE |
+| 7 | 2027-02-25 | 2027-02-27 | STATUS |
+| 8 | 2027-03-04 | 2027-03-06 | CANCEL |
+| 9 | 2027-03-11 | 2027-03-13 | REVIEW |
+| 10 | 2027-03-18 | 2027-03-20 | RECEIPT |
+| 11 | 2027-03-25 | 2027-03-27 | BRIEF |
+| 12 | 2027-04-01 | 2027-04-03 | MONDAY |
+| 13 | 2027-04-08 | 2027-04-10 | TRANSFER |
+| 14 | 2027-04-15 | 2027-04-17 | SERIAL |
+| 15 | 2027-04-22 | 2027-04-24 | COMPONENT |
+| 16 | 2027-04-29 | 2027-05-01 | SENSITIVE |
+| 17 | 2027-05-06 | 2027-05-08 | FAULT |
+| 18 | 2027-05-13 | 2027-05-15 | DEADLINE |
+| 19 | 2027-05-20 | 2027-05-22 | PARTS |
+| 20 | 2027-05-27 | 2027-05-29 | CLOSE |
+| 21 | 2027-06-03 | 2027-06-05 | DISPATCH |
+| 22 | 2027-06-10 | 2027-06-12 | SERVICE |
+| 23 | 2027-06-17 | 2027-06-19 | ALERT |
+| 24 | 2027-06-24 | 2027-06-26 | OFFLINE |
+| 25 | 2027-07-01 | 2027-07-03 | LOSS |
+| 26 | 2027-07-08 | 2027-07-10 | FOUND |
+| 27 | 2027-07-15 | 2027-07-17 | TURNIN |
+| 28 | 2027-07-22 | 2027-07-24 | CHANGE |
+| 29 | 2027-07-29 | 2027-07-31 | ESR |
+| 30 | 2027-08-05 | 2027-08-07 | MORNING |
+| 31 | 2027-08-12 | 2027-08-14 | HOLD |
+| 32 | 2027-08-19 | 2027-08-21 | NUMBER |
+| 33 | 2027-08-26 | 2027-08-28 | DEFAULT |
+| 34 | 2027-09-02 | 2027-09-04 | EXPORT |
+| 35 | 2027-09-09 | 2027-09-11 | ASK |
+| 36 | 2027-09-16 | 2027-09-18 | MOTORPOOL |
+| 37 | 2027-09-23 | 2027-09-25 | CAREER (only if week 37 airs) |
 
 ---
 
@@ -853,24 +857,29 @@ Every quality gate below carries a time gate: a budget ceiling and a kill condit
 | Before its Thursday or Saturday | One render per Short, carded before it bills | The amount on the card; one re-render needs a new card | Render fails twice: drop that Short |
 | Before publish | Tee watches the Short end to end; its keyword card exists and the 24-hour delivery route is tested | One viewing | Not watched, or no card: publish without the keyword, or not at all |
 
-**Who verifies.** Every "Verify before recording" item needs someone with current GCSS-Army access, because the End User Manual Plus and the live system both need a CAC (the addendum's property book bottom line and gap list). Nothing in this plan confirms that Tee, retired, holds that access today. If he does not, a current user he trusts reads the screens and EUM+ for him, without screenshots or copies. If neither is available, every episode records on its Fallback, which drops the system screens and teaches the decision from the regulations. Seasons 2 and 3 then lose most of their transaction codes. Each episode keeps its decision, and its own Fallback line says how its cases change. Episodes 14, 18, 19, 20, 31, 33 and 34 reword a case outright. Who verifies is a ruling.
+**Who verifies (ruled 2026-12-07).** Tee no longer holds GCSS-Army access, and he ruled for live checks on an SAP training system only. That splits every "Verify before recording" item in two.
+
+- Standard SAP transactions and screen habits are checked live on the SAP training system: for example MIGO, MMBE, MB51, ME5A, ME57, VL06I, VL03N, IQ09, IE02, IE03, the IW and IP series, MI04, MI20, MI24, MI31, SU3, the /o command, selection variants, list layouts and spreadsheet export. What that proves is standard SAP behavior. GCSS-Army's own configuration, roles and field labels can differ, so the episode says so once on screen.
+- Army-specific items cannot be checked live: every code beginning with Z or Y (ZPROSTAT, ZEDF, ZMB59, Z_EQUST, ZPARK, ZMI21, ZPRNTCOMPHR, ZPBOSTRUC, ZMPRPT, ZAIT, YOSTAT and the rest), every /ISDFPS/ screen, GCSS-Army roles and Army configuration. Where an episode depends on one, it records on its Fallback. The code may still be named as text with its public source and date, for example "published as ZPROSTAT in the 2017 Army G-4 guide; confirm on your system", and it never appears on a mock screen as today's layout.
+
+Season 1 (v1) has no per-episode Fallback lines; the same rule applies there, so Episodes 1 to 12 name their Z reports as published and show each record by its name. Seasons 2 and 3 lose most of their Army-specific codes. Each episode keeps its decision, and its own Fallback line says how its cases change. Episodes 14, 18, 19, 20, 31, 33 and 34 reword a case outright. Which SAP training system, and at what cost, is an open item in section 12.
 
 **Verify batch due dates** (P minus 21 days, so the batch finishes by P minus 14):
 
 | Playlist | First episode | Batch due |
 |---|---|---|
-| 1 Find It | 2027-01-05 | 2026-12-15 |
-| 2 Work the Discrepancy | 2027-02-02 | 2027-01-12 |
-| 3 Run the Supply Room | 2027-03-02 | 2027-02-09 |
-| 4 Hand Receipts | 2027-03-30 | 2027-03-09 |
-| 5 Fault to Fix | 2027-04-27 | 2027-04-06 |
-| 6 Dispatch and Services | 2027-05-25 | 2027-05-04 |
-| 7 Property Loss | 2027-06-22 | 2027-06-01 |
-| 8 The Leader's Picture | 2027-07-20 | 2027-06-29 |
-| 9 Work Faster | 2027-08-17 | 2027-07-27 |
-| Capstone | 2027-09-07 | 2027-08-17 |
+| 1 Find It | 2027-01-12 | 2026-12-22 |
+| 2 Work the Discrepancy | 2027-02-09 | 2027-01-19 |
+| 3 Run the Supply Room | 2027-03-09 | 2027-02-16 |
+| 4 Hand Receipts | 2027-04-06 | 2027-03-16 |
+| 5 Fault to Fix | 2027-05-04 | 2027-04-13 |
+| 6 Dispatch and Services | 2027-06-01 | 2027-05-11 |
+| 7 Property Loss | 2027-06-29 | 2027-06-08 |
+| 8 The Leader's Picture | 2027-07-27 | 2027-07-06 |
+| 9 Work Faster | 2027-08-24 | 2027-08-03 |
+| Capstone | 2027-09-14 | 2027-08-24 |
 
-The Playlist 1 batch falls on 2026-12-15, 13 days from today. That is the real cost of a 2027-01-05 start, and it is on the ruling card.
+The Playlist 1 batch falls on 2026-12-22, 15 days after the ruling. It needs the SAP training system in hand by then. If it is not, Playlist 1 records on the Army-specific rule above for every code, standard ones included, and the next batch tries again.
 
 Before the Playlist 5 and 6 batches, Tee pulls the official DA Pam 750-1 from armypubs. The maintenance researcher quoted a third-party copy (MX.2 and others, Likely); the leader-reports researcher read the official copy with both 2026 administrative revisions (NAV.30, Verified). Where they differ, the official copy wins.
 
@@ -880,47 +889,46 @@ Before the Playlist 5 and 6 batches, Tee pulls the official DA Pam 750-1 from ar
 
 The GCSS-Army briefs do not fit the current V5 NCO script lane, and nothing here changes V5.
 
-- Tee's direction of 2026-12-01 for TQO and NCO Forge, given in chat and recorded in the session notes, not in a repository file: presenter-led long form with an application example in every video, motion graphics, a high-virality thumbnail and metadata, repurposed to every platform including YouTube Shorts. For the two cuts approved that day he ruled to run them through TQO FINAL V5 (`qEkGOUsNyVaRAmm6`) for "everything after the rendering": script doctor, QA/QC, Jev, packaging and publishing. The recommended route follows that split. Two points for the route ruling. This calendar's gates write and check the script before the render (section 8), and how V5's script doctor stage works on a finished render was not read in this round. The instructor skill's bans on hype and on any flourish while a field is being read still apply to thumbnails and motion graphics; a conflict goes to Tee.
+- Tee's direction of 2026-12-01 for TQO and NCO Forge, given in chat and recorded in the session notes, not in a repository file: presenter-led long form with an application example in every video, motion graphics, a high-virality thumbnail and metadata, repurposed to every platform including YouTube Shorts. For the two cuts approved that day he ruled to run them through TQO FINAL V5 (`qEkGOUsNyVaRAmm6`) for "everything after the rendering": script doctor, QA/QC, Jev, packaging and publishing. Tee ruled on 2026-12-07 to build a GCSS-Army template inside the V5 NCO branch, so scripts are written in V5 to the instructor skill's rules. That is an n8n change with its own pull request, a publish ruling on a card and a test run, finished by 2027-01-02, Episode 1's script gate (T minus 10). Kill condition: if it is not built and test-run by then, Episode 1's script is written with the instructor skill outside V5 and the next step goes to Tee on a card. The instructor skill's bans on hype and on any flourish while a field is being read still apply to thumbnails and motion graphics; a conflict goes to Tee.
 
 - `n8n/tqo-v5/build_script_prompt.js` (lines 15 to 30, read 2026-12-02) writes the NCO script for an audience of service members 6 to 24 months from separation, opens on hook formulas such as "Most people are doing this wrong", and picks one of five pillars. GCSS-Army fits pillar 1, Military Foundation, but the prompt has no Case A and Case B, no frame rules, no fictional-record rule and no verify list. The instructor skill bans hype and urgency theater, which those hook formulas can slide into.
 - The avatar route for face-on work is Tee's 2026-11-26 ruling: HeyGen's filmed twin, with the owned lane in MuseTalk workflow `snRyzuQhPxkidipW`.
-- The n8n data table `nco_content` held 56 rows when read at 15:04 UTC on 2026-12-02: 25 Idea, 15 Scripted, 14 Published, 1 Error and 1 Archived. That leaves 41 rows in Idea, Scripted or Error, all leadership, workbook and transition topics across the shows The Forge, NCO After Action, NCO, NCO Forge, Before You Pin, The Hard Conversation and Resume to Robot. What happens to them under the pivot is a ruling. Changing any row is an n8n write and is gated.
+- The n8n data table `nco_content` held 56 rows when read at 15:04 UTC on 2026-12-02: 25 Idea, 15 Scripted, 14 Published, 1 Error and 1 Archived. That leaves 41 rows in Idea, Scripted or Error, all leadership, workbook and transition topics across the shows The Forge, NCO After Action, NCO, NCO Forge, Before You Pin, The Hard Conversation and Resume to Robot. Tee ruled on 2026-12-07 to interleave them monthly: one leadership episode a month beside the GCSS-Army series. The monthly slot (proposed: the first Friday of each month), the order of the rows and any schedule change in V5 are gated n8n edits that go to Tee on their own card. Nothing was changed here.
 - One row carries the status "Archived", which is not one of the seven statuses in Tee's profile (Idea, Scripted, Queued, Rendering, Ready, Published, Error). Recorded here as an observation; nothing was changed.
 
 ---
 
 ## 10. Compliance, updated from v1 section 6
 
-These stay Tee's rulings. The new research moves several of them.
+Items ruled by Tee on 2026-12-07 say so. The rest are standing rules or open items.
 
-1. **Independence statement.** Still pending. v1's example stands: "NCO Forge is independent and not affiliated with or endorsed by the U.S. Army, DoD, the GCSS-Army program office or Northrop Grumman."
+1. **Independence statement (ruled 2026-12-07).** Line 2 of every description, after the disclosure line: "NCO Forge is independent and not affiliated with or endorsed by the U.S. Army, DoD or the GCSS-Army program office." The v1 placeholders carry it now.
 2. **Voice-clone consent record.** Still a blocker before Episode 1 publishes.
-3. **Northrop Grumman.** The public record names it prime contractor on a GCSS-Army task order on 10 Dec 2007, worth up to $600 million over seven years (CMP.31, Likely), with a $299 million modification on 20 Aug 2012 running to 30 Sep 2017 (CMP.33, Likely). No public source says whether a former trainer may name the company; that sits in Tee's own employment papers (CMP.37, Needs CAC). Never show Northrop Grumman-prepared training material or its logo.
+3. **Northrop Grumman.** The public record names it prime contractor on a GCSS-Army task order on 10 Dec 2007, worth up to $600 million over seven years (CMP.31, Likely), with a $299 million modification on 20 Aug 2012 running to 30 Sep 2017 (CMP.33, Likely). Ruled 2026-12-07: Northrop Grumman is never named, on camera or in any description. Tee's background line reads "I trained Soldiers on GCSS-Army during its fielding." Never show Northrop Grumman-prepared training material or its logo. The instructor skill's repo copy carries the rule.
 4. **Teaching transaction codes publicly.** Army organizations have published T-code lists themselves: the Army G-4 hip-pocket guide, file stamp 21 Sep 2017 (CMP.49, Verified). The AR 530-1 exposure sits in live records on a screen, the kinds of items its appendices list (CMP.15, CMP.16, Verified; CMP.18, Likely). Fictional records only, as the skill already requires.
-5. **Army marks (new).** The Army Trademark Licensing Program page lists "U.S. Army" and "United States Army" among Army marks, says company branding with Army marks needs a license, and says even incidental use of insignia must be reviewed by the Army (CMP.28, Likely after re-check, and the verifier's full read of the ATLP page recorded under CMP.30 in the addendum's refuted list). House rule for this series: no Army seal, emblem, logo, insignia or "Official" in any title, thumbnail or banner. "GCSS-Army" appears only as the name of the system being taught. Whether to ask ATLP (usarmy.trademark-licensing@army.mil) to look at the titles and thumbnails before launch is a ruling.
+5. **Army marks (new).** The Army Trademark Licensing Program page lists "U.S. Army" and "United States Army" among Army marks, says company branding with Army marks needs a license, and says even incidental use of insignia must be reviewed by the Army (CMP.28, Likely after re-check, and the verifier's full read of the ATLP page recorded under CMP.30 in the addendum's refuted list). House rule for this series: no Army seal, emblem, logo, insignia or "Official" in any title, thumbnail or banner. "GCSS-Army" appears only as the name of the system being taught. Ruled 2026-12-07: email ATLP (usarmy.trademark-licensing@army.mil) and launch on the house rule without waiting for a reply. The draft is `ATLP_EMAIL_DRAFT_2026-12-07.md` in this folder; Tee sends it from his own account.
 6. **Retired rank.** JER 2-503 lets a retiree use a military title when retired status is clear, and bars any use that suggests DoD sponsorship or endorsement (CMP.25, unsettled: the JER PDF could not be re-read). Use "SFC (Ret.)" if the title is used at all.
 7. **SAP (new).** SAP's public naming guide for partners and other third parties says not to put "SAP" in a company or social media account name, and allows referential phrases such as "based on" (CMP.38 unsettled; CMP.39, Likely as corrected: "based on", not "built on"). Recommended description line: "GCSS-Army is based on SAP software. SAP is a trademark or registered trademark of SAP SE in Germany and other countries." Never "SAP" in a series or channel name.
-8. **AI use field (corrects v1).** Set AI use to Yes on every upload. The help page requires disclosure when content "makes a real person appear to say or do something they didn't do", and the avatar delivers lines Tee did not perform on camera; the page does not address avatars of the creator directly (CMP.42, CMP.46, Likely). This matches the disclosure line already in every description.
+8. **AI use field (corrects v1).** Set AI use to Yes on every upload. The help page requires disclosure when content "makes a real person appear to say or do something they didn't do", and the avatar delivers lines Tee did not perform on camera; the page does not address avatars of the creator directly (CMP.42, CMP.46, Likely). This matches the disclosure line already in every description. Ruled 2026-12-07: the instructor skill's repo copy now says the same.
 9. **Army Directive 2026-17, Optimizing Digital Media (new).** Dated 30 Jun 2026 and linked from a policy banner on army.mil's social media pages. Its text was not read in this round. Read it before Episode 1 publishes.
 10. **Serving guests.** If an active-duty guest ever appears, JER 2-508 limits uniform appearances and paid reads on a monetized channel (CMP.24, CMP.26, unsettled). No guest is planned in this calendar.
 
 ---
 
-## 11. Rulings for Tee
+## 11. Rulings (Tee, 2026-12-07, on cards)
 
-Asked on cards in the session, recommended option first. Listed here so the doc stands alone.
-
-1. Start date: 2027-01-05 (Playlist 1 verify batch due 2026-12-15), a later Tuesday, or no fixed date until Episode 1 clears its verify list.
-2. Who verifies: Tee on his own GCSS-Army access, a current user he trusts reading for him, or no live checks (every episode on its Fallback).
-3. The 41 leadership, workbook and transition rows in Idea, Scripted or Error: park them, interleave them, or finish them before the pivot.
-4. Shorts per long-form: two, one or none for now.
-5. The Shorts screen exception: mock training records on top in place of the canon's real screen recording, or no GCSS-Army Shorts.
-6. Production route for the GCSS-Army episodes: scripts written with the instructor skill outside V5, then V5's post-render stages as ruled on 2026-12-01; a GCSS template inside the V5 NCO branch (an n8n change, its own PR and ruling); or the current V5 NCO branch as is.
-7. Independence statement wording.
-8. An ATLP look at titles and thumbnails before launch, or launch on the house rule.
-9. Naming Northrop Grumman on camera.
-10. The career bridge episode: one standalone episode after week 36, a later playlist, or drop it.
-11. The instructor skill's disclosure line: update it to "AI use: Yes" (a canon edit).
+1. Start date: Tuesday 2027-01-12. Every date in this calendar moved one week from the 2026-12-02 draft.
+2. Who verifies: live checks on an SAP training system only, because Tee no longer has GCSS-Army access. Army-specific codes record on their Fallback (section 8).
+3. The 41 leadership, workbook and transition rows: interleave them monthly, one a month beside the GCSS-Army series. Slot, order and V5 schedule are gated edits for a later card.
+4. Shorts: two per long-form.
+5. Shorts screen: mock training records on top, labelled. A standing exception for GCSS-Army only; the canon file carries a dated note.
+6. Production route: a GCSS-Army template inside the V5 NCO branch, as its own n8n pull request with a publish ruling and a test run, by 2027-01-02.
+7. Independence wording: "NCO Forge is independent and not affiliated with or endorsed by the U.S. Army, DoD or the GCSS-Army program office."
+8. ATLP: email them and launch on the house rule without waiting.
+9. Northrop Grumman: never named, anywhere.
+10. Career bridge: one standalone episode after week 36, now week 37, only if live postings match.
+11. The instructor skill's disclosure line: updated to "AI use: Yes" in the repo copy.
+12. CI on this pull request: dispatch it by hand, since GitHub started no run for the later pushes.
 
 ---
 
@@ -930,7 +938,12 @@ Asked on cards in the session, recommended option first. Listed here so the doc 
 |---|---|---|
 | Re-score titles for search volume when vidIQ credits renew | Next session | After 2026-12-17 |
 | Read Army Directive 2026-17 | Tee or next session | Before Episode 1 publishes |
-| Pull the official DA Pam 750-1 PDF and check the paragraph numbers the maintenance briefs quote | Tee | Before the Playlist 5 batch, 2027-04-06 |
+| Pull the official DA Pam 750-1 PDF and check the paragraph numbers the maintenance briefs quote | Tee | Before the Playlist 5 batch, 2027-04-13 |
 | Re-read the unsettled sources from a network that can reach army.mil, gcss.army.mil and reddit.com | Next session, or Tee | Before each playlist's batch |
 | File the voice-clone consent record | Tee | Before Episode 1 publishes |
 | Build the 36 keyword check cards and test the 24-hour delivery route | Production | Before the first Short |
+| Choose an SAP training system: provider, cost, and whether it runs ECC (as GCSS-Army does) or S/4HANA | Next session researches; Tee decides on a card | Before the Playlist 1 batch, 2026-12-22 |
+| Build the GCSS-Army template in the V5 NCO branch: own PR, publish ruling, test run | Next session; Tee rules the publish | By 2027-01-02 |
+| Send the ATLP email from Tee's own account | Tee | Before Episode 1 publishes, 2027-01-12 |
+| Set the monthly leadership slot and the order of the 41 rows (gated n8n edit) | Next session, on a card | Before the first monthly slot |
+| Update the synced account copy of the instructor skill (AI use line, Northrop Grumman rule) | Tee, in account skills | Before Episode 1 is scripted |

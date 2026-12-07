@@ -34,7 +34,7 @@ Labels used throughout:
 >
 > Presented with a synthetic voice and synthetic likeness of Terrance Veal, used with his consent.
 >
-> [INDEPENDENCE STATEMENT: wording pending Tee's ruling]
+> NCO Forge is independent and not affiliated with or endorsed by the U.S. Army, DoD or the GCSS-Army program office.
 >
 > All records shown are fictional training data. Screens are training illustrations, not GCSS-Army screens. Check every procedure against your current End User Manual Plus and your unit SOP.
 
@@ -97,6 +97,8 @@ Labels used throughout:
 | 12 | Run the Room | Capstone: Monday Morning in the Supply Room | All | Ep 1 (restart with a new clerk) |
 
 All episodes are 16:9, presenter led, 10 to 15 minutes measured from the rendered file.
+
+Dated schedule: this table is superseded by section 4 of `NCO_FORGE_GCSS_CONTENT_CALENDAR_v2_2026-12-02.md`, which dates these twelve episodes from Tuesday 2027-01-12 (ruled 2026-12-07).
 
 ---
 
@@ -453,7 +455,7 @@ Same request, ordered 4, received 4, status closed.
 ### Description (draft)
 
 > Presented with a synthetic voice and synthetic likeness of Terrance Veal, used with his consent.
-> [INDEPENDENCE STATEMENT: wording pending Tee's ruling]
+> NCO Forge is independent and not affiliated with or endorsed by the U.S. Army, DoD or the GCSS-Army program office.
 > All records are fictional training data; screens are training illustrations, not GCSS-Army screens.
 >
 > Before you reorder, find the first request. This lesson walks a 92Y clerk through ZPROSTAT and ZEDF to tell whether a request is open, shipped or received. Then it shows why a system receipt does not prove the section got it.
@@ -476,15 +478,15 @@ Same request, ordered 4, received 4, status closed.
 3. Confirm Goods Recipient carries to the goods issue.
 4. Confirm whether your unit orders toner through GCSS-Army or GPC. If GPC, swap the item for one ordered through the SSA (batteries or cleaning supplies) and keep the script.
 5. Confirm whether your SOP uses an issue log. If not, Record 7 becomes "the signed issue document your SOP requires."
-6. Rule the independence statement.
+6. Independence statement: ruled 2026-12-07; the wording is in the description above.
 7. Confirm the voice-clone consent record is filed. The 2026-10-31 canon notes none was on file.
-8. Apply YouTube's altered or synthetic content label at upload.
+8. In YouTube Studio, under Attributes, set AI use to Yes (ruled 2026-12-07; YouTube renamed the old altered or synthetic content label).
 
 ---
 
 ## 6. Compliance flags for Tee (rulings, not decided here)
 
-1. **Independence statement wording.** Example for your ruling: "NCO Forge is independent and not affiliated with or endorsed by the U.S. Army, DoD, the GCSS-Army program office or Northrop Grumman."
+1. **Independence statement wording.** Ruled 2026-12-07: "NCO Forge is independent and not affiliated with or endorsed by the U.S. Army, DoD or the GCSS-Army program office."
 2. **Voice-clone consent record.** The 2026-10-31 canon says the likeness consent is filed and no separate voice-clone consent record is. Settle it before Episode 1 publishes.
-3. **Northrop Grumman.** The rundown leaves the company unnamed on camera. Naming it ("while I was working for Northrop Grumman") is your call. Check first whether any former-employer agreement limits it.
+3. **Northrop Grumman.** Ruled 2026-12-07: never named, on camera or in any description.
 4. **Teaching a DoD system publicly.** Everything here comes from public sources and fictional data. Confirm you are comfortable with the channel teaching transaction codes that public Army pages already name.
