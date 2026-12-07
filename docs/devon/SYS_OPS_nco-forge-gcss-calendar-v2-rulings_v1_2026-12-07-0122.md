@@ -35,6 +35,8 @@ A second round at 742c773 ran three verifiers on those fixes and a fresh critic 
 
 A third round at 2dbb03c confirmed those fixes against the files and the card text, and its verifiers found five smaller items, fixed in the commit after it: v1's definition of a verify line and its Goods Recipient check now follow the ruling; Episode 1 now says GCSS-Army times are reported in GMT, as the instructor skill requires; v1's week 12 row points to Episode 13; the rule for fictional dates now says which fall after the render and which before it; and section 11 marks week 37 as the plan's placement.
 
+A fourth check at e98f39b held all seven of its claims and confirmed two small items in v1 Episode 1, fixed in the commit after it: Record 5's time column no longer states GMT as fact on screen, and Episode 1's verify line now agrees with its before-recording list. v1's other verify lines rely on the reading rule at the top of its section 4.
+
 ## Not done here
 
 - The V5 GCSS-Army template is not built. It is an n8n change with its own pull request and a publish ruling.

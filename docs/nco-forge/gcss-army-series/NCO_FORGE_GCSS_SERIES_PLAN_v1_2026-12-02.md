@@ -138,7 +138,7 @@ Ruled 2026-12-07: Tee no longer holds GCSS-Army access, and live checks run on a
   - POLICY: AR 710-4 para 1-8, system-generated hand receipts permitted (2.34, Verified 15 Apr 2026).
   - SOP: the paper issue log.
   - ADVICE: "find the first request before you reorder."
-- **Verify before recording:** ZPROSTAT and ZEDF still in the current build; exact column labels (2.21); ZMB59 or MB51 labels for user and time, and whether times are GMT (2.28 to 2.30); whether your unit orders toner through GCSS-Army or the government purchase card (if GPC, the record lives outside GCSS-Army and Case A needs a different item).
+- **Verify before recording:** ZPROSTAT and ZEDF are named as published, not checked live (ruled 2026-12-07); MB51 labels for user and time on the SAP training system, with ZMB59 named as published; GCSS-Army times stay "reported in GMT" (2.28 to 2.30, Likely); whether your unit orders toner through GCSS-Army or the government purchase card (if GPC, the record lives outside GCSS-Army and Case A needs a different item).
 
 The full recordable script for Episode 1 is in section 5.
 
@@ -414,9 +414,9 @@ Same request, ordered 4, received 4, status closed.
 
 1000088812, then 7100004521, then inbound delivery 1800077310. The receipt itself is read from Record 3 and Record 5, not from the flow.
 
-**Record 5. Material document list (training illustration), Case B.** On-screen caption: "Column labels pending verification." The Goods recipient, Posted by and time columns are Needs CAC (facts 2.30 and checklist item 7). Under the 2026-12-07 ruling they are checked as standard MB51 behavior on the SAP training system; GCSS-Army's own labels stay unconfirmed, which the caption says. If the training system does not show them, the script drops them.
+**Record 5. Material document list (training illustration), Case B.** On-screen caption: "Column labels and time zone pending verification." The Goods recipient, Posted by and time columns are Needs CAC (facts 2.30 and checklist item 7). Under the 2026-12-07 ruling they are checked as standard MB51 behavior on the SAP training system; GCSS-Army's own labels stay unconfirmed, which the caption says. If the training system does not show them, the script drops them.
 
-| Movement | Quantity | Goods recipient | Posted by | Date / time (GMT) |
+| Movement | Quantity | Goods recipient | Posted by | Date / time |
 |---|---|---|---|---|
 | Goods receipt | 4 | (none) | SPC Training-A | 2027-01-04 14:22 |
 | Goods issue | 4 | S6 SECTION | SPC Training-A | 2027-01-04 15:05 |
