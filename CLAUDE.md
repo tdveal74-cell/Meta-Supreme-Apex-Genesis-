@@ -366,8 +366,9 @@ card and retry. Do not rephrase the call to get past it.
 - Gated: every n8n write; every tool on a server named Railway, Airtable,
   Vercel, Supabase, Hostinger, Rakazo, Blotato, Docusign, Zapier, Remote
   Desktop Commander, Runpod, Graphify, WaveSpeed or VideoGen except a read;
-  GitHub Actions triggers; Drive trash; a curl or wget that writes to a
-  non-local host; `gh workflow run`, `gh api` writes, `gh release`, `gh repo`,
+  every systeme.io tool, reads included, until an exact read list replaces
+  that (ruled 2026-12-04); GitHub Actions triggers; Drive trash; a curl or
+  wget that writes to a non-local host; `gh workflow run`, `gh api` writes, `gh release`, `gh repo`,
   `gh secret`, `gh variable`, `gh run rerun`; and a force, delete or mirror
   push except `--force-with-lease` to a `claude/` branch. `GATED_SUFFIXES` and
   `READ_VERB` in the hook are authoritative, and moving a tool in or out of
