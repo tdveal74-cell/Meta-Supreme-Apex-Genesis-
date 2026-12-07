@@ -22,7 +22,7 @@ This research round found three things that change v1 itself:
 
 1. **YouTube's disclosure field has a new name.** The help page is now "Disclosing use of GenAI content", and the upload setting is "AI use" under Attributes (CMP.42, CMP.44, CMP.45, Likely). v1 section 5 step 8 and the instructor skill both said "altered or synthetic content label" when this was drafted. Tee ruled on 2026-12-07 to change both to "In YouTube Studio, under Attributes, set AI use to Yes." The repository copies of v1 and the skill now say so. The synced account copy of the skill is Tee's to update (section 12).
 2. **Episode 12's next watch.** v1 sent the viewer from the Season 1 capstone back to Episode 1. In this calendar, and now in v1, it sends them to Episode 13.
-3. **Fictional dates in v1 records.** Some v1 records carry dates that will be in the past when the episode airs, for example the estimated ship date 2026-12-20 in Episode 7, which airs 2027-02-23. Move each fictional date to after its episode's recording date so no record looks stale on screen. Episode 1's records in v1 now carry January 2027 dates; Episodes 2 to 12 are an open item in section 12.
+3. **Fictional dates in v1 records.** Some v1 records carry dates that will be in the past when the episode airs, for example the estimated ship date 2026-12-20 in Episode 7, which airs 2027-02-23. Move each fictional date so no record looks stale on screen: a forward-looking date (an estimated ship date) falls after the episode's render at T minus 7, and a past event (a receipt, a signature) falls in the days just before it. Episode 1's records in v1 now do this (ship date 2027-01-21, receipt and issue 2027-01-04); Episodes 2 to 12 are an open item in section 12.
 
 After Tee's 2026-12-07 rulings, v1 itself was updated in the same pull request: its two independence placeholders now carry the ruled wording, and its section 5 step 8 names the AI use setting.
 
@@ -931,7 +931,7 @@ Each item gives the option Tee picked and the terms its card description carried
 7. Independence wording: "NCO Forge is independent and not affiliated with or endorsed by the U.S. Army, DoD or the GCSS-Army program office."
 8. ATLP: email them and launch on the house rule without waiting.
 9. Northrop Grumman: never named anywhere in the channel's content, including the on-camera background line. Nothing it prepared or branded appears on screen.
-10. Career bridge: one standalone episode after week 36, now week 37, only if live postings match.
+10. Career bridge: one standalone episode after week 36, only if live postings match. The plan places it at week 37, 2027-09-21.
 11. The instructor skill's disclosure line: updated to "AI use: Yes" in the repo copy.
 12. CI on this pull request: dispatch it by hand, since GitHub started no run for the later pushes.
 
@@ -948,7 +948,7 @@ Each item gives the option Tee picked and the terms its card description carried
 | File the voice-clone consent record | Tee | Before Episode 1 publishes |
 | Build the 36 keyword check cards and test the 24-hour delivery route | Production | Before the first Short |
 | Choose an SAP training system: provider, cost, and whether it runs ECC (as GCSS-Army does) or S/4HANA | Next session researches; Tee decides on a card | Before the Playlist 1 batch, 2026-12-22 |
-| Move each fictional date in v1 Episodes 2 to 12 past that episode's recording date (section 1 item 3; Episode 1 is done) | Scripter | At each episode's T minus 10 |
+| Move each fictional date in v1 Episodes 2 to 12 by the section 1 item 3 rule (Episode 1 is done) | Scripter | At each episode's T minus 10 |
 | Re-pull live postings (the EBS-C analyst and GCSS-Army instructor types) and decide whether week 37 records or is dropped | Next session, or Tee | Within two weeks before week 37's recording, ahead of 2027-09-21 |
 | Build the GCSS-Army template in the V5 NCO branch: own PR, publish ruling, test run | Next session; Tee rules the publish | By 2027-01-02 |
 | Send the ATLP email from Tee's own account | Tee | Before Episode 1 publishes, 2027-01-12 |

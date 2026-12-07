@@ -2,7 +2,7 @@
 
 Prepared 2026-12-02 for Tee. Planning and writing only: nothing rendered, published, spent or changed in any live system.
 
-Built with `nco-forge-gcss-instructor` (`nco-forge-gcss-instructor/SKILL.md` in this folder). Every GCSS-Army fact below traces to `GCSS_ARMY_SUPPLY_FACTS_2026-12-02.md` in this folder, cited by its item number (for example 2.5) or source ID (for example S10), with its grade. **Verify before recording** marks anything that needs Tee's CAC, the live system or the End User Manual Plus.
+Built with `nco-forge-gcss-instructor` (`nco-forge-gcss-instructor/SKILL.md` in this folder). Every GCSS-Army fact below traces to `GCSS_ARMY_SUPPLY_FACTS_2026-12-02.md` in this folder, cited by its item number (for example 2.5) or source ID (for example S10), with its grade. **Verify before recording** marks anything to confirm before recording. Since Tee's ruling of 2026-12-07, standard SAP items are checked on an SAP training system, and Army-specific items are named only as published (section 4 has the rule).
 
 Labels used throughout:
 - **POLICY**: Army regulation or pamphlet.
@@ -94,7 +94,7 @@ Labels used throughout:
 | 9 | Run the Room | The Weekly Open-Order Review in GCSS-Army | Supply sergeant | Ep 10 |
 | 10 | Run the Room | Shipped, Paid, Never Received: Goods Receipt Reconciliation | Supply sergeant | Ep 11 |
 | 11 | Run the Room | Brief the Boss: A Supply Status Update You Can Defend | Supply sergeant, NCOIC | Ep 12 |
-| 12 | Run the Room | Capstone: Monday Morning in the Supply Room | All | Ep 1 (restart with a new clerk) |
+| 12 | Run the Room | Capstone: Monday Morning in the Supply Room | All | Ep 13 (Season 2, in the calendar v2) |
 
 All episodes are 16:9, presenter led, 10 to 15 minutes measured from the rendered file.
 
@@ -447,7 +447,7 @@ Same request, ordered 4, received 4, status closed.
 | 5:30 to 6:05 | "Now change one fact. Same request. But this time, the record says all four arrived, and the section says they got two." | Tee on camera. |
 | 6:05 to 7:05 | "Order status report. Ordered four, received four, closed. Document flow: 10, 71, and now an 18, inbound delivery ending 7310. The SSA issued it, and the status report says our supply room received four." | Full frame, Records 3 and 4. Quantities "4" and "4" boxed together. |
 | 7:05 to 7:25 | "So the system says four. The section says two. Stop here. What do you check next? Pause it." | Tee on camera. On screen: "What do you check after the receipt?" Five-second hold. |
-| 7:25 to 8:45 | "Here's what I'd check. What happened after the receipt. Pull the material document list for that material in our storage location. First line, goods receipt, four, posted at 14:22. That time is GMT, so convert it. Second line, goods issue, four, Goods Recipient S6 Section, at 15:05. Stock on hand now: zero. So the system says all four went to S6." | Full frame, Record 5, then Record 6. Each line boxed in turn. Caption: "Times shown in GMT." |
+| 7:25 to 8:45 | "Here's what I'd check. What happened after the receipt. Pull the material document list for that material in our storage location. First line, goods receipt, four, posted at 14:22. GCSS-Army times are reported in GMT, so convert it. Second line, goods issue, four, Goods Recipient S6 Section, at 15:05. Stock on hand now: zero. So the system says all four went to S6." | Full frame, Record 5, then Record 6. Each line boxed in turn. Caption: "GCSS-Army times are reported in GMT." |
 | 8:45 to 9:40 | "Now the evidence the section actually got them. Our issue log. S6 signed for two on the fourth. No second line. That's the gap. The goods receipt proves the supply room received four. The goods issue says we gave S6 four. The signature proves they took two." | Full frame, Record 7, then a three-row comparison card: "Received: 4 (system). Issued: 4 (system). Signed for: 2 (log)." |
 | 9:40 to 10:35 | "This is the judgment call. A system receipt is our record. It is not proof the section has it. Don't reorder, and don't fix the record yourself. Take it to your supply sergeant today. Here's the update to the section. 'The system shows four received on 4 January and four issued to S6 the same day. Your signature on our log covers two. I don't know yet where the other two are. I'm not reordering. I'm checking with the clerk who posted the issue, and the supply sergeant has it. I'll get back to you by 1600 tomorrow. Please check your area too.'" | Tee on camera, then the status update card, full frame, with "Unknown: location of 2 cartridges." |
 | 10:35 to 11:40 | "Notice I never had you memorize a screen. I gave you an order: request, flow, receipt, issue, signature. Work it that way on any line, and you'll know what the record proves, what it doesn't, and who acts next. The mistake I'd watch for is reading 'received' as 'the section has it.' Those are two different facts." | Tee on camera. A five-step card builds on the side: Request, Flow, Receipt, Issue, Signature. |
@@ -477,7 +477,7 @@ Same request, ordered 4, received 4, status closed.
 
 1. ZPROSTAT and ZEDF cannot be checked live (ruled 2026-12-07). They are named as published, with source, and no mock selection screen is shown (calendar v2 section 8). The record mocks keep the caption "labels to verify".
 2. Check the MB51 columns for user and time on the SAP training system. ZMB59 is named only as published. Whether GCSS-Army shows times in GMT stays Likely (2.28 to 2.30).
-3. Confirm Goods Recipient carries to the goods issue.
+3. Check on the SAP training system that Goods Recipient carries from the goods receipt to the goods issue, as standard SAP behavior.
 4. Confirm whether your unit orders toner through GCSS-Army or GPC. If GPC, swap the item for one ordered through the SSA (batteries or cleaning supplies) and keep the script.
 5. Confirm whether your SOP uses an issue log. If not, Record 7 becomes "the signed issue document your SOP requires."
 6. Independence statement: ruled 2026-12-07; the wording is in the description above.
