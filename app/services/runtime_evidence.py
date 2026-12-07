@@ -77,7 +77,8 @@ class RuntimeEvidenceRepository:
         verification = report(task.verification_requirements, results, plan_completed=task.state is TaskState.COMPLETED)
         profile = dict(task.context.get('_runtime_profile') or {})
         trace_id = 'VERIFY-' + secrets.token_hex(12)
-        stop = ('approval_pause' if task.state is TaskState.WAITING_APPROVAL else
+        stop = ('tool_unavailable' if task.state is TaskState.WAITING_OWNER else
+                'approval_pause' if task.state is TaskState.WAITING_APPROVAL else
                 'completed' if task.state is TaskState.COMPLETED else
                 'error' if task.state in {TaskState.FAILED, TaskState.CANCELLED} else 'budget_exhausted')
         # A model's textual answer is not parsed into a truth claim. Only declared
