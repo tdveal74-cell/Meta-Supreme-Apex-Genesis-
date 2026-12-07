@@ -51,6 +51,7 @@ Keep a beat only if it helps the Soldier do one of four things: understand the p
 
 - All data is fictional and labeled **TRAINING DATA, FICTIONAL**. No real name, UIC, DODAAC, document number, NSN tied to a live order, or live screen with real data.
 - Mock screens carry **TRAINING ILLUSTRATION. Not a GCSS-Army screen.** Field labels on a mock match a verified source or are flagged in the brief.
+- Mock screens are generic layouts: never traced from an SAP screen, including the SAP training system used for checks, and never carrying an SAP logo. Never call the series official, authorized or certified SAP training. (Added 2026-12-07 from the SAP training system research; see the content calendar's section 10, item 7.)
 - Never paste or film a page marked CUI or distribution-limited. Tee confirms against it by reading.
 - GCSS-Army time stamps are reported to be in GMT (graded Likely). Say so whenever a time is read off a screen.
 
