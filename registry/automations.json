@@ -519,6 +519,27 @@
       "lane": "TSWS",
       "owner": "Tee",
       "reviewed": null
+    },
+    {
+      "id": "hPvXccBnE37KjhLK",
+      "name": "Deskline Monitor (read only)",
+      "lane": "Deskline",
+      "owner": "Tee",
+      "reviewed": null
+    },
+    {
+      "id": "WYFKWPWUHZUWL6Q3",
+      "name": "QO 01 · Topic Validator + Packaging Agent",
+      "lane": "TQO",
+      "owner": "Tee",
+      "reviewed": null
+    },
+    {
+      "id": "SmOuQAJwzj88SvrK",
+      "name": "QO 02 · Drip Scheduler (one video per slot)",
+      "lane": "TQO",
+      "owner": "Tee",
+      "reviewed": null
     }
   ],
   "repo": [
