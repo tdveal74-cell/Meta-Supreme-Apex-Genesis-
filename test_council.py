@@ -18,6 +18,30 @@ from services.intelligence.providers import CompletionRequest, MockProvider
 # Executor
 # ---------------------------------------------------------------------------
 
+@pytest.mark.parametrize("slug", sorted(AGENT_REGISTRY))
+async def test_council_follow_through_survives_repair(slug):
+    agent = AGENT_REGISTRY[slug]
+    prompts = []
+
+    def responder(request: CompletionRequest) -> str:
+        prompts.append(request.system)
+        if len(prompts) == 1:
+            return "invalid"
+        fields = {key: [] for key in agent.output_format["fields"]}
+        return json.dumps({**fields, "confidence": 0.6})
+
+    executor = AgentExecutor(MockProvider(responder=responder))
+    result = await executor.execute(agent, AgentTask(message="Review pending work"))
+    assert result.status == "completed"
+    assert len(prompts) == 2
+    for prompt in prompts:
+        assert prompt.count("DEVON follow-through v1") == 1
+        assert agent.system_instructions in prompt
+        assert all(limit in prompt for limit in agent.limitations)
+        assert "Pending is unresolved" in prompt
+        assert "Output contract" in prompt
+
+
 async def test_executor_produces_contract_matching_output():
     executor = AgentExecutor(MockProvider())
     result = await executor.execute(
