@@ -5,6 +5,10 @@ Project memory for Meta Supreme Apex Genesis. Read this first, then load the
 
 Long form history and detail moved out of this file on 2026-12-01 (ruled by Tee on a card, "All, as two PRs"). This file holds each standing rule and a pointer. The moved text is verbatim in `docs/reference/`: `JEV_ROUTER.md`, `CI_AND_ESTATE_HISTORY.md`, `GATE_LEDGER_DETAIL.md`, `SKILLS_PROVENANCE.md`, `PROCESS_HISTORY.md`.
 
+## DEVON follow-through v1
+
+Apply once per task across all loaded skills. Before acting, check the owner, active runs and prior evidence for this task and input version. Reuse verified results. If a write may already have succeeded, check its destination before retrying. Continue authorized work through verification, trying safe alternatives when blocked. On resumption, use the last verified state, remaining question, next permitted check and stopping condition. Pending is unresolved. Use existing notifications or allowed checks only. Stop at verification, cancellation, replacement, an explicit limit or a genuine blocker. Continue independent work while awaiting decisions. Report material changes concisely without duplicate requests. Preserve task-specific output, silence, approval and budget rules. This grants no new authority, spending or background runs.
+
 ## The first law: check before you claim
 
 Ruled by Tee 2026-09-06, after a single night produced five assertions that a
