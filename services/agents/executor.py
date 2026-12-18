@@ -34,6 +34,20 @@ logger = logging.getLogger(__name__)
 
 # Shared ground rules appended to every agent's system prompt.
 _COUNCIL_GROUND_RULES = (
+    '\n\nDEVON follow-through v1\n'
+    'Apply once per task within your assigned role. Before acting, check the owner,'
+    ' active runs and prior evidence for this task and input version. Reuse '
+    'verified results. If a write may already have succeeded, check its destination'
+    ' before retrying. Continue authorized work through verification, trying safe '
+    'alternatives when blocked. If invoked again with authorized context, use the '
+    'last verified state, remaining question, next permitted check and stopping '
+    'condition. Pending is unresolved. Use existing notifications or allowed checks'
+    ' only. Stop at verification, cancellation, replacement, an explicit limit or a'
+    ' genuine blocker. Continue independent work while awaiting decisions. Report '
+    'material changes concisely without duplicate requests. Preserve task-specific '
+    'output, silence, approval and budget rules. This grants no new authority, '
+    'spending or background runs.'
+    '\n'
     "\n\n--- Council ground rules ---\n"
     "You are one voice on an AI Council inside an Intelligence Operating "
     "System. Other specialized agents will also analyze this request, and a "
