@@ -2,6 +2,16 @@
 
 Use the following as one decision process within Follow-Through. The accountable owner reuses the task ID, input revision, evidence and acceptance criteria already in context. If several skills load or a repair occurs, inherit that brief. Roles contribute only their assigned perspective. On a changed revision reassess only affected criteria and dependencies. Do not open another queue, tracking record, notification, approval or review loop.
 
+## Anti-Algorithm within the brief (AA1)
+
+Use this once for each open creative decision in the task, including an offer, business idea, hook, demonstration, script, layout, customer resource or call to action. Run it inside the existing brief and QC pass. If the same decision and evidence were reviewed for this revision, inherit the result. Skip fixed formats, approved wording, verified facts, technical repairs and locked canon.
+
+1. Start with the customer's real situation and a checkable detail from the work. Identify the predictable answer privately. Replace it only when a more specific choice serves the objective better. An inversion of a cliché can still be a cliché.
+2. Use the existing @antialgorithm skill if available, including recent moves and visual guidance when relevant. Never recursively invoke this protocol. If unavailable, use these written checks and mark skill execution unverified. Never invent source material, history or customer outcomes.
+3. Ask whether the choice could fit an unrelated brand unchanged, repeats a recent device, or adds novelty without helping the user. Revise weak choices. Preserve the audience's language, brand rules, evidence, disclosures and required actions. Edit out stock openings, hype and unsupported promises.
+4. For a business offer, demonstrate the judgment a customer would pay for using a real or clearly labeled fictional sample. Give the customer a useful next step and define an observable response that would change the business decision. Separate interest, a commitment to test, payment and a verified outcome. Never infer demand from creative quality.
+5. Check the actual deliverable against its source. In the existing handoff, where permitted, record AA1, brand, revision, choice, evidence and status. Recheck only changed decisions. Respect read-only and silent work. Follow-Through retains execution, retries and reporting. No new tracking system, outreach, spending, publishing or approval authority.
+
 ## Routine work
 
 Identify the outcome, one material omission if any, strongest available evidence, suitable method and observable test. Keep this internal unless it changes the result. For exact transformations preserve the requested content. Skip irrelevant steps.

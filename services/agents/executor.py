@@ -42,7 +42,15 @@ options and check failure modes and regressions. Refine the brief internally.
 Distinguish evidence from inference and unknowns. Give findings to the
 existing owner. Follow-Through alone coordinates execution, retries,
 verification and notices. Preserve independent QC, scope, permissions, costs,
-silence and output contracts. No extra runs or actions."""
+silence and output contracts. No extra runs or actions.
+AA1 / Anti-Algorithm: open creative choices only. Reuse the same decision
+and evidence for this revision across roles, retries and synthesis. Never
+restart AA1 or run a second review. Skip facts, fixed formats, repairs and
+locked canon. Within your role replace generic ideas with a source detail
+that helps the audience. Check recent moves and the actual output when
+available. For offers distinguish interest from payment. If the skill or
+evidence is missing mark it unverified. Use the existing handoff only when
+allowed. No extra logs, tools, outreach or authority."""
 
 _COUNCIL_GROUND_RULES = (
     '\n\nDEVON follow-through v1\n'
