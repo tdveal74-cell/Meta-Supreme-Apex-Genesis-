@@ -98,3 +98,28 @@ def test_private_read_intent():
     assert c.route("practice brief") == 3
     assert all(intent.kind is c.Kind.READ for intent in c.PRACTICE)
     assert c.route("send email") is None
+
+
+@pytest.mark.parametrize("inputs", [[], ["1"], ["1", "1"], ["1", "3"]])
+def test_input_ends(monkeypatch, capsys, inputs):
+    responses = iter(inputs)
+
+    def answer(_):
+        try:
+            return next(responses)
+        except StopIteration:
+            raise EOFError from None
+
+    monkeypatch.setattr("builtins.input", answer)
+    main()
+    assert "Session only" in capsys.readouterr().out
+
+
+def test_unicode_words():
+    assert c.tokens("café 東京") == {"café", "東京"}
+
+
+def test_no_operator_command_in_public_notes():
+    assert all(
+        "scripts.nco_twin" not in note for f in c.COMPANY_FUNCTIONS.values() for note in f.notes
+    )

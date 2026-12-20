@@ -136,7 +136,6 @@ COMPANY_FUNCTIONS: Dict[str, FunctionAgent] = {
             built_in="services/company/product.py",
             build_order=6,
             notes=[
-                "Recurring revenue division: NCO Forge AI twin, private practice only. Run python -m scripts.nco_twin. Enrollment closed.",
                 "The Council's Engineer seat and the EditForge lane already cover part of this.",
                 "Built: the change-proposal rules (each carries an acceptance check and a reference artifact), storage (migration 026) and routes. Not built: anything that writes code or opens a pull request.",
             ],

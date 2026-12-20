@@ -114,7 +114,7 @@ def grade(index, variant, action):
 
 
 def tokens(text):
-    return set(re.findall("[a-z]+", text.lower())) - set(
+    return set(re.findall(r"[^\W\d_]+", text.lower())) - set(
         "a an the i how what do can to for my is and on of me with should".split()
     )
 
