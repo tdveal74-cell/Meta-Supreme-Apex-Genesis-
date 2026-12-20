@@ -37,6 +37,12 @@ async def test_council_follow_through_survives_repair(slug):
     for prompt in prompts:
         assert prompt.count("DEVON follow-through v1") == 1
         assert prompt.count("DEVON Ultra Meta v1") == 1
+        assert prompt.count("AA1 / Anti-Algorithm:") == 1
+        assert "open creative choices only" in prompt
+        assert "Skip facts, fixed formats" in prompt
+        assert prompt.count("RSI / devon-rsi:") == 1
+        assert "Operator status is read-only." in prompt
+        assert "No automatic trials" in prompt
         assert agent.system_instructions in prompt
         assert all(limit in prompt for limit in agent.limitations)
         assert "Pending is unresolved" in prompt
@@ -248,5 +254,11 @@ async def test_shared_protocol_across_full_deliberation():
     assert len(requests) == 2 * len(AGENT_REGISTRY) + 1
     for request in requests:
         assert request.system.count("DEVON Ultra Meta v1") == 1
+        assert request.system.count("AA1 / Anti-Algorithm:") == 1
+        assert "open creative choices only" in request.system
+        assert "Skip facts, fixed formats" in request.system
+        assert request.system.count("RSI / devon-rsi:") == 1
+        assert "Operator status is read-only." in request.system
+        assert "No automatic trials" in request.system
         if request.metadata.get("agent"):
             assert request.system.count("DEVON follow-through v1") == 1
