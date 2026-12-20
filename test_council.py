@@ -36,6 +36,7 @@ async def test_council_follow_through_survives_repair(slug):
     assert len(prompts) == 2
     for prompt in prompts:
         assert prompt.count("DEVON follow-through v1") == 1
+        assert prompt.count("DEVON Ultra Meta v1") == 1
         assert agent.system_instructions in prompt
         assert all(limit in prompt for limit in agent.limitations)
         assert "Pending is unresolved" in prompt
@@ -227,3 +228,25 @@ async def test_parallel_execution_matches_sequential_results():
         c.agent_slug for c in parallel.contributions
     ]
     assert sequential.final_response == parallel.final_response
+
+
+async def test_shared_protocol_across_full_deliberation():
+    requests = []
+    mock = MockProvider()
+
+    def record(request):
+        requests.append(request)
+        return mock._default_response(request)
+
+    controller = ExecutiveController(MockProvider(responder=record))
+    result = await controller.run(
+        ContextPacket(user_id="u", message="Review evidence", full_council=True,
+                      deliberate=True, intent=IntentCategory.GENERAL)
+    )
+    assert result.deliberation_rounds == 2
+    assert result.synthesis_mode == "model"
+    assert len(requests) == 2 * len(AGENT_REGISTRY) + 1
+    for request in requests:
+        assert request.system.count("DEVON Ultra Meta v1") == 1
+        if request.metadata.get("agent"):
+            assert request.system.count("DEVON follow-through v1") == 1

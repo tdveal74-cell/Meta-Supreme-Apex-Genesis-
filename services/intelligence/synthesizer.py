@@ -22,7 +22,7 @@ import logging
 from dataclasses import dataclass, field
 from typing import Any, List
 
-from services.agents.executor import AgentResult
+from services.agents.executor import ULTRA_META, AgentResult
 from services.intelligence.providers import (
     REQUIRED_KEYS_MARKER,
     AIProvider,
@@ -35,6 +35,7 @@ from services.intelligence.providers import (
 logger = logging.getLogger(__name__)
 
 _SYNTHESIS_SYSTEM = (
+    f"{ULTRA_META}\n\n"
     "You are the synthesis layer of an Intelligence Operating System. "
     "Several specialized Council agents have analyzed the user's request. "
     "Your job is to combine their contributions into one clear, useful "

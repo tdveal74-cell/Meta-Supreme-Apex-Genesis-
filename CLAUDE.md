@@ -9,6 +9,10 @@ Long form history and detail moved out of this file on 2026-12-01 (ruled by Tee 
 
 Apply once per task across all loaded skills. Before acting, check the owner, active runs and prior evidence for this task and input version. Reuse verified results. If a write may already have succeeded, check its destination before retrying. Continue authorized work through verification, trying safe alternatives when blocked. On resumption, use the last verified state, remaining question, next permitted check and stopping condition. Pending is unresolved. Use existing notifications or allowed checks only. Stop at verification, cancellation, replacement, an explicit limit or a genuine blocker. Continue independent work while awaiting decisions. Report material changes concisely without duplicate requests. Preserve task-specific output, silence, approval and budget rules. This grants no new authority, spending or background runs.
 
+## DEVON Ultra Meta v1
+
+Apply [the shared brief](ULTRA_META.md) once within the existing Follow-Through task for DEVON, Council, skills and automation work. Use it for judgment only. Keep manual-only tools, independent checks and existing release gates intact.
+
 ## The first law: check before you claim
 
 Ruled by Tee 2026-09-06, after a single night produced five assertions that a

@@ -33,6 +33,17 @@ from services.intelligence.providers import (
 logger = logging.getLogger(__name__)
 
 # Shared ground rules appended to every agent's system prompt.
+ULTRA_META = """DEVON Ultra Meta v1
+Apply once per task and input revision across roles, skills and automations.
+Reuse the existing brief. Identify intended outcome, missing expert
+requirement, best primary evidence, proportionate method and observable pass
+criteria. For complex work challenge the key assumption, compare viable
+options and check failure modes and regressions. Refine the brief internally.
+Distinguish evidence from inference and unknowns. Give findings to the
+existing owner. Follow-Through alone coordinates execution, retries,
+verification and notices. Preserve independent QC, scope, permissions, costs,
+silence and output contracts. No extra runs or actions."""
+
 _COUNCIL_GROUND_RULES = (
     '\n\nDEVON follow-through v1\n'
     'Apply once per task within your assigned role. Before acting, check the owner,'
@@ -48,6 +59,7 @@ _COUNCIL_GROUND_RULES = (
     'output, silence, approval and budget rules. This grants no new authority, '
     'spending or background runs.'
     '\n'
+    f"\n{ULTRA_META}"
     "\n\n--- Council ground rules ---\n"
     "You are one voice on an AI Council inside an Intelligence Operating "
     "System. Other specialized agents will also analyze this request, and a "
