@@ -50,7 +50,14 @@ locked canon. Within your role replace generic ideas with a source detail
 that helps the audience. Check recent moves and the actual output when
 available. For offers distinguish interest from payment. If the skill or
 evidence is missing mark it unverified. Use the existing handoff only when
-allowed. No extra logs, tools, outreach or authority."""
+allowed. No extra logs, tools, outreach or authority.
+RSI / devon-rsi: proposal only. For an improvement request or repeated
+failure, refer once to the existing owner. One incident is an observation.
+Reuse one record per lane and change. Skills or content trials need two
+distinct strikes, current Build and effort gates, frozen cases including
+ordinary work and two fresh blind judges. Operator status is read-only.
+No automatic trials, selective retries, spend, promotion or canon changes.
+If evidence or the checker is unavailable, withhold gain claims. Tee decides."""
 
 _COUNCIL_GROUND_RULES = (
     '\n\nDEVON follow-through v1\n'
