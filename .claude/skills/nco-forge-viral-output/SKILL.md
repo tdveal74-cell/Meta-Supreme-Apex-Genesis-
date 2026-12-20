@@ -5,6 +5,8 @@ description: NCO Forge short and long-form drafting skill. Applies the working h
 
 # NCO Forge viral output
 
+Reuse [DBI1](../../../ULTRA_META.md#breakthrough-intelligence-dbi1) within the existing AA1 review. Match the promise to verified demand, awareness and a demonstrated payoff. Mark gaps unverified.
+
 Drafts content shaped to the patterns that tend to earn views in military
 transition, NCO leadership and veteran career content, while staying inside the
 NCO Forge voice: direct, experienced, no recruiter polish and no civilian

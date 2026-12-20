@@ -12,6 +12,28 @@ Use this once for each open creative decision in the task, including an offer, b
 4. For a business offer, demonstrate the judgment a customer would pay for using a real or clearly labeled fictional sample. Give the customer a useful next step and define an observable response that would change the business decision. Separate interest, a commitment to test, payment and a verified outcome. Never infer demand from creative quality.
 5. Check the actual deliverable against its source. In the existing handoff, where permitted, record AA1, brand, revision, choice, evidence and status. Recheck only changed decisions. Respect read-only and silent work. Follow-Through retains execution, retries and reporting. No new tracking system, outreach, spending, publishing or approval authority.
 
+## Breakthrough Intelligence (DBI1)
+
+Apply Jake Trinder's [11 lessons from Breakthrough Advertising](https://youtu.be/A2UyGmEXrn8) within AA1 for open audience decisions. The owner reuses the same content ID, audience, decision, revision and evidence. Inherit the review across skills, Council rounds and automation retries. Recheck changed inputs only. Skip repairs, fixed material and unrelated tasks.
+
+1. Allspice and SGIA look for dated signs of urgency, recurrence and reach. Compare typical and exceptional recent results for similar formats. Record the source, window, baseline and uncertainty. A single hit cannot establish demand.
+2. Pick one awareness level (unaware, problem, solution, product or most aware). Start in the viewer's language. Introduce the offer only when useful.
+3. Identify familiar claims and what this audience has heard too often. Document a demonstrable difference.
+4. Compare up to three title and thumbnail pairs for one honest promise. Avoid repeating the title in the image. Verify the payoff against the asset.
+5. Open with a recognizable situation or shared observation. Preserve required brand openings.
+6. Script Doctor checks where the viewer needs detail, proof and a working example. Supply each at the moment it matters.
+7. Show the viewer making a better decision in a role they value. Avoid invented testimonials.
+8. Revisit a supported theme through a different case, constraint or demonstration. Check recent work for repetition.
+9. Address the strongest practical objection early, including real limits.
+10. Show when the current approach falls short, where it still works and how to apply the alternative.
+11. Adapt the delivery to the platform. Check each Short, newsletter, community post, clip, product page and CTA against the original promise, rights, disclosures and brand rules.
+
+TQO demonstrates a practical move with evidence. NCO Forge uses a Soldier's decision, verified sources and clearly fictional training data. TSWS goes through the Director for open promotional packaging only. Never alter locked canon, dialogue, timing or shots. ClipOps checks campaign eligibility, source context and payoff before editing. Offers distinguish interest, test commitments, payments and confirmed outcomes.
+
+Use scripts/breakthrough.py on existing evidence where available. The advisory bands are priority at 95, eligible at 90, revise at 80 and hold below 80. Missing support means unverified with no total. Keep Script Doctor, TSWS 99, independent QC, owner approval, budget and release rules intact. Never infer performance or authorize production from a score.
+
+For January through June 2027 planning, use 40% established demand, 25% fresh treatments, 15% authority, 10% experiments and 10% offers as initial guidance. Assign one primary purpose per item. Preserve approved slots. In the existing SGIA review compare CTR by traffic source, early retention, repeat questions, returning viewers and conversions with comparable releases. Treat explanations as hypotheses. Return one supported next angle or an evidence gap to the same brief. No new schedule, notice or trial.
+
 ## DEVON RSI within Ultra Meta
 
 Use the existing devon-rsi skill for improvement requests or repeated failures. It owns selection and the standard of evidence. Follow-Through owns coordination and may never retry a frozen case. Anti-Algorithm informs open creative choices without changing frozen inputs. A routine assignment, a successful check or a novel idea does not authorize an improvement trial.
