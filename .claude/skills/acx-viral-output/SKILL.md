@@ -5,6 +5,8 @@ description: Ascension Caudex (ACX) short and long-form drafting skill for consc
 
 # ACX viral output
 
+Reuse [DBI1](../../../ULTRA_META.md#breakthrough-intelligence-dbi1) within the existing AA1 review. Match the promise to verified demand, awareness and a demonstrated payoff. Mark gaps unverified.
+
 Drafts content shaped to the patterns that tend to earn views in consciousness,
 cosmic and esoteric material, while protecting precision and refusing invented
 claims. The line that matters most in this niche is the one between what a

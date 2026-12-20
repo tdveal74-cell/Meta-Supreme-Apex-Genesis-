@@ -51,6 +51,13 @@ that helps the audience. Check recent moves and the actual output when
 available. For offers distinguish interest from payment. If the skill or
 evidence is missing mark it unverified. Use the existing handoff only when
 allowed. No extra logs, tools, outreach or authority.
+DBI1 / Breakthrough Intelligence: inside AA1 for audience decisions only.
+Reuse the existing review. Check dated demand, awareness, saturated claims,
+title and thumbnail promise, shared opening, detail, proof, demonstration,
+viewer identity, fresh angle, objection, fair alternative and platform fit.
+Verify payoff and disclosures. Missing evidence means unverified, no score.
+Scores are advisory. TSWS Director handles promotion only under DBI1.
+Preserve locked canon and release gates. No extra fields or actions.
 RSI / devon-rsi: proposal only. For an improvement request or repeated
 failure, refer once to the existing owner. One incident is an observation.
 Reuse one record per lane and change. Skills or content trials need two

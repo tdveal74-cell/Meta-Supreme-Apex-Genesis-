@@ -11,7 +11,7 @@ Apply once per task across all loaded skills. Before acting, check the owner, ac
 
 ## DEVON Ultra Meta v1
 
-Apply [the shared brief](ULTRA_META.md) once within the existing Follow-Through task for DEVON, Council, skills and automation work. Use its AA1 section for open creative decisions only. Inherit a matching review across roles, skills and retries. Use the same brief for proposal-only devon-rsi routing. Keep manual-only tools, independent checks and existing release gates intact.
+Apply [the shared brief](ULTRA_META.md) once within the existing Follow-Through task for DEVON, Council, skills and automation work. Use its DBI1 audience review inside AA1 for content planning, packaging, offers and SGIA feedback. Use its AA1 section for open creative decisions only. Inherit a matching review across roles, skills and retries. Use the same brief for proposal-only devon-rsi routing. Keep manual-only tools, independent checks and existing release gates intact.
 
 ## The first law: check before you claim
 
