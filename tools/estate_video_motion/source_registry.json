@@ -1,0 +1,66 @@
+{
+  "created": "2026-12-23",
+  "mode": "DRAFT_ONLY_NO_DEPLOYMENT",
+  "source_provenance": "Verified GitHub repository metadata in task",
+  "all_five_native_engines_executed": false,
+  "sources": {
+    "video-shotcraft": {
+      "repository": "https://github.com/Vincentwei1021/video-shotcraft",
+      "sha": "91678a4e27c034be1143b043f92bb5b7b56951ed",
+      "license": "Apache-2.0",
+      "license_status": "allowed",
+      "observed": "Original text-as-mask recipe adaptation only; upstream Remotion demo not executed."
+    },
+    "video-motion-craft": {
+      "repository": "https://github.com/vibegameengine/video-motion-craft",
+      "sha": "c17ab30ee376379c84d84315b886ae4282d7a96c",
+      "license": "MIT",
+      "license_status": "allowed",
+      "observed": "Upstream-derived FFmpeg trim script executed on existing TQO/NCO proof clips; modified source, not byte-identical."
+    },
+    "motion-lab": {
+      "repository": "https://github.com/berlinify/motion-lab",
+      "sha": "06daab8f3cd96c3a590786197f862d7a3ec95bcf",
+      "license": "unverified",
+      "license_status": "hold",
+      "observed": "No clear public license; upstream code not installed. Independent original thumbnail substitute only."
+    },
+    "every-frame-is-code": {
+      "repository": "https://github.com/kiselas/every-frame-is-code",
+      "sha": "b69a65ada825e7e607ab480ac9777ebd5e61216e",
+      "license": "MIT",
+      "license_status": "allowed",
+      "observed": "Original browser Canvas adapter exercised pure time-to-frame contract; original toolkit not executed."
+    },
+    "cinecode": {
+      "repository": "https://github.com/sarpstar/cinecode",
+      "sha": "610a8504f8348475ba788082deb576d3ea28348b",
+      "license": "MIT",
+      "license_status": "allowed",
+      "observed": "Original browser Canvas adapter exercised READY and captureFrame contract; original toolkit not executed."
+    }
+  },
+  "brands": {
+    "tqo": {
+      "rules": [
+        "presenter-led; approved voice retained",
+        "fresh approved outfit per video, no black athletic shirt",
+        "approved signature opening and closing only",
+        "Anti-Algorithm review; no fabricated claims",
+        "thumbnail and QC checks",
+        "owner final approval"
+      ]
+    },
+    "nco-forge": {
+      "rules": [
+        "presenter-led; approved NCO voice retained",
+        "fresh approved outfit per video, no black athletic shirt",
+        "clearly fictional GCSS-Army training records only",
+        "no unsupported SAP procedures",
+        "approved signature opening and closing only",
+        "thumbnail and independent QC checks",
+        "owner final approval"
+      ]
+    }
+  }
+}
