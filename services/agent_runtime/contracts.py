@@ -27,6 +27,7 @@ class TaskState(str, Enum):
     PLANNED = "planned"
     RUNNING = "running"
     WAITING_APPROVAL = "waiting_approval"
+    WAITING_OWNER = "waiting_owner"
     COMPLETED = "completed"
     FAILED = "failed"
     CANCELLED = "cancelled"
@@ -156,6 +157,7 @@ class AgentTask:
     checkpoints: List[TaskCheckpoint] = field(default_factory=list)
     verification_requirements: List[Dict[str, Any]] = field(default_factory=list)
     verification: Dict[str, Any] = field(default_factory=lambda: {"verdict": "UNVERIFIED", "scope": "declared_checks_only"})
+    owner_handoff: Optional[Dict[str, Any]] = None
     final_summary: str = ""
     failure_reason: str = ""
     created_at: datetime = field(default_factory=utcnow)
@@ -190,6 +192,12 @@ class AgentTask:
             "checkpoints": [item.to_dict() for item in self.checkpoints],
             "verification_requirements": list(self.verification_requirements),
             "verification": dict(self.verification),
+            "owner_handoff": dict(self.owner_handoff) if self.owner_handoff else None,
+            "outcome": {
+                "plan_finished": self.state is TaskState.COMPLETED,
+                "declared_checks": self.verification.get("verdict", "UNVERIFIED"),
+                "final_approval": "unverified",
+            },
             "final_summary": self.final_summary,
             "failure_reason": self.failure_reason,
             "created_at": self.created_at.isoformat(),

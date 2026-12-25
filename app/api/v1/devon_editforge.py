@@ -25,6 +25,7 @@ from services.devon.editforge_execution import (
     validate_intent,
     validate_receipt,
 )
+from services.editforge.estate_handoff import render_handoff, retry_handoff
 
 router = APIRouter(prefix="/devon/editforge", tags=["DEVON EditForge"])
 
@@ -73,6 +74,7 @@ class EditDraftBody(BaseModel):
     property: Literal["tqo", "nco-forge", "tsws", "ascension-caudex"]
     deliverable: Literal["long-form", "short-form", "micro-drama"]
     source: SourceBody
+    estate_work_key: Optional[str] = Field(default=None, min_length=8, max_length=256)
     identity: Optional[IdentityBody] = None
     canon: CanonBody
     operations: List[OperationBody] = Field(..., min_length=1, max_length=250)
@@ -198,6 +200,9 @@ async def authorize_edit(body: EditDraftBody, user: CurrentUser) -> Dict[str, An
     issues = validate_intent(intent)
     if issues:
         raise HTTPException(status_code=422, detail=issues)
+    handoff = render_handoff(body.to_intent(), work_key=body.estate_work_key)
+    if handoff:
+        raise HTTPException(status_code=409, detail=handoff)
     record, token = _queue.request(
         title=_command_title(command_id),
         what_happens=approval_consequence(intent),
@@ -244,6 +249,9 @@ async def execute_edit(body: ExecuteBody, user: CurrentUser) -> Dict[str, Any]:
     if not approval_matches(what_happens=record.what_happens, intent=intent):
         raise HTTPException(status_code=409, detail="approval does not match this edit intent")
 
+    handoff = render_handoff(intent, work_key=body.draft.estate_work_key)
+    if handoff:
+        raise HTTPException(status_code=409, detail=handoff)
     command = build_command(
         intent,
         approval_id=record.request_id,
@@ -321,7 +329,14 @@ async def control_execution(
         )
     if record.title != _command_title(command_id):
         raise HTTPException(status_code=409, detail="approval does not name this command")
+    client = _client()
+    if action == "retry":
+        async def read_command(identifier: str, poll: bool):
+            return await client.execution(identifier, poll=poll)
+        handoff = await retry_handoff(command_id, read_command)
+        if handoff:
+            raise HTTPException(status_code=409, detail=handoff)
     try:
-        return await _client().action(command_id, action)
+        return await client.action(command_id, action)
     except EditForgeExecutionError as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc

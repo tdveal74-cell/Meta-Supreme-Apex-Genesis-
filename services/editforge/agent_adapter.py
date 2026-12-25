@@ -197,11 +197,15 @@ class EditForgeCapabilityAdapter:
             return ToolResult(False, error="command_id is required")
         try:
             poll = self._bool_argument(arguments.get("poll"), default=True)
-            execution = dict(await self._execution_reader(command_id, poll))
+            response = dict(await self._execution_reader(command_id, poll))
+            execution = response.get("execution", response)
+            if not isinstance(execution, Mapping):
+                return ToolResult(False, error="EditForge execution response is malformed")
         except (EditForgeExecutionError, RuntimeError, TypeError, ValueError) as exc:
             return ToolResult(False, error=str(exc))
 
         payload = self._public_execution(execution)
+        payload["receipt_valid"] = False
         receipt = execution.get("receipt")
         if isinstance(receipt, Mapping):
             issues = validate_receipt(

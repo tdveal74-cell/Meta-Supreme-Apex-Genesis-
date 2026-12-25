@@ -21,6 +21,7 @@ type AgentTask = {
   goal?: string;
   state?: string;
   failure_reason?: string;
+  owner_handoff?: { next_action: string };
   current_step?: number;
   plan?: { steps?: TaskStep[] };
 };
@@ -49,6 +50,7 @@ function taskHeadline(task: AgentTask) {
 
 function taskDetail(task: AgentTask) {
   const state = String(task.state || "unknown").replaceAll("_", " ");
+  if (task.state === "waiting_owner" && task.owner_handoff) return task.owner_handoff.next_action;
   if (task.failure_reason) return `${state}: ${task.failure_reason}`;
   const index = Number(task.current_step || 0);
   const step = task.plan?.steps?.[index]?.title;
@@ -153,6 +155,7 @@ export function MissionAdvisor() {
 
     const statePriority: Record<string, number> = {
       waiting_approval: 0,
+      waiting_owner: 1,
       failed: 1,
       running: 2,
       planned: 3,
@@ -175,7 +178,9 @@ export function MissionAdvisor() {
         headline: taskHeadline(task),
         detail: taskDetail(task),
         action:
-          String(task.state || "").toLowerCase() === "failed"
+          task.state === "waiting_owner"
+            ? "Open the owning workflow from the Agent Readiness Matrix."
+            : String(task.state || "").toLowerCase() === "failed"
             ? "Inspect the failure before retrying or creating replacement work."
             : "Continue through DEVON so governance and receipts stay attached.",
       });
