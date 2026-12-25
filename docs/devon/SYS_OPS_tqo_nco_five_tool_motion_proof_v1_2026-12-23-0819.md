@@ -39,3 +39,15 @@ When authorized workers return, read back active ownership and candidate content
 
 ## Stopping condition
 This revision stops at a verified draft GitHub PR and local proof package. Do not describe it as live integration.
+
+## DEVON RECEIPT
+
+AREA: Systems, TQO, NCO
+TYPE: SYS_OPS
+ARTIFACT: docs/devon/SYS_OPS_tqo_nco_five_tool_motion_proof_v1_2026-12-23-0819.md
+DATE: 2026-12-23
+DECISIONS: Retain DRAFT_ONLY planning, the existing production workers, show identity and owner release approval; unlicensed Motion Lab code is held.
+FINDINGS: The source selector and provenance ledger are staged on the draft PR. Nine local bridge contract tests passed and the two synthetic proof reels passed technical checks. Upstream native rendering and owner-footage tests were not completed.
+OPEN: Motion Lab licensing, native-tool execution on authorized staging, real-footage voice sync, independent QC, signature cards, CI checks and final deployment review.
+STATUS: Draft planning only as of the document's original writing date; not installed, merged or deployed.
+TOKEN: dcp_claude_f18d1fd0d3e6a354456d28bfbbe62973b702de8f
