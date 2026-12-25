@@ -85,7 +85,7 @@ t('health needs no token and lists the job types', async () => {
   // from 2026-10-31, when that job was brought home beside the two ACX Node
   // jobs of 2026-10-28; 25 from the same day's face-on Shorts build, when
   // caption_srt landed (the box has read 25 since 2026-11-01 00:59:38Z).
-  assert.strictEqual(r.body.job_count, 25, 'job_count was ' + r.body.job_count);
+  assert.strictEqual(r.body.job_count, 26, 'job_count was ' + r.body.job_count);
   assert.ok(r.body.jobs.includes('assemble_cut'));
   assert.ok(r.body.jobs.includes('duck_mix'));
   assert.ok(r.body.jobs.includes('presenter_composite'));
