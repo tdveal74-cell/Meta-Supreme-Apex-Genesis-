@@ -5,7 +5,7 @@ description: Brand system for THE SHADOW WE SHARE podcast (Tee & spouse). Use wh
 
 # THE SHADOW WE SHARE — Brand System
 
-Reuse [the six storytelling checks](../../../ULTRA_META.md#storytelling-inside-aa1) and [DBI1](../../../ULTRA_META.md#breakthrough-intelligence-dbi1) within the existing AA1 review. For open promotional packaging only, route through the TSWS Director and preserve locked canon.
+For eligible spoken material apply [audio and performance](../../../ULTRA_META.md#audio-and-performance) within the same review. Reuse [the six storytelling checks](../../../ULTRA_META.md#storytelling-inside-aa1) and [DBI1](../../../ULTRA_META.md#breakthrough-intelligence-dbi1) within the existing AA1 review. For open promotional packaging only, route through the TSWS Director and preserve locked canon.
 
 A couple's podcast. Her soul burns violet, his burns sapphire; they are rendered as two
 star-tetrahedra (merkabas) intertwined in mutual orbit, wrapped in toroidal aura fields,

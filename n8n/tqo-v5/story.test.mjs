@@ -11,11 +11,16 @@ for (const stage of ['script', 'qc']) {
     assert.equal(integrateStory(src,stage),src);
     assert.throws(() => integrateStory(base+' ',stage));
     assert.throws(() => integrateStory(src+src,stage));
+    const prior = src.split('\n').filter(l => !l.includes('Audio-first performance inside AA1')).join('\n');
+    assert.equal(integrateStory(prior,stage),src);
+    assert.throws(() => integrateStory(src.replace('01 Audio first','bad'),stage));
     const row = {Topic:'fixture', channel:show, show, tagline:'fixed', tagline2:'fixed', id:'sample'};
     const run = () => Function('$','$json',src)(() => ({first:()=>({json:row})}), row)[0].json;
     const out = run();
     assert.deepEqual(run(),out);
     const body = out.body ?? out.claudeBody;
+    assert.equal(body.system.split('Audio-first performance inside AA1').length,2);
+    assert.equal(body.system.match(/^\d{2} [A-Z]/gm).filter(x => Number(x.slice(0,2)) <= 12).length,12);
     assert.equal(body.system.split('Storytelling inside AA1:').length,2);
     for (const step of ['Believe','Care','Want','Build','Withhold','Rewrite'])
       assert.ok(body.system.includes(step + ':'));

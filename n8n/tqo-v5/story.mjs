@@ -5,6 +5,8 @@ import {pathToFileURL} from 'node:url';
 import {integratePackaging} from './story-packaging.mjs';
 
 const sha = s => createHash('sha256').update(s).digest('hex');
+const performance = readFileSync(new URL('../../services/agents/performance.txt', import.meta.url), 'utf8').trim();
+const line = '  ' + JSON.stringify(performance) + ',\n';
 const stages = new Map([
   ['script', {
     accepted: ["8ef9ce1e82f48fe133be7d64bdde7a5949762fbce4a0bdfb1525a5fffcb7b7e4"],
@@ -23,11 +25,13 @@ export function integrateStory(body, stage) {
   const config = stages.get(stage);
   if (!config) throw Error('Unknown story stage');
   const {anchor, insert, accepted} = config;
-  const clean = body.replace(insert + anchor, anchor);
+  const updated = insert + line;
+  const prior = body.replace(updated + anchor, anchor);
+  const clean = prior === body ? body.replace(insert + anchor, anchor) : prior;
   if (!accepted.includes(sha(clean)) || clean.split(anchor).length !== 2)
     throw Error('Story source changed. Check the current published node and draft.');
-  const result = clean.replace(anchor, insert + anchor);
-  if (clean !== body && result !== body) throw Error('Story conflict');
+  const result = clean.replace(anchor, () => updated + anchor);
+  if (clean !== body && result !== body && clean.replace(anchor, () => insert + anchor) !== body) throw Error('Story conflict');
   return result;
 }
 

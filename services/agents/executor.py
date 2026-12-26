@@ -18,6 +18,7 @@ import json
 import logging
 import time
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from services.agents.registry import AgentDefinition
@@ -81,6 +82,9 @@ distinct strikes, current Build and effort gates, frozen cases including
 ordinary work and two fresh blind judges. Operator status is read-only.
 No automatic trials, selective retries, spend, promotion or canon changes.
 If evidence or the checker is unavailable, withhold gain claims. Tee decides."""
+
+PERFORMANCE = Path(__file__).with_name("performance.txt").read_text(encoding="utf-8").strip()
+ULTRA_META += "\n" + PERFORMANCE
 
 _COUNCIL_GROUND_RULES = (
     '\n\nDEVON follow-through v1\n'

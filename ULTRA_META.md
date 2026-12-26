@@ -34,6 +34,17 @@ Apply by purpose across all brands and formats.
 
 When evidence covers every dimension, use advisory points for perspective 15, stakes 15, goal 10, causality 15, conflict 10, restraint 10, payoff 15 and revision 10. Cite evidence per dimension. Below 70 revisit the premise, 70 to 79 restructure, 80 to 89 target weak beats, 90 or more advance to remaining checks. Missing evidence means unverified and no total. No score overrides brand, factual, canon, independent QC or owner gates. Compare existing retention evidence at setup, choice and reveal only when matched data exists. Never infer audience lift from a rubric.
 
+### Audio and performance
+
+For an authorized existing local cut, reuse matching measurements or run `python3 scripts/performance_evidence.py CUT.mp4` with FFmpeg and ffprobe. Use only trusted local media. It prints SHA-256, stream timing, sample peaks and quiet intervals lasting at least 200 ms at -50 dBFS. Add each track start time when comparing with picture. Silence can be intentional. This diagnostic never identifies a speaker or approves sync.
+
+Apply [the twelve performance checks](services/agents/performance.txt) within the same review for spoken work. Council and the script and QC transforms read that file directly. Treat existing audio as the timing reference and collect evidence in the normal handoff. Never infer listening approval from a transcript, metadata, automated measurement or fixture. For every missing item record unverified and the specific check still needed.
+
+* TQO uses its presenter profile and measures the decision window before revealing an answer. NCO Forge and AI Twin preserve instructor review, evidence boundaries and the learner's response time.
+* TSWS routes observations through the Director. Protect locked timing, voices, simultaneous delivery, environmental continuity and deliberate silence. Never treat silent picture references as failed dialogue masters.
+* Roo & Riff and ACX retain character-specific voices and listening behavior. Memoir narration preserves the author's words. ClipOps, Shorts, trailers and commercial edits preserve attribution, context, disclosures and authorized recordings. Text-only packaging inherits existing evidence without another audio pass.
+* For independent performance review only, score voice 10, emotional authenticity 15, lip sync 15, body motion 15, expression 10, listening 10, pacing 10, continuity 5, ambience 5 and editorial sync 5. Require inspected evidence for every dimension before totaling. Below 75 hold, 75 to 84 revise, 85 to 94 correct, 95 or higher continue remaining checks. Hard blockers override scores. Keep this separate from story points and existing publication verdicts.
+
 ## Breakthrough Intelligence (DBI1)
 
 Apply Jake Trinder's [11 lessons from Breakthrough Advertising](https://youtu.be/A2UyGmEXrn8) within AA1 for open audience decisions. The owner reuses the same content ID, audience, decision, revision and evidence. Inherit the review across skills, Council rounds and automation retries. Recheck changed inputs only. Skip repairs, fixed material and unrelated tasks.

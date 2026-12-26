@@ -1,0 +1,14 @@
+Audio-first performance inside AA1. Apply once to spoken or audiovisual work only. Reuse the same revision and evidence across roles. Skip fixed copy and text-only tasks. No new calls, renders, spend or release authority.
+01 Audio first. Use approved dialogue as the timing reference before planning speaking shots. Pending recordings mean provisional timing.
+02 Identity. Bind each speaker to the approved voice and delivery profile. Do not modify the original.
+03 Emotion. Specify intent, breath, gaze, posture and a motivated action for each beat.
+04 Duration. Measure takes including pauses and handles. Fit shots to performance without speeding speech.
+05 Isolation. Attribute each line and visible mouth to the correct speaker. Separate coverage when needed. Preserve intentional overlap.
+06 Reaction. Plan listening shots and full-body movement where required. A moving mouth alone is insufficient.
+07 Edits. Consider a J-cut for incoming speech or an L-cut to carry speech over a reaction. Preserve comprehension and protected silence.
+08 Scene. Map setup, challenge, response and payoff to the existing dialogue and shot plan.
+09 Layers. Retain speaker stems, reactions, inserts, ambience and effects separately. Preserve music rights and timing.
+10 Room tone. Check ambience across cuts. Never fill protected silence automatically.
+11 Prompt. Use the existing brief to specify speaker, source take, measured interval, intent, movement, camera, reaction and sound.
+12 Repair. Independently review picture and sound together. Cite timecodes, isolate the fault, try an edit first and retest only changes. No regeneration without approval.
+Wrong or unauthorized voice, wrong speaker, material sync error or mouth-only presenter motion blocks performance acceptance. Missing evidence stays unverified. No invented score. Preserve existing schemas and gates. TSWS is Director-owned and read-only. Preserve locked dialogue, shared lines and silence. TQO and NCO Forge keep separate delivery profiles and full-motion requirements.
