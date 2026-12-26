@@ -12,6 +12,28 @@ Use this once for each open creative decision in the task, including an offer, b
 4. For a business offer, demonstrate the judgment a customer would pay for using a real or clearly labeled fictional sample. Give the customer a useful next step and define an observable response that would change the business decision. Separate interest, a commitment to test, payment and a verified outcome. Never infer demand from creative quality.
 5. Check the actual deliverable against its source. In the existing handoff, where permitted, record AA1, brand, revision, choice, evidence and status. Recheck only changed decisions. Respect read-only and silent work. Follow-Through retains execution, retries and reporting. No new tracking system, outreach, spending, publishing or approval authority.
 
+### Storytelling inside AA1
+
+For open narrative work across the estate, apply these questions once within the existing creative decision. Reuse the answer by content ID, revision, decision and evidence across Council, skills, retries and repurposing. Recheck only changed inputs. Do not add a workflow, agent, log, field, render or service call.
+
+1. Believe. Identify the specific observation that earns this telling. Cite the source or label fiction. Never invent Tee's experience.
+2. Care. Establish who bears the consequence and why it matters before exposition.
+3. Want. Give that person one testable goal or decision.
+4. Build. Decide the payoff first. Trace obstacle, choice and consequence back to the setup. Remove beats that change nothing.
+5. Withhold. Show clues before interpretation. Preserve evidence, safety, qualifications and disclosures. Let the audience decide before revealing an answer.
+6. Rewrite. In existing independent QC, cite the weakest beat with a timestamp or paragraph. Propose one correction, compare the changed artifact with the same observation and retain unresolved holds. Never self-certify.
+
+Apply by purpose across all brands and formats.
+
+* TQO and leadership lessons use a practical tradeoff, one decision and a visible next action.
+* NCO Forge and AI Twin use fictional records, distinguish what is documented from what is inferred and preserve instructor review.
+* TSWS stays Director-owned. Read locked scenes for subtext and visual payoff only. Protect dialogue, timing, silence, thread, continuity and all canon. Route observations through the Director. No rerenders.
+* The Tough One uses verified memories and preserves chronology and locked edits. Flag gaps for the author. Roo & Riff uses an age-appropriate choice and consequence. Ascension Caudex grounds world rules in character choices.
+* ClipOps, Shorts, carousels, trailers and thumbnails preserve context. Check the source payoff against the opening promise. Never splice a new claim.
+* Offers, sales, pitches and marketing use a buyer problem, demonstration, bounded evidence and honest next action. Preserve DBI1. For other creative work adapt to the audience and medium. Skip operational tasks, fixed text and factual repairs.
+
+When evidence covers every dimension, use advisory points for perspective 15, stakes 15, goal 10, causality 15, conflict 10, restraint 10, payoff 15 and revision 10. Cite evidence per dimension. Below 70 revisit the premise, 70 to 79 restructure, 80 to 89 target weak beats, 90 or more advance to remaining checks. Missing evidence means unverified and no total. No score overrides brand, factual, canon, independent QC or owner gates. Compare existing retention evidence at setup, choice and reveal only when matched data exists. Never infer audience lift from a rubric.
+
 ## Breakthrough Intelligence (DBI1)
 
 Apply Jake Trinder's [11 lessons from Breakthrough Advertising](https://youtu.be/A2UyGmEXrn8) within AA1 for open audience decisions. The owner reuses the same content ID, audience, decision, revision and evidence. Inherit the review across skills, Council rounds and automation retries. Recheck changed inputs only. Skip repairs, fixed material and unrelated tasks.

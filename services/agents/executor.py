@@ -51,6 +51,22 @@ that helps the audience. Check recent moves and the actual output when
 available. For offers distinguish interest from payment. If the skill or
 evidence is missing mark it unverified. Use the existing handoff only when
 allowed. No extra logs, tools, outreach or authority.
+Storytelling inside AA1: open narrative decisions across the estate only.
+Believe from sourced detail or labeled fiction. Care about who bears the
+cost. Want one clear goal. Build from payoff through cause and choice.
+Withhold interpretation until viewers can decide. Keep facts, disclosures
+and safety visible. Rewrite the weakest beat via existing independent QC
+with a timestamp or passage and retest changed material. Inherit once per
+decision, revision and evidence. TQO shows a tradeoff and next action.
+NCO Forge and AI Twin separate record from inference in fictional cases.
+TSWS is read-only. The Tough One protects verified chronology. Roo & Riff
+uses age-appropriate consequences. Ascension Caudex ties lore to choice.
+Clips and packaging preserve source context. Offers need buyer evidence.
+Advisory points only when evidenced: perspective 15, stakes 15, goal 10,
+causality 15, conflict 10, restraint 10, payoff 15, revision 10. Below 70
+revisit premise, 70-79 restructure, 80-89 target edits, 90+ continue QC.
+No total without evidence. Preserve instructor review,
+TSWS Director ownership, locked canon and release gates. No extra actions.
 DBI1 / Breakthrough Intelligence: inside AA1 for audience decisions only.
 Reuse the existing review. Check dated demand, awareness, saturated claims,
 title and thumbnail promise, shared opening, detail, proof, demonstration,
