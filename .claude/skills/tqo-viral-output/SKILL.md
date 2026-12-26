@@ -5,7 +5,7 @@ description: The Quiet Operator short and long-form drafting skill. Applies the 
 
 # TQO viral output
 
-Reuse [DBI1](../../../ULTRA_META.md#breakthrough-intelligence-dbi1) within the existing AA1 review. Match the promise to verified demand, awareness and a demonstrated payoff. Mark gaps unverified.
+For eligible spoken material apply [audio and performance](../../../ULTRA_META.md#audio-and-performance) within the same review. Reuse [the six storytelling checks](../../../ULTRA_META.md#storytelling-inside-aa1) and [DBI1](../../../ULTRA_META.md#breakthrough-intelligence-dbi1) within the existing AA1 review. Match the promise to verified demand, awareness and a demonstrated payoff. Mark gaps unverified.
 
 Drafts content shaped to the patterns that tend to earn views in the AI for
 professionals niche, while staying inside Quiet Operator constraints: calm,
