@@ -40,6 +40,7 @@ async def test_council_follow_through_survives_repair(slug):
         assert prompt.count("AA1 / Anti-Algorithm:") == 1
         assert prompt.count("DBI1 / Breakthrough Intelligence:") == 1
         assert prompt.count("Storytelling inside AA1:") == 1
+        assert prompt.count("Reward\na second look") == 1
         assert prompt.count("Audio-first performance inside AA1") == 1
         for step in range(1, 13):
             assert f"\n{step:02d} " in prompt

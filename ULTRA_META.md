@@ -21,6 +21,8 @@ For open narrative work across the estate, apply these questions once within the
 3. Want. Give that person one testable goal or decision.
 4. Build. Decide the payoff first. Trace obstacle, choice and consequence back to the setup. Remove beats that change nothing.
 5. Withhold. Show clues before interpretation. Preserve evidence, safety, qualifications and disclosures. Let the audience decide before revealing an answer.
+During Build, draft the title and thumbnail promise before production where applicable. Check it against the first editable beat. Pair each open question with its answer and a source time or passage. Preserve clues that reward a second look without hiding facts needed on first viewing. Shift framing, sound or layout only when evidence, stakes or the decision changes. Use the same test for slides, extracts and pages. Leave intentional ambiguity and protected pauses intact. For locked TSWS work, observations go to the Director only. Mark missing proof unverified in existing findings.
+
 6. Rewrite. In existing independent QC, cite the weakest beat with a timestamp or paragraph. Propose one correction, compare the changed artifact with the same observation and retain unresolved holds. Never self-certify.
 
 Apply by purpose across all brands and formats.

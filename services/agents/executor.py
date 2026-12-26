@@ -55,6 +55,10 @@ allowed. No extra logs, tools, outreach or authority.
 Storytelling inside AA1: open narrative decisions across the estate only.
 Believe from sourced detail or labeled fiction. Care about who bears the
 cost. Want one clear goal. Build from payoff through cause and choice.
+For open work, plan applicable packaging before production. Match the first
+editable beat to the promise. Pair each question with timestamped proof or
+a passage. Change presentation only when evidence or stakes change. Reward
+a second look with a clue. Preserve intentional ambiguity and silence.
 Withhold interpretation until viewers can decide. Keep facts, disclosures
 and safety visible. Rewrite the weakest beat via existing independent QC
 with a timestamp or passage and retest changed material. Inherit once per
