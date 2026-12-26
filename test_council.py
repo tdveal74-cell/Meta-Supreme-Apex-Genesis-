@@ -39,6 +39,11 @@ async def test_council_follow_through_survives_repair(slug):
         assert prompt.count("DEVON Ultra Meta v1") == 1
         assert prompt.count("AA1 / Anti-Algorithm:") == 1
         assert prompt.count("DBI1 / Breakthrough Intelligence:") == 1
+        assert prompt.count("Storytelling inside AA1:") == 1
+        assert prompt.count("Reward\na second look") == 1
+        assert prompt.count("Audio-first performance inside AA1") == 1
+        for step in range(1, 13):
+            assert f"\n{step:02d} " in prompt
         assert "open creative choices only" in prompt
         assert "Skip facts, fixed formats" in prompt
         assert prompt.count("RSI / devon-rsi:") == 1
@@ -257,6 +262,10 @@ async def test_shared_protocol_across_full_deliberation():
         assert request.system.count("DEVON Ultra Meta v1") == 1
         assert request.system.count("AA1 / Anti-Algorithm:") == 1
         assert request.system.count("DBI1 / Breakthrough Intelligence:") == 1
+        assert request.system.count("Storytelling inside AA1:") == 1
+        assert request.system.count("Audio-first performance inside AA1") == 1
+        for step in range(1, 13):
+            assert f"\n{step:02d} " in request.system
         assert "open creative choices only" in request.system
         assert "Skip facts, fixed formats" in request.system
         assert request.system.count("RSI / devon-rsi:") == 1
