@@ -38,6 +38,36 @@ def latest():
     return {r["workflow"]: r for r in map(json.loads, result.splitlines())}
 
 
+def mandate(row, event):
+    """Validate the owner and scope before a terminal review can earn a receipt."""
+    route = bindings.RULES.get(row["workflow"])
+    if not route or row["published"] != event["published"] or row["workflow"] != event["workflow"]:
+        raise ValueError("EMV2 unbound version")
+    units, task = route
+    entries = json.loads(row["reviews"])
+    if (
+        not units
+        or len(set(units)) != len(units)
+        or [entry["unit"] for entry in entries] != units
+        or any(entry.get("execute") is not False for entry in entries)
+        or row["task"] != task
+        or row["disposition"] != ("director_hold" if "tsws" in units else "draft")
+        or ("tsws" in units and units != ["tsws"])
+        or event["mode"] == "manual"
+        or event["status"] not in ("success", "error", "crashed", "canceled")
+    ):
+        raise ValueError("EMV2 ownership, authority or event hold")
+    return {
+        "policy": "DEVON Executive Mandate V2",
+        "priority": ["cleared_revenue", "flagship_quality", "repeatable_delivery"],
+        "payment": "unverified",
+        "release": False,
+        "spend": False,
+        "contact": False,
+        "result": event["status"],
+    }
+
+
 def evaluate(row, event):
     import hashlib
 
@@ -55,6 +85,7 @@ def evaluate(row, event):
         )
     if not jobs:
         raise ValueError("empty reviews")
+    decision = mandate(row, event)
     response = link.request(jobs)
     if response["release"] is not False:
         raise ValueError("unsafe result")
@@ -70,6 +101,12 @@ def evaluate(row, event):
             or plan["guard"] != expected["guard"]
         ):
             raise ValueError("review drift")
+    # Preserve readback of immutable pre-V2 receipts without issuing a legacy one.
+    if str(event["id"]) == str(row["last_run"]):
+        legacy = hashlib.sha256(json.dumps(response, sort_keys=True).encode()).hexdigest()
+        if row.get("receipt") == legacy:
+            return legacy
+    response = dict(response, mandate=decision)
     return hashlib.sha256(json.dumps(response, sort_keys=True).encode()).hexdigest()
 
 
