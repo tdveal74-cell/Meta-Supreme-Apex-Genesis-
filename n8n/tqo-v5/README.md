@@ -426,3 +426,26 @@ and how to prove the wiring. Five harnesses drive the real node bodies: two
 for the b-roll lane, one for each thumbnail lane, and one across all three,
 and CI runs each. They prove the nodes keep today's output and read answers in
 the documented shape. They prove nothing about Jev's judgment.
+
+## DBI1 candidate
+
+Keep the exports and mirrors as historical evidence. From this directory, test with
+`node --test breakthrough.test.mjs`. Generate each candidate offline from a fresh
+reviewed node body with `node breakthrough.mjs script < build_script_prompt.js`
+or `node breakthrough.mjs qc < build_qc_prompt.js`. Compare the result with the
+current node before any authorized update. Stop on drift. Supply only reviewed
+public audience evidence as the optional row.audienceEvidence string. Without
+it, demand stays unverified. No additional provider call or output field.
+
+Run `python scripts/breakthrough.py < review.json` at the repo root for an
+advisory score. Use one object keyed by the ten names in LIMITS. Each value
+has integer points, a dated evidence reference and a boolean verified flag.
+The owner verifies the source separately. An incomplete example follows.
+
+```json
+{"demand":{"points":12,"evidence":"example only","verified":false}}
+```
+
+Publication is separate. Preserve the previous node bodies for rollback.
+After an authorized publish, compare both active bodies with the candidates
+and verify the active and draft version IDs match before claiming rollout.

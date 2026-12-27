@@ -1,0 +1,849 @@
+{
+ "build-and-deploy-internal-apps": {
+  "title": "Build and deploy internal apps",
+  "group": "Apps and games",
+  "desk": "Prototype",
+  "check": "Test the primary action and a failed input in a sandbox.",
+  "mode": "draft"
+ },
+ "build-an-ai-tour-guide": {
+  "title": "Build an AI tour guide",
+  "group": "Apps and games",
+  "desk": "Prototype",
+  "check": "Test the primary action and a failed input in a sandbox.",
+  "mode": "draft"
+ },
+ "frontend-designs": {
+  "title": "Build responsive front-end designs",
+  "group": "Apps and games",
+  "desk": "Prototype",
+  "check": "Test the primary action and a failed input in a sandbox.",
+  "mode": "draft"
+ },
+ "user-stories-to-ui-mocks": {
+  "title": "Turn user stories into UI mocks",
+  "group": "Apps and games",
+  "desk": "Prototype",
+  "check": "Test the primary action and a failed input in a sandbox.",
+  "mode": "draft"
+ },
+ "deploy-app-or-website": {
+  "title": "Deploy an app or website",
+  "group": "Apps and games",
+  "desk": "Prototype",
+  "check": "Test the primary action and a failed input in a sandbox.",
+  "mode": "draft"
+ },
+ "figma-designs-to-code": {
+  "title": "Turn Figma designs into code",
+  "group": "Apps and games",
+  "desk": "Prototype",
+  "check": "Test the primary action and a failed input in a sandbox.",
+  "mode": "draft"
+ },
+ "browser-games": {
+  "title": "Create browser-based games",
+  "group": "Apps and games",
+  "desk": "Prototype",
+  "check": "Test the primary action and a failed input in a sandbox.",
+  "mode": "draft"
+ },
+ "chatgpt-apps": {
+  "title": "Bring your app to ChatGPT",
+  "group": "Apps and games",
+  "desk": "Prototype",
+  "check": "Test the primary action and a failed input in a sandbox.",
+  "mode": "draft"
+ },
+ "build-student-website": {
+  "title": "Build a student website",
+  "group": "Apps and games",
+  "desk": "Prototype",
+  "check": "Test the primary action and a failed input in a sandbox.",
+  "mode": "draft"
+ },
+ "build-workshop-practice-site": {
+  "title": "Build a hackathon site",
+  "group": "Apps and games",
+  "desk": "Prototype",
+  "check": "Test the primary action and a failed input in a sandbox.",
+  "mode": "draft"
+ },
+ "project-teammate": {
+  "title": "Set up a project teammate",
+  "group": "Agent workflows",
+  "desk": "DEVON",
+  "check": "Compare the owner and active run against the task ID. Refuse duplicate work.",
+  "mode": "draft"
+ },
+ "follow-goals": {
+  "title": "Follow a goal",
+  "group": "Agent workflows",
+  "desk": "DEVON",
+  "check": "Compare the owner and active run against the task ID. Refuse duplicate work.",
+  "mode": "draft"
+ },
+ "slack-coding-tasks": {
+  "title": "Kick off coding tasks from Slack",
+  "group": "Agent workflows",
+  "desk": "DEVON",
+  "check": "Compare the owner and active run against the task ID. Refuse duplicate work.",
+  "mode": "draft"
+ },
+ "ai-app-evals": {
+  "title": "Add evals to your AI application",
+  "group": "Agent workflows",
+  "desk": "DEVON",
+  "check": "Compare the owner and active run against the task ID. Refuse duplicate work.",
+  "mode": "draft"
+ },
+ "audit-workflow": {
+  "title": "Audit a workflow",
+  "group": "Agent workflows",
+  "desk": "DEVON",
+  "check": "Compare the owner and active run against the task ID. Refuse duplicate work.",
+  "mode": "draft"
+ },
+ "reusable-codex-skills": {
+  "title": "Save workflows as skills",
+  "group": "Agent workflows",
+  "desk": "DEVON",
+  "check": "Compare the owner and active run against the task ID. Refuse duplicate work.",
+  "mode": "draft"
+ },
+ "verified-operations-workflows": {
+  "title": "Run verified operations",
+  "group": "Agent workflows",
+  "desk": "DEVON",
+  "check": "Compare the owner and active run against the task ID. Refuse duplicate work.",
+  "mode": "draft"
+ },
+ "agent-friendly-clis": {
+  "title": "Create a CLI Codex can use",
+  "group": "Agent workflows",
+  "desk": "DEVON",
+  "check": "Compare the owner and active run against the task ID. Refuse duplicate work.",
+  "mode": "draft"
+ },
+ "macos-sidebar-detail-inspector": {
+  "title": "Build a Mac app shell",
+  "group": "Mobile and desktop",
+  "desk": "Product",
+  "check": "Check the target device, permissions and one offline path.",
+  "mode": "draft"
+ },
+ "react-native-expo-apps": {
+  "title": "Build React Native apps with Expo",
+  "group": "Mobile and desktop",
+  "desk": "Product",
+  "check": "Check the target device, permissions and one offline path.",
+  "mode": "draft"
+ },
+ "native-ios-apps": {
+  "title": "Build for iOS",
+  "group": "Mobile and desktop",
+  "desk": "Product",
+  "check": "Check the target device, permissions and one offline path.",
+  "mode": "draft"
+ },
+ "ios-simulator-bug-debugging": {
+  "title": "Debug in iOS simulator",
+  "group": "Mobile and desktop",
+  "desk": "Product",
+  "check": "Check the target device, permissions and one offline path.",
+  "mode": "draft"
+ },
+ "ios-liquid-glass": {
+  "title": "Adopt liquid glass",
+  "group": "Mobile and desktop",
+  "desk": "Product",
+  "check": "Check the target device, permissions and one offline path.",
+  "mode": "draft"
+ },
+ "native-macos-apps": {
+  "title": "Build for macOS",
+  "group": "Mobile and desktop",
+  "desk": "Product",
+  "check": "Check the target device, permissions and one offline path.",
+  "mode": "draft"
+ },
+ "ios-app-intents": {
+  "title": "Add iOS app intents",
+  "group": "Mobile and desktop",
+  "desk": "Product",
+  "check": "Check the target device, permissions and one offline path.",
+  "mode": "draft"
+ },
+ "macos-telemetry-logs": {
+  "title": "Add Mac telemetry",
+  "group": "Mobile and desktop",
+  "desk": "Product",
+  "check": "Check the target device, permissions and one offline path.",
+  "mode": "draft"
+ },
+ "ios-swiftui-view-refactor": {
+  "title": "Refactor SwiftUI screens",
+  "group": "Mobile and desktop",
+  "desk": "Product",
+  "check": "Check the target device, permissions and one offline path.",
+  "mode": "draft"
+ },
+ "make-a-custom-flyer": {
+  "title": "Make a custom flyer",
+  "group": "Product and launch",
+  "desk": "Studio",
+  "check": "Check audience, approved claims, rights and release owner before handoff.",
+  "mode": "draft"
+ },
+ "generate-slide-decks": {
+  "title": "Create or revise a slide deck",
+  "group": "Product and launch",
+  "desk": "Studio",
+  "check": "Check audience, approved claims, rights and release owner before handoff.",
+  "mode": "draft"
+ },
+ "draft-prds-from-sources": {
+  "title": "Draft PRDs from internal context",
+  "group": "Product and launch",
+  "desk": "Studio",
+  "check": "Check audience, approved claims, rights and release owner before handoff.",
+  "mode": "draft"
+ },
+ "feedback-synthesis": {
+  "title": "Analyze product feedback across tools",
+  "group": "Product and launch",
+  "desk": "Studio",
+  "check": "Check audience, approved claims, rights and release owner before handoff.",
+  "mode": "draft"
+ },
+ "idea-to-proof-of-concept": {
+  "title": "Get from idea to proof of concept",
+  "group": "Product and launch",
+  "desk": "Studio",
+  "check": "Check audience, approved claims, rights and release owner before handoff.",
+  "mode": "draft"
+ },
+ "launch-campaign-kit": {
+  "title": "Build a launch campaign kit",
+  "group": "Product and launch",
+  "desk": "Studio",
+  "check": "Check audience, approved claims, rights and release owner before handoff.",
+  "mode": "draft"
+ },
+ "collect-and-schedule-team-requests": {
+  "title": "Manage creative requests from brief to delivery",
+  "group": "Product and launch",
+  "desk": "Studio",
+  "check": "Check audience, approved claims, rights and release owner before handoff.",
+  "mode": "draft"
+ },
+ "compare-campaign-performance": {
+  "title": "See which campaigns bring in leads",
+  "group": "Product and launch",
+  "desk": "Studio",
+  "check": "Check audience, approved claims, rights and release owner before handoff.",
+  "mode": "draft"
+ },
+ "datasets-and-reports": {
+  "title": "Analyze datasets and ship reports",
+  "group": "Data and dashboards",
+  "desk": "Operations",
+  "check": "Reconcile totals to dated source records and flag missing IDs.",
+  "mode": "draft"
+ },
+ "analyze-data-export": {
+  "title": "Build a dashboard that stays up to date",
+  "group": "Data and dashboards",
+  "desk": "Operations",
+  "check": "Reconcile totals to dated source records and flag missing IDs.",
+  "mode": "draft"
+ },
+ "clean-messy-data": {
+  "title": "Clean and prepare messy data",
+  "group": "Data and dashboards",
+  "desk": "Operations",
+  "check": "Reconcile totals to dated source records and flag missing IDs.",
+  "mode": "draft"
+ },
+ "consolidate-spreadsheets": {
+  "title": "Consolidate spreadsheets",
+  "group": "Data and dashboards",
+  "desk": "Operations",
+  "check": "Reconcile totals to dated source records and flag missing IDs.",
+  "mode": "draft"
+ },
+ "dashboard-builder-monitor": {
+  "title": "Plan a dashboard and monitoring workflow",
+  "group": "Data and dashboards",
+  "desk": "Operations",
+  "check": "Reconcile totals to dated source records and flag missing IDs.",
+  "mode": "draft"
+ },
+ "analytics-request-agent": {
+  "title": "Scope an analytics request",
+  "group": "Data and dashboards",
+  "desk": "Operations",
+  "check": "Reconcile totals to dated source records and flag missing IDs.",
+  "mode": "draft"
+ },
+ "kpi-root-cause-analysis": {
+  "title": "Analyze KPI root causes",
+  "group": "Data and dashboards",
+  "desk": "Operations",
+  "check": "Reconcile totals to dated source records and flag missing IDs.",
+  "mode": "draft"
+ },
+ "business-impact-readout": {
+  "title": "Measure business impact",
+  "group": "Data and dashboards",
+  "desk": "Operations",
+  "check": "Reconcile totals to dated source records and flag missing IDs.",
+  "mode": "draft"
+ },
+ "codebase-onboarding": {
+  "title": "Understand large codebases",
+  "group": "Codebase changes",
+  "desk": "Engineering",
+  "check": "Record base SHA, inspect the diff and test rollback.",
+  "mode": "draft"
+ },
+ "api-integration-migrations": {
+  "title": "Upgrade your API integration",
+  "group": "Codebase changes",
+  "desk": "Engineering",
+  "check": "Record base SHA, inspect the diff and test rollback.",
+  "mode": "draft"
+ },
+ "update-documentation": {
+  "title": "Keep documentation up-to-date",
+  "group": "Codebase changes",
+  "desk": "Engineering",
+  "check": "Record base SHA, inspect the diff and test rollback.",
+  "mode": "draft"
+ },
+ "issue-to-tested-pr": {
+  "title": "Turn an issue into a tested pull request",
+  "group": "Codebase changes",
+  "desk": "Engineering",
+  "check": "Record base SHA, inspect the diff and test rollback.",
+  "mode": "draft"
+ },
+ "refactor-your-codebase": {
+  "title": "Refactor your codebase",
+  "group": "Codebase changes",
+  "desk": "Engineering",
+  "check": "Record base SHA, inspect the diff and test rollback.",
+  "mode": "draft"
+ },
+ "code-migrations": {
+  "title": "Run code migrations",
+  "group": "Codebase changes",
+  "desk": "Engineering",
+  "check": "Record base SHA, inspect the diff and test rollback.",
+  "mode": "draft"
+ },
+ "migrate-a-validation-module": {
+  "title": "Migrate a validation module",
+  "group": "Codebase changes",
+  "desk": "Engineering",
+  "check": "Record base SHA, inspect the diff and test rollback.",
+  "mode": "draft"
+ },
+ "automation-bug-triage": {
+  "title": "Automate bug triage",
+  "group": "Testing and review",
+  "desk": "QC",
+  "check": "Reproduce a failure and run a negative control against the same input.",
+  "mode": "draft"
+ },
+ "review-code-changes-in-codex-desktop": {
+  "title": "Review code changes in Codex Desktop",
+  "group": "Testing and review",
+  "desk": "QC",
+  "check": "Reproduce a failure and run a negative control against the same input.",
+  "mode": "draft"
+ },
+ "github-code-reviews": {
+  "title": "Review GitHub pull requests",
+  "group": "Testing and review",
+  "desk": "QC",
+  "check": "Reproduce a failure and run a negative control against the same input.",
+  "mode": "draft"
+ },
+ "qa-your-app-with-computer-use": {
+  "title": "QA your app with Computer Use",
+  "group": "Testing and review",
+  "desk": "QC",
+  "check": "Reproduce a failure and run a negative control against the same input.",
+  "mode": "draft"
+ },
+ "create-custom-review-workflows-with-github-actions": {
+  "title": "Create custom review workflows with GitHub Actions",
+  "group": "Testing and review",
+  "desk": "QC",
+  "check": "Reproduce a failure and run a negative control against the same input.",
+  "mode": "draft"
+ },
+ "manage-your-inbox": {
+  "title": "Get your email to inbox zero",
+  "group": "Everyday automation",
+  "desk": "Operations",
+  "check": "Compare pending and completed actions. Leave all outbound actions in draft.",
+  "mode": "draft"
+ },
+ "use-your-computer-with-codex": {
+  "title": "Use your computer with ChatGPT",
+  "group": "Everyday automation",
+  "desk": "Operations",
+  "check": "Compare pending and completed actions. Leave all outbound actions in draft.",
+  "mode": "draft"
+ },
+ "daily-work-brief": {
+  "title": "Set up a work chief of staff",
+  "group": "Everyday automation",
+  "desk": "Operations",
+  "check": "Compare pending and completed actions. Leave all outbound actions in draft.",
+  "mode": "draft"
+ },
+ "zoom-meeting-follow-ups": {
+  "title": "Turn meetings into follow-ups",
+  "group": "Everyday automation",
+  "desk": "Operations",
+  "check": "Compare pending and completed actions. Leave all outbound actions in draft.",
+  "mode": "draft"
+ },
+ "slack-action-triage": {
+  "title": "Prioritize Slack action items",
+  "group": "Everyday automation",
+  "desk": "Operations",
+  "check": "Compare pending and completed actions. Leave all outbound actions in draft.",
+  "mode": "draft"
+ },
+ "complete-tasks-from-messages": {
+  "title": "Complete tasks from messages",
+  "group": "Everyday automation",
+  "desk": "Operations",
+  "check": "Compare pending and completed actions. Leave all outbound actions in draft.",
+  "mode": "draft"
+ },
+ "weekly-work-summary": {
+  "title": "Write a weekly work summary",
+  "group": "Everyday automation",
+  "desk": "Operations",
+  "check": "Compare pending and completed actions. Leave all outbound actions in draft.",
+  "mode": "draft"
+ },
+ "monthly-business-review-narrative": {
+  "title": "Prepare a business review",
+  "group": "Projects and events",
+  "desk": "Operations",
+  "check": "Assign one owner per deliverable and surface schedule conflicts.",
+  "mode": "draft"
+ },
+ "meeting-prep-briefs": {
+  "title": "Prepare meeting briefs",
+  "group": "Projects and events",
+  "desk": "Operations",
+  "check": "Assign one owner per deliverable and surface schedule conflicts.",
+  "mode": "draft"
+ },
+ "new-hire-onboarding": {
+  "title": "Coordinate new-hire onboarding",
+  "group": "Projects and events",
+  "desk": "Operations",
+  "check": "Assign one owner per deliverable and surface schedule conflicts.",
+  "mode": "draft"
+ },
+ "strategic-initiative-health-update": {
+  "title": "Prepare an initiative health update",
+  "group": "Projects and events",
+  "desk": "Operations",
+  "check": "Assign one owner per deliverable and surface schedule conflicts.",
+  "mode": "draft"
+ },
+ "initiative-off-track-brief": {
+  "title": "Write an initiative off-track brief",
+  "group": "Projects and events",
+  "desk": "Operations",
+  "check": "Assign one owner per deliverable and surface schedule conflicts.",
+  "mode": "draft"
+ },
+ "run-student-club-project": {
+  "title": "Run a student club project",
+  "group": "Projects and events",
+  "desk": "Operations",
+  "check": "Assign one owner per deliverable and surface schedule conflicts.",
+  "mode": "draft"
+ },
+ "event-launch-playbooks": {
+  "title": "Run event playbooks",
+  "group": "Projects and events",
+  "desk": "Operations",
+  "check": "Assign one owner per deliverable and surface schedule conflicts.",
+  "mode": "draft"
+ },
+ "plan-budget-and-schedule": {
+  "title": "Plan a budget and schedule",
+  "group": "Projects and events",
+  "desk": "Operations",
+  "check": "Assign one owner per deliverable and surface schedule conflicts.",
+  "mode": "draft"
+ },
+ "prepare-committee-packet": {
+  "title": "Prepare a committee packet",
+  "group": "Projects and events",
+  "desk": "Operations",
+  "check": "Assign one owner per deliverable and surface schedule conflicts.",
+  "mode": "draft"
+ },
+ "scenario-tradeoff-model": {
+  "title": "Model strategic scenarios and tradeoffs",
+  "group": "Sales and strategy",
+  "desk": "Revenue",
+  "check": "Verify the buyer, evidence of need and next decision. Hold outreach.",
+  "mode": "draft"
+ },
+ "prioritize-accounts": {
+  "title": "Prioritize accounts",
+  "group": "Sales and strategy",
+  "desk": "Revenue",
+  "check": "Verify the buyer, evidence of need and next decision. Hold outreach.",
+  "mode": "draft"
+ },
+ "strategic-account-plan": {
+  "title": "Refresh a strategic account plan",
+  "group": "Sales and strategy",
+  "desk": "Revenue",
+  "check": "Verify the buyer, evidence of need and next decision. Hold outreach.",
+  "mode": "draft"
+ },
+ "stalled-deal-diagnosis": {
+  "title": "Diagnose a stalled deal",
+  "group": "Sales and strategy",
+  "desk": "Revenue",
+  "check": "Verify the buyer, evidence of need and next decision. Hold outreach.",
+  "mode": "draft"
+ },
+ "cash-flow-forecast": {
+  "title": "Forecast cash flow",
+  "group": "Finance and planning",
+  "desk": "Finance",
+  "check": "Check currency, period, formulas and variances against source records.",
+  "mode": "draft"
+ },
+ "dcf-model": {
+  "title": "Model a DCF valuation",
+  "group": "Finance and planning",
+  "desk": "Finance",
+  "check": "Check currency, period, formulas and variances against source records.",
+  "mode": "draft"
+ },
+ "track-bills-subscriptions-and-spending": {
+  "title": "Track bills, subscriptions, and spending",
+  "group": "Finance and planning",
+  "desk": "Finance",
+  "check": "Check currency, period, formulas and variances against source records.",
+  "mode": "draft"
+ },
+ "budget-vs-actuals-review": {
+  "title": "Review budget vs. actuals",
+  "group": "Finance and planning",
+  "desk": "Finance",
+  "check": "Check currency, period, formulas and variances against source records.",
+  "mode": "draft"
+ },
+ "cfo-board-reporting-pack": {
+  "title": "Prepare a leadership reporting pack",
+  "group": "Finance and planning",
+  "desk": "Finance",
+  "check": "Check currency, period, formulas and variances against source records.",
+  "mode": "draft"
+ },
+ "forecast-risk-review": {
+  "title": "Review forecast risk",
+  "group": "Finance and planning",
+  "desk": "Finance",
+  "check": "Check currency, period, formulas and variances against source records.",
+  "mode": "draft"
+ },
+ "finance-model-cleanup": {
+  "title": "Clean and review a financial model",
+  "group": "Finance and planning",
+  "desk": "Finance",
+  "check": "Check currency, period, formulas and variances against source records.",
+  "mode": "draft"
+ },
+ "variance-driver-bridge": {
+  "title": "Build a variance driver bridge",
+  "group": "Finance and planning",
+  "desk": "Finance",
+  "check": "Check currency, period, formulas and variances against source records.",
+  "mode": "draft"
+ },
+ "refresh-forecast-and-plan": {
+  "title": "Refresh a forecast and plan",
+  "group": "Finance and planning",
+  "desk": "Finance",
+  "check": "Check currency, period, formulas and variances against source records.",
+  "mode": "draft"
+ },
+ "fill-out-an-expense-report": {
+  "title": "Fill out an expense report",
+  "group": "Finance and planning",
+  "desk": "Finance",
+  "check": "Check currency, period, formulas and variances against source records.",
+  "mode": "draft"
+ },
+ "learn-a-new-concept": {
+  "title": "Learn a new concept",
+  "group": "Study and personal",
+  "desk": "Private",
+  "check": "Keep private inputs local and check dates against original records.",
+  "mode": "draft"
+ },
+ "track-job-applications": {
+  "title": "Track job applications",
+  "group": "Study and personal",
+  "desk": "Private",
+  "check": "Keep private inputs local and check dates against original records.",
+  "mode": "draft"
+ },
+ "organize-semester-workspace": {
+  "title": "Organize a semester workspace",
+  "group": "Study and personal",
+  "desk": "Private",
+  "check": "Keep private inputs local and check dates against original records.",
+  "mode": "draft"
+ },
+ "build-personal-onboarding-plan": {
+  "title": "Build an onboarding portal",
+  "group": "Study and personal",
+  "desk": "Private",
+  "check": "Keep private inputs local and check dates against original records.",
+  "mode": "draft"
+ },
+ "build-exam-study-system": {
+  "title": "Build an exam study system",
+  "group": "Study and personal",
+  "desk": "Private",
+  "check": "Keep private inputs local and check dates against original records.",
+  "mode": "draft"
+ },
+ "build-interactive-lesson-resource": {
+  "title": "Build an interactive lesson resource",
+  "group": "Teaching and courses",
+  "desk": "Learning",
+  "check": "Match each objective to an exercise and an answer supported by the source.",
+  "mode": "draft"
+ },
+ "refresh-course-materials": {
+  "title": "Refresh course materials",
+  "group": "Teaching and courses",
+  "desk": "Learning",
+  "check": "Match each objective to an exercise and an answer supported by the source.",
+  "mode": "draft"
+ },
+ "create-lesson-deck": {
+  "title": "Create a lesson deck",
+  "group": "Teaching and courses",
+  "desk": "Learning",
+  "check": "Match each objective to an exercise and an answer supported by the source.",
+  "mode": "draft"
+ },
+ "build-unit-plan-from-sources": {
+  "title": "Build a unit plan from source files",
+  "group": "Teaching and courses",
+  "desk": "Learning",
+  "check": "Match each objective to an exercise and an answer supported by the source.",
+  "mode": "draft"
+ },
+ "create-classroom-materials-pack": {
+  "title": "Create a classroom materials pack",
+  "group": "Teaching and courses",
+  "desk": "Learning",
+  "check": "Match each objective to an exercise and an answer supported by the source.",
+  "mode": "draft"
+ },
+ "organize-lesson-unit-folder": {
+  "title": "Organize a lesson or unit folder",
+  "group": "Teaching and courses",
+  "desk": "Learning",
+  "check": "Match each objective to an exercise and an answer supported by the source.",
+  "mode": "draft"
+ },
+ "calibrate-assessments": {
+  "title": "Calibrate assessments",
+  "group": "Teaching and courses",
+  "desk": "Learning",
+  "check": "Match each objective to an exercise and an answer supported by the source.",
+  "mode": "draft"
+ },
+ "track-course-engagement": {
+  "title": "Track course engagement",
+  "group": "Teaching and courses",
+  "desk": "Learning",
+  "check": "Match each objective to an exercise and an answer supported by the source.",
+  "mode": "draft"
+ },
+ "audit-course-section-consistency": {
+  "title": "Audit course section consistency",
+  "group": "Teaching and courses",
+  "desk": "Learning",
+  "check": "Match each objective to an exercise and an answer supported by the source.",
+  "mode": "draft"
+ },
+ "revise-lesson-package": {
+  "title": "Revise a lesson package",
+  "group": "Teaching and courses",
+  "desk": "Learning",
+  "check": "Match each objective to an exercise and an answer supported by the source.",
+  "mode": "draft"
+ },
+ "discover-protein-folding-architectures": {
+  "title": "Discover protein folding models",
+  "group": "Research and evidence",
+  "desk": "Research",
+  "check": "Trace each claim to primary evidence and mark uncertainty.",
+  "mode": "reference"
+ },
+ "target-prioritization": {
+  "title": "Prioritize drug targets",
+  "group": "Research and evidence",
+  "desk": "Research",
+  "check": "Trace each claim to primary evidence and mark uncertainty.",
+  "mode": "reference"
+ },
+ "scrna-seq-post-count-qc": {
+  "title": "Annotate scRNA-seq data",
+  "group": "Research and evidence",
+  "desk": "Research",
+  "check": "Trace each claim to primary evidence and mark uncertainty.",
+  "mode": "reference"
+ },
+ "bulk-rna-seq-fastq-qc": {
+  "title": "Validate bulk RNA-seq inputs",
+  "group": "Research and evidence",
+  "desk": "Research",
+  "check": "Trace each claim to primary evidence and mark uncertainty.",
+  "mode": "reference"
+ },
+ "research-to-decision-memo": {
+  "title": "Turn research into a decision memo",
+  "group": "Research and evidence",
+  "desk": "Research",
+  "check": "Trace each claim to primary evidence and mark uncertainty.",
+  "mode": "draft"
+ },
+ "iterate-on-difficult-problems": {
+  "title": "Iterate on difficult problems",
+  "group": "Research and evidence",
+  "desk": "Research",
+  "check": "Trace each claim to primary evidence and mark uncertainty.",
+  "mode": "draft"
+ },
+ "synthesize-research-evidence": {
+  "title": "Synthesize research evidence",
+  "group": "Research and evidence",
+  "desk": "Research",
+  "check": "Trace each claim to primary evidence and mark uncertainty.",
+  "mode": "draft"
+ },
+ "find-vulnerabilities-in-your-code": {
+  "title": "Run your first security scan",
+  "group": "Security reviews",
+  "desk": "Security",
+  "check": "Reference only. No scans or access changes.",
+  "mode": "reference"
+ },
+ "getting-started-with-daybreak-blue": {
+  "title": "Getting Started with Daybreak Blue",
+  "group": "Security reviews",
+  "desk": "Security",
+  "check": "Reference only. No scans or access changes.",
+  "mode": "reference"
+ },
+ "fix-a-finding-from-your-security-scan": {
+  "title": "Fix a finding from your security scan",
+  "group": "Security reviews",
+  "desk": "Security",
+  "check": "Reference only. No scans or access changes.",
+  "mode": "reference"
+ },
+ "set-up-security-context": {
+  "title": "Set up security context",
+  "group": "Security reviews",
+  "desk": "Security",
+  "check": "Reference only. No scans or access changes.",
+  "mode": "reference"
+ },
+ "automate-security-reviews-in-github-cloud": {
+  "title": "Automate security reviews in GitHub Cloud",
+  "group": "Security reviews",
+  "desk": "Security",
+  "check": "Reference only. No scans or access changes.",
+  "mode": "reference"
+ },
+ "deep-security-scan": {
+  "title": "Run a deep security scan",
+  "group": "Security reviews",
+  "desk": "Security",
+  "check": "Reference only. No scans or access changes.",
+  "mode": "reference"
+ },
+ "scan-code-changes-for-security": {
+  "title": "Scan code changes for security",
+  "group": "Security reviews",
+  "desk": "Security",
+  "check": "Reference only. No scans or access changes.",
+  "mode": "reference"
+ },
+ "remediate-vulnerability-backlog": {
+  "title": "Remediate a vulnerability backlog",
+  "group": "Security reviews",
+  "desk": "Security",
+  "check": "Reference only. No scans or access changes.",
+  "mode": "reference"
+ },
+ "scan-multiple-repositories": {
+  "title": "Scan multiple repositories",
+  "group": "Security reviews",
+  "desk": "Security",
+  "check": "Reference only. No scans or access changes.",
+  "mode": "reference"
+ },
+ "automate-security-scans-in-ci": {
+  "title": "Automate security scans in CI",
+  "group": "Security reviews",
+  "desk": "Security",
+  "check": "Reference only. No scans or access changes.",
+  "mode": "reference"
+ },
+ "run-security-reviews-from-the-cli": {
+  "title": "Run security reviews from the CLI",
+  "group": "Security reviews",
+  "desk": "Security",
+  "check": "Reference only. No scans or access changes.",
+  "mode": "reference"
+ },
+ "manage-supply-chain-risk-in-cicd": {
+  "title": "Manage supply chain risk in the CI/CD",
+  "group": "Risk and recovery",
+  "desk": "Reliability",
+  "check": "Check affected versions, recovery point and proof of restoration.",
+  "mode": "reference"
+ },
+ "dependency-incident-audits": {
+  "title": "Audit dependency incidents",
+  "group": "Risk and recovery",
+  "desk": "Reliability",
+  "check": "Check affected versions, recovery point and proof of restoration.",
+  "mode": "reference"
+ },
+ "incident-to-tested-fix": {
+  "title": "Investigate an incident and test a fix",
+  "group": "Risk and recovery",
+  "desk": "Reliability",
+  "check": "Check affected versions, recovery point and proof of restoration.",
+  "mode": "draft"
+ }
+}

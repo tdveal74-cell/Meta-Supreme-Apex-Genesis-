@@ -5,6 +5,8 @@ description: Write, run and judge a generation prompt for a shot of The Shadow W
 
 # TSWS shots
 
+For dialogue-dependent shots, route [performance evidence](../../../ULTRA_META.md#audio-and-performance) through the Director. Review only. Keep protected silence and overlapping dialogue intact. This grants no render or spend authority.
+
 How to turn one TSWS shot into prompts that a generator can run and a reviewer can check, without inventing canon. The canon is not in this skill. It lives on Drive and changes by dated ruling, so every run starts by reading it. The detail of the method, the checks, the routes and the measured failures lives in `references/`, one topic per file, listed in the table below.
 
 For SH020, SH070, SH100 and SH150 also load `tsws-repair-workflows` (repair history and measurements). It predates the mask ruling of 2026-10-25: take no mask design from it, read the Venetian half-mask of the v1.4 sheet instead. A paid generation is Tee's budget call, asked on a card.
