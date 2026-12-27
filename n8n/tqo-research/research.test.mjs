@@ -133,4 +133,3 @@ assert.throws(() => run("credit_floor.js", { data: { remainingCredits: 99 } }), 
 assert.throws(() => run("credit_floor.js", { foo: 1 }), /could not read the Firecrawl balance/);
 
 console.log("TQO Research: every case behaves");
-

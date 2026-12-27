@@ -4,7 +4,7 @@ Research execution 13004 rejected four candidates. The local reader's favorable 
 
 ## DEVON RECEIPT
 
-AREA: TQO and NCO Forge
+AREA: Systems
 TYPE: SYS_OPS
 ARTIFACT: SYS_OPS_free-research-policy_v1_2026-12-27-2306
 DATE: 2026-12-27
