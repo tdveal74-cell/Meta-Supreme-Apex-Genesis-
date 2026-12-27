@@ -31,9 +31,12 @@ const RAMP = "# The pure manager layoffs\n\nRamp\n\n- Middle managers made up [o
 const ex = run("build_extract_prompt.js", { success: true, data: { web: [{ url: "https://ramp.com/r", title: "R", markdown: RAMP }, { url: "https://www.instagram.com/x", markdown: "" }] } }, { "One Row at a Time": row })[0].json;
 assert.equal(ex.hasPages, true);
 assert.equal(ex.pages.length, 1, "a page with no text is not a page");
-const none = run("build_extract_prompt.js", { error: { message: "402 Payment Required" } }, { "One Row at a Time": row })[0].json;
+for (const input of [{error:{message:"402 Payment Required"}},{success:false,data:[]},{statusCode:429,data:[]},{}, {error:"bad",data:{web:[]}}]) {
+  assert.throws(()=>run("build_extract_prompt.js", input, {"One Row at a Time":row}), /Hold before row write/);
+}
+const none = run("build_extract_prompt.js", { success:true, data:{web:[]} }, {"One Row at a Time":row})[0].json;
 assert.equal(none.hasPages, false);
-assert.match(none.research_note, /^\[\d{4}-\d{2}-\d{2}\] No source written: .*402 Payment Required/);
+assert.match(none.research_note, /^\[\d{4}-\d{2}-\d{2}\] No source written: .*no readable pages/);
 
 const offer = (sources) => ({ choices: [{ message: { content: JSON.stringify({ sources }) } }] });
 const check = (sources) => run("quote_check.js", offer(sources), { "Build Extract Prompt": ex })[0].json;
@@ -116,7 +119,7 @@ const tables = {
   "Get NCO Idea Rows": [{ id: 26, status: "Idea", package_locked: "tee: own pick", sources: null }],
 };
 const pick = load("rows_needing_sources.js")((node) => ({ all: () => tables[node].map((json) => ({ json })) }), {}).map((i) => i.json);
-assert.deepEqual(pick.map((j) => [j.show, j.id]), [["TQO", 3], ["TQO", 9], ["NCO", 26]]);
+assert.deepEqual(pick.map((j) => [j.show, j.id]), [["TQO", 9], ["TQO", 46], ["NCO", 26]]);
 assert.deepEqual([...new Set(pick.map((j) => j.tableRef))], ["2GtmrFcTNqVMbddh", "DSH1tn4TZjzAEKxp"]);
 
 // Every note a run writes opens with its date, which is what the pause reads.
@@ -130,3 +133,4 @@ assert.throws(() => run("credit_floor.js", { data: { remainingCredits: 99 } }), 
 assert.throws(() => run("credit_floor.js", { foo: 1 }), /could not read the Firecrawl balance/);
 
 console.log("TQO Research: every case behaves");
+

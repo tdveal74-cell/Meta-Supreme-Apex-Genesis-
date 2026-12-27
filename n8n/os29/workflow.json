@@ -1,0 +1,984 @@
+{
+  "nodes": [
+    {
+      "id": "1b1a1fc4-f1cc-421b-9146-783d6b4b6552",
+      "name": "Daily 06:00 Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        176
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 6 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "e442ddfe-8eb9-40b4-8157-a34ed32916c5",
+      "name": "Get Watched Sources",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        272
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "KofEMzR049iMbOBv"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "watch",
+              "condition": "eq",
+              "keyValue": true
+            }
+          ]
+        },
+        "returnAll": true
+      }
+    },
+    {
+      "id": "77759841-1bfc-42e7-a696-c5db40f0aab8",
+      "name": "Sweep Complete",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        672,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "2e0162c1-6a8e-41d4-be9c-93b8cd210f93",
+      "name": "Fetch Policy Page",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        672,
+        192
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.URL || $json.fields.URL }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 45000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "4a5aea68-b77f-4f49-8730-24da3f8ed6c0",
+      "name": "Fingerprint & Compare",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        192
+      ],
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst row = $('One Source At A Time').first().json;\nconst f = row.fields || row;\nconst res = $json;\nconst recId = row.id;\nconst source = String(f.Source || '(unnamed source)');\nconst url = String(f.URL || '');\nconst prevIndexRaw = String(f['Block Index'] || '');\nconst prevFp = String(f['Last Fingerprint'] || '');\nconst fails = Number(f['Consecutive Failures'] || 0);\nconst now = new Date().toISOString();\nconst status = Number(res.statusCode || 0);\nlet body = String(res.body != null ? res.body : (res.data != null ? res.data : ''));\nconst titles={1:'Spotify Partner Program',2:'YouTube channel monetization policies',3:'Content Monetization Policies',4:'Creator Revenue Sharing',5:'Original Content Rewards',6:'Advertiser-friendly content guidelines',7:'YouTube Shorts monetization policies',8:'Partner Monetization Policies',9:'Creator Rewards Program'};\nconst marks={1:['spotify','eligible'],2:['monetization','original'],3:['monetization','prohibited'],4:['revenue sharing','creator'],5:['original content','eligible'],6:['advertiser','content'],7:['shorts','monetization'],8:['monetization','original content'],9:['qualified views','original']};\nconst title=body.match(/<title\\b[^>]*>([^<]+)<\\/title>/i)?.[1]||'';\nconst plain=body.replace(/<(script|style|nav|footer|svg)\\b[^>]*>[\\s\\S]*?<\\/\\1>/gi,' ').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').toLowerCase();\nif(status!==200||!Number.isSafeInteger(recId)||!titles[recId]||!title.toLowerCase().includes(titles[recId].toLowerCase())||(![3,8].includes(recId)&&!marks[recId].every(k=>plain.includes(k))))body='';\nif(status===200 && /^https:\\/\\/www\\.facebook\\.com\\/business\\/help\\/(169845596919485|1348682518563619)\\/?(?:\\?.*)?$/.test(url)){\n const parts=new Map(),links=new Map();\n for(const m of body.matchAll(/\\[\"(__markup_[^\"]+)\",\\{\"__html\":(\"(?:[^\"\\\\]|\\\\.)*\")\\}/g)){\n  try{parts.set(m[1],JSON.parse(m[2]))}catch{}\n }\n const ids=new Map();\n for(const m of body.matchAll(/\\[\"(__elem_[^\"]+)\",\"([^\"]+)\",1,\"__markup_[^\"]+\"\\]/g)) ids.set(m[1],m[2].replaceAll('\\\\/','/'));\n for(const m of body.matchAll(/\"GBMXHPLazyWrapper.react\",\"(__markup_[^\"]+)\",\"HTML\",\"(__elem_[^\"]+)\"/g))links.set(ids.get(m[2]),m[1]);\n const blocks=[...parts.values()].filter(t=>t.includes('FB4BSmoothScrollWrapper'));\n if(blocks.length===1){\n  let count=0,missing=0;\n  const article=(blocks[0].split('id=\"faq-page\">')[1]||\"\").split(/<h2[^>]*>Learn more/i)[0].replace(/<noscript id=\"([^\"]+)\"><\\/noscript>/g,(_,id)=>{\n   const p=parts.get(links.get(id));\n   if(!p||p.replace(/<[^>]+>/g,' ').trim().length<45){missing++;return '';}\n   if(/<h3\\b/i.test(p))count++;return p;\n  });\n  const cmp=article.includes('Prohibited formats');\n  const keys=cmp?['Content Monetization Policies','Prohibited behaviors','Restricted categories','Prohibited categories','Static videos','Engagement bait','Misinformation']:['Partner Monetization Policies','Share original content','Avoid repetitive mass-posting','Follow our Payment Terms'];\n  body=(!missing&&count>=(cmp?16:13)&&keys.every(k=>article.includes(k)))?article:'';\n }else body='';\n}\nconst MIN_RAW = 500;\nconst MIN_TEXT = 1000;\n// A dead URL is a signal, not an error. Policy pages move when rules get\n// rewritten, so a failure is counted and reported rather than thrown: one bad\n// source must never stop the sweep. The stored block index is carried forward\n// untouched, otherwise a single bad morning would wipe everything the sensor\n// has learned about this page.\nconst fail = function (reason) {\n  const n = fails + 1;\n  const chase = n >= 3 ? ' This has now failed ' + n + ' days running, so re-point the URL or fetch it another way.' : '';\n  return [{ json: { recId: recId, source: source, url: url, now: now, changed: false, failed: true, first_sight: false, consecutive_failures: n, fingerprint: prevFp, blockIndex: prevIndexRaw, note: reason + chase, excerpt: '', added_text: '', removed_text: '', added_count: 0, removed_count: 0, volatile_count: 0, newly_volatile: 0, block_count: 0, removed_text_available: false, newly_volatile_text: '' } }];\n};\nif (status < 200 || status >= 400 || body.length < MIN_RAW) {\n  return fail('fetch failed (HTTP ' + status + ', ' + body.length + ' raw bytes)');\n}\n// Block boundaries are the whole design now. Closing block tags become newlines\n// BEFORE tags are stripped, because once every tag is a space the page is one\n// undifferentiated string and a diff can only say \"something moved\".\nlet pre = body\n  .replace(/<script[\\s\\S]*?<\\/script>/gi, ' ')\n  .replace(/<style[\\s\\S]*?<\\/style>/gi, ' ')\n  .replace(/<noscript[\\s\\S]*?<\\/noscript>/gi, ' ')\n  .replace(/<!--[\\s\\S]*?-->/g, ' ')\n  // Headings become markdown style lines BEFORE tags are stripped, so the\n  // completeness rule can see section structure on this path too.\n  .replace(/<h([1-6])[^>]*>/gi, function (m, n) { return '\\n' + '######'.slice(0, Number(n)) + ' '; })\n  .replace(/<\\/(p|div|li|tr|td|h[1-6]|section|article|header|footer|blockquote|dd|dt|figcaption)\\s*>/gi, '\\n')\n  .replace(/<br\\s*\\/?>/gi, '\\n')\n  .replace(/<[^>]+>/g, ' ')\n  .replace(/&nbsp;/gi, ' ')\n  .replace(/&amp;/gi, '&')\n  .replace(/&quot;/gi, '\"')\n  .replace(/&#\\d+;/g, ' ');\nconst lines = pre.split('\\n');\n// ---- block diff core. This block is IDENTICAL in Fingerprint & Compare and in\n// Fingerprint Rendered on purpose. If the two drift, a source that switches\n// between the plain HTTP path and the Firecrawl path rehashes every block and\n// reports a total rewrite that never happened.\nconst SNIP_LEN = 120;\nconst SNIP_TOTAL_CAP = 30000;\nconst SEEN_CAP = 6000;\nconst FLIP_CAP = 2000;\nconst MIN_BLOCK = 12;\n// A block must oscillate TWICE before it counts as chrome. Once is not evidence:\n// a policy line deleted and then restored would otherwise be marked volatile on\n// the restore, and its next deletion, the one that matters, would pass in\n// silence. Two flips costs three noisy scans per chrome block, once, and buys\n// back that failure mode. Measured 2026-09-08 against executions 6418 and 6419,\n// where Meta's support-chat promo moved two pages by 280 and 341 characters with\n// no policy change behind it.\nconst FLIPS_TO_VOLATILE = 2;\nfunction normBlock(s) {\n  return String(s)\n    .replace(/\\b\\d{4}-\\d{2}-\\d{2}([T ]\\d{2}:\\d{2}(:\\d{2})?)?\\b/g, ' ')\n    .replace(/\\b[0-9a-f]{16,}\\b/gi, ' ')\n    .replace(/\\b\\d{6,}\\b/g, ' ')\n    .replace(/[#*_`>|~-]+/g, ' ')\n    .replace(/\\s+/g, ' ')\n    .trim()\n    .toLowerCase();\n}\nfunction hash8(s) { return crypto.createHash('sha256').update(s).digest('hex').slice(0, 8); }\nfunction toBlocks(lines) {\n  const out = []; const here = Object.create(null);\n  for (let i = 0; i < lines.length; i++) {\n    const t = normBlock(lines[i]);\n    if (t.length < MIN_BLOCK) continue;\n    const h = hash8(t);\n    if (here[h]) continue;\n    here[h] = 1; out.push({ h: h, t: t });\n  }\n  return out;\n}\nfunction parseIndex(raw) {\n  if (!raw) return null;\n  try {\n    const o = JSON.parse(raw);\n    if (!o || o.v !== 2 || !Array.isArray(o.blocks)) return null;\n    return { blocks: o.blocks, seen: Array.isArray(o.seen) ? o.seen : [],\n      flips: o.flips && typeof o.flips === 'object' ? o.flips : {},\n      snip: o.snip && typeof o.snip === 'object' ? o.snip : {}, snipOff: o.snipOff === true };\n  } catch (e) { return null; }\n}\nfunction blockDiff(blocks, prevRaw) {\n  const cur = blocks.map(function (b) { return b.h; });\n  const curSet = Object.create(null);\n  for (let i = 0; i < cur.length; i++) curSet[cur[i]] = 1;\n  const prev = parseIndex(prevRaw);\n  let snip = {}; let snipOff = false; let budget = 0;\n  for (let i = 0; i < blocks.length; i++) {\n    const s = blocks[i].t.slice(0, SNIP_LEN);\n    budget += s.length + 12;\n    if (budget > SNIP_TOTAL_CAP) { snipOff = true; snip = {}; break; }\n    snip[blocks[i].h] = s;\n  }\n  if (!prev) {\n    return { firstIndex: true, changed: false, added: [], removed: [], newlyVolatile: [],\n      volatileCount: 0, prevSnip: {}, snipOff: snipOff,\n      index: { v: 2, blocks: cur, seen: cur.slice(0, SEEN_CAP), flips: {}, snip: snip, snipOff: snipOff } };\n  }\n  const prevSet = Object.create(null);\n  for (let i = 0; i < prev.blocks.length; i++) prevSet[prev.blocks[i]] = 1;\n  const seenSet = Object.create(null);\n  for (let i = 0; i < prev.seen.length; i++) seenSet[prev.seen[i]] = 1;\n  const flips = Object.assign({}, prev.flips);\n  const isVol = function (h) { return (flips[h] || 0) >= FLIPS_TO_VOLATILE; };\n  const addedAll = cur.filter(function (h) { return !prevSet[h]; });\n  const removedAll = prev.blocks.filter(function (h) { return !curSet[h]; });\n  const newlyVolatile = [];\n  for (let i = 0; i < addedAll.length; i++) {\n    const h = addedAll[i];\n    if (!seenSet[h]) continue;\n    const before = isVol(h);\n    flips[h] = (flips[h] || 0) + 1;\n    if (!before && isVol(h)) newlyVolatile.push(h);\n  }\n  const added = addedAll.filter(function (h) { return !isVol(h); });\n  const removed = removedAll.filter(function (h) { return !isVol(h); });\n  const nextSeen = prev.seen.slice();\n  for (let i = 0; i < cur.length; i++) if (!seenSet[cur[i]]) { nextSeen.push(cur[i]); seenSet[cur[i]] = 1; }\n  const trimmedSeen = nextSeen.length > SEEN_CAP ? nextSeen.slice(nextSeen.length - SEEN_CAP) : nextSeen;\n  const carry = {};\n  if (!snipOff && !prev.snipOff) {\n    for (let i = 0; i < removedAll.length; i++) { const h = removedAll[i]; if (prev.snip[h]) carry[h] = prev.snip[h]; }\n  }\n  const flipKeys = Object.keys(flips);\n  let trimmedFlips = flips;\n  if (flipKeys.length > FLIP_CAP) {\n    trimmedFlips = {};\n    const keep = flipKeys.sort(function (a, b) { return (flips[b] || 0) - (flips[a] || 0); }).slice(0, FLIP_CAP);\n    for (let i = 0; i < keep.length; i++) trimmedFlips[keep[i]] = flips[keep[i]];\n  }\n  let volCount = 0;\n  for (let i = 0; i < flipKeys.length; i++) if (isVol(flipKeys[i])) volCount++;\n  return { firstIndex: false, changed: added.length > 0 || removed.length > 0,\n    added: added, removed: removed, newlyVolatile: newlyVolatile, volatileCount: volCount,\n    prevSnip: prev.snip, snipOff: snipOff || prev.snipOff,\n    index: { v: 2, blocks: cur, seen: trimmedSeen, flips: trimmedFlips,\n      snip: (snipOff || prev.snipOff) ? {} : Object.assign({}, carry, snip), snipOff: snipOff || prev.snipOff } };\n}\n// Completeness. A section is hollow when a lead-in line ending in ':' is\n// answered by a heading at the same level or shallower than the section it\n// sits in. A deeper heading is the list the lead-in promised, so\n// \"## Prohibited formats\" then \"cannot be monetized:\" then \"### Static videos\"\n// is complete. Measured 2026-09-08 on ten real captures: three hits on the one\n// known hollow capture (execution 6420, Meta Content), zero on the other nine.\n// An empty level 2 heading is NOT a signal on its own: proving run 6436 refused\n// YouTube Shorts on \"Learn more about YouTube Shorts monetization\", a real\n// heading with nothing under it, so that clause was removed the same night.\n// A hollow capture is a reported failure, never a baseline: a floor on total\n// text cleared by four times over while three prohibition lists were missing.\nfunction hollowSections(rawLines) {\n  const ls = rawLines.map(function (l) { return String(l).trim(); }).filter(function (l) { return l.length > 0; });\n  const lvl = function (l) { const m = /^(#{1,6})\\s+\\S/.exec(l); return m ? m[1].length : 0; };\n  const hits = []; let section = 0;\n  for (let i = 0; i < ls.length; i++) {\n    const l = ls[i], L = lvl(l), nxt = ls[i + 1], NL = nxt ? lvl(nxt) : 0;\n    if (L) { section = L; continue; }\n    if (/:$/.test(l) && nxt && NL && section && NL <= section) hits.push(l.slice(0, 80));\n  }\n  return hits;\n}\nfunction emit(blocks, prevIndexRaw, via) {\n  const joined = blocks.map(function (b) { return b.t; }).join(' ');\n  const fp = crypto.createHash('sha256').update(joined).digest('hex').slice(0, 32);\n  const d = blockDiff(blocks, prevIndexRaw);\n  const byHash = Object.create(null);\n  for (let i = 0; i < blocks.length; i++) byHash[blocks[i].h] = blocks[i].t;\n  const addedText = d.added.map(function (h) { return byHash[h] || ''; }).filter(Boolean);\n  // Removed text is only recoverable when the page was small enough to keep\n  // snippets. On a large page it is a count, and the prompt says so rather than\n  // letting the model invent what the missing lines said.\n  const removedText = d.snipOff ? [] : d.removed.map(function (h) { return d.prevSnip[h] || ''; }).filter(Boolean);\n  const note = d.firstIndex\n    ? ('block baseline recorded via ' + via + ', ' + blocks.length + ' blocks')\n    : (d.changed\n      ? (d.added.length + ' block(s) added, ' + d.removed.length + ' removed via ' + via)\n      : ('unchanged via ' + via + (d.newlyVolatile.length ? (', ' + d.newlyVolatile.length + ' block(s) newly classed as volatile chrome') : '')));\n  return [{ json: {\n    recId: recId, source: source, url: url, now: now,\n    changed: d.changed, failed: false, first_sight: d.firstIndex,\n    consecutive_failures: 0, fingerprint: fp, chars: joined.length,\n    excerpt: joined.slice(0, 7000), note: note,\n    blockIndex: JSON.stringify(d.index),\n    block_count: blocks.length,\n    added_count: d.added.length, removed_count: d.removed.length,\n    volatile_count: d.volatileCount, newly_volatile: d.newlyVolatile.length,\n    removed_text_available: !d.snipOff,\n    added_text: addedText.join('\\n'), removed_text: removedText.join('\\n'),\n    newly_volatile_text: d.newlyVolatile.map(function (h) { return byHash[h] || d.prevSnip[h] || ''; }).filter(Boolean).join('\\n')\n  } }];\n}\nconst blocks = toBlocks(lines);\nconst joinedCheck = blocks.map(function (b) { return b.t; }).join(' ');\n// Added 2026-09-08 after execution 6401. Three sources fetched 200 and then\n// normalised to 79, 75 and 14 characters: JavaScript rendered pages or consent\n// walls carrying no server side text. Their fingerprints could never move, so\n// they would have read Stable forever while nothing was being watched. Silent\n// coverage is worse than none, because it looks like coverage.\nif (joinedCheck.length < MIN_TEXT) {\n  return fail('fetched HTTP ' + status + ' and ' + body.length + ' raw bytes but only ' + joinedCheck.length + ' characters of readable text, under the ' + MIN_TEXT + ' minimum. The page is almost certainly JavaScript rendered or behind a consent wall, so it CANNOT be fingerprinted and is NOT being watched.');\n}\nconst hollow = hollowSections(lines);\nif (hollow.length) {\n  return fail('fetched HTTP ' + status + ' but ' + hollow.length + ' section(s) came back hollow, a heading and a lead-in with no body, so the capture is PARTIAL and is NOT being fingerprinted. Lead-ins: ' + hollow.join(' | ') + '.');\n}\nreturn emit(blocks, prevIndexRaw, 'HTTP');\n"
+      }
+    },
+    {
+      "id": "a4a3a64a-7f58-4467-bb08-f31000a264c6",
+      "name": "Text Moved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        192
+      ],
+      "parameters": {
+        "looseTypeValidation": true,
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "moved",
+              "leftValue": "={{ $json.changed }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "ff4bea3b-eb39-4541-97b2-310b4c7d7c9b",
+      "name": "Build Assessment Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1344,
+        96
+      ],
+      "parameters": {
+        "jsCode": "const d = $json;\nconst system = [\n  \"Seven-question review for material decisions across all estate work. Use the existing owner brief once per decision and revision. Reuse prior answers, including any alternative explanation. Update changed facts only. Roles supply assigned evidence. Skip routine tasks without a new decision. 1. Intent. What did each party request and what remains unknown? 2. Leverage. Who controls access, timing, resources or exit? 3. Incentives. Who benefits and who bears the downside? 4. Pressure. What deadline or emotional appeal can be verified? 5. Dependency. What becomes hard to reverse or replace? 6. Alternatives. What benign explanation fits and what could test it? 7. Response. Which ethical reversible step protects choice for both sides? Separate sourced facts, inference and unknowns. Never assert hidden motives or use pressure as a tactic. Flag missing material evidence to the owner within existing fields. Tee retains approval. No new runs, spend or notices. Keep the existing format, factual sources, locked canon and Director ownership. Never add review text to public output.\",\n'You assess platform policy changes for a three-show studio. Answer only what is asked.',\n'',\n'The shows:',\n'- The Quiet Operator (TQO): presenter-led teaching video on AI tools and AI-era career strategy for mid-career professionals. Delivered by the founder\\'s own avatar and cloned voice, never a rented or stock persona. Calm, precise, proof-driven, anti-hype.',\n'- The Shadow We Share (TSWS): a scripted podcast fronted by the characters Auren and Vespera, voiced by the founder and his wife under recorded consent. Cinematic, heavily stylised generated visuals over a near-black canvas.',\n'- NCO Forge: presenter-led, the founder\\'s own likeness and cloned voice. Military material framed as historical, educational and leadership analysis. This is the show most exposed to conflict-imagery and AI-disclosure rules.',\n'',\n'All three publish with owned likeness and an owned cloned voice. A rule about synthetic media, likeness, voice cloning or AI disclosure therefore lands on all three, not only on the stylised one. Older notes calling any of these shows faceless are retired and wrong.',\n'',\n'You are given the exact lines ADDED to a policy page since the last scan, and where available the lines REMOVED. This is a real diff, not a guess. Judge the diff. The current page is supplied only as context for reading those lines.',\n'',\n'BE HARD TO IMPRESS. Most diffs are cosmetic: reworded help copy, a new FAQ link, a reordered section, a support widget that renders intermittently. Those are NOT material. Answer material=false for anything that does not change what the studio must actually do.',\n'',\n'Material means at least one of:',\n'- a new or changed eligibility threshold for monetisation',\n'- a new or changed disclosure obligation, especially for synthetic or AI-generated media, likeness or voice',\n'- a new or changed originality or repetitious-content rule',\n'- a change to what counts as a view, play or qualified view',\n'- a new penalty, suspension window, or enforcement mechanism',\n'- the REMOVAL of a rule the studio currently relies on, which is material even when nothing replaced it',\n'',\n'Never invent the content of a removed line you were not shown. If the removed text is reported unavailable and the removal count is not zero, say so plainly and set confidence low.',\n'',\n'Return ONLY a JSON object, no markdown fences, no commentary, with keys: material (boolean), headline (string), affects (array of show names, empty if none), gate (one of: brand, authorship, platform policy, monetization, disclosure, none), action (string or \"none\"), confidence (high, medium or low).'\n].join('\\n');\nconst added = String(d.added_text || '').trim();\nconst removed = String(d.removed_text || '').trim();\nconst removedBlock = (d.removed_text_available === false && Number(d.removed_count || 0) > 0)\n  ? ('(this page is too large for the sensor to retain removed text, so the ' + d.removed_count + ' removed block(s) CANNOT be shown. Do not guess what they said. Report that the removal could not be read and set confidence low.)')\n  : (removed || '(nothing removed)');\nconst user = [\n'Source: ' + d.source,\n'URL: ' + d.url,\n'',\n'ADDED since the last scan (' + (d.added_count || 0) + ' block(s)):',\nadded || '(nothing added)',\n'',\n'REMOVED since the last scan (' + (d.removed_count || 0) + ' block(s)):',\nremovedBlock,\n'',\n'Current page, normalised, for context only:',\nString(d.excerpt || '')\n].join('\\n');\nreturn [{ json: Object.assign({}, d, { claudeBody: { system: system, messages: [{ role: 'user', content: user }] } }) }];\n"
+      }
+    },
+    {
+      "id": "06babdc5-c66f-4a54-b55d-7d11dfbdc115",
+      "name": "Parse Assessment",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1792,
+        96
+      ],
+      "parameters": {
+        "jsCode": "// If the model fails or returns something unparseable, the change is still real.\n// It is filed as unreviewed with the failure attached, because swallowing it\n// would turn a detected policy change into silence - the one outcome this\n// module exists to prevent.\nconst d = $('Build Assessment Prompt').first().json;\nconst out = $json;\nlet a = null, parseError = null;\ntry {\n  // Truncation is not a parse problem, so name it rather than letting JSON.parse\n  // report a mangled brace. Either way this lands in ASSESSMENT FAILED, which is\n  // the fail-closed direction a policy sensor has to fail in.\n  if (out.stop_reason === 'max_tokens' || (out.choices && out.choices[0] && out.choices[0].finish_reason === 'length')) {\n    throw new Error('the response was truncated at the output ceiling');\n  }\n  // Cerebras returns the OpenAI chat shape, Anthropic returns content blocks.\n  // Read both so this node survives a swap back without another edit.\n  let raw = (out.choices && out.choices[0] && out.choices[0].message)\n    ? String(out.choices[0].message.content == null ? '' : out.choices[0].message.content)\n    : (out.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');\n  raw = String(raw).trim();\n  if (!raw) throw new Error('the model returned an empty body');\n  const s = raw.indexOf('{'), e = raw.lastIndexOf('}');\n  a = JSON.parse(s === -1 ? raw : raw.slice(s, e + 1));\n} catch (err) {\n  parseError = String(err.message || err);\n}\n// gpt-oss-120b emits typographic hyphens in prose: probe execution 217 returned\n// \"non‑compliance\" with a NON-BREAKING HYPHEN. U+2010, U+2011 and U+2212\n// are the same character as an ASCII hyphen typographically, so folding them is\n// lossless. Em and en dashes are deliberately NOT folded here. A dash between\n// digits can be a range, and rewriting one invents a number that was never\n// written. The system prompt asks the model not to emit those; if one lands it\n// lands visible in a line a human reads, rather than silently rewritten.\nconst ascii = function (s) { return String(s == null ? '' : s).replace(/[‐‑−]/g, '-'); };\nconst material = a ? a.material === true : null;\nconst stamp = new Date().toISOString();\nlet assessment;\nif (a) {\n  assessment = [\n    stamp + ' - ' + (material ? 'MATERIAL' : 'not material') + ' (confidence: ' + (a.confidence || '?') + ')',\n    '',\n    a.headline || '(no headline)',\n    '',\n    'affects: ' + (Array.isArray(a.affects) && a.affects.length ? a.affects.join(', ') : 'none'),\n    'OS 29 gate: ' + (a.gate || 'none'),\n    'action: ' + (a.action || 'none'),\n    '',\n    'source: ' + d.source,\n    d.url\n  ].join('\\n');\n} else {\n  assessment = [\n    stamp + ' - CHANGE DETECTED, ASSESSMENT FAILED',\n    '',\n    'The page text moved but the assessment could not be read, so this needs a human look.',\n    parseError ? ('parse error: ' + parseError) : 'no response from the model',\n    '',\n    'source: ' + d.source,\n    d.url\n  ].join('\\n');\n}\nreturn [{ json: Object.assign({}, d, { material: material, assessment: ascii(assessment), headline: ascii(a ? (a.headline || '') : 'assessment failed'), affects: ascii(a && Array.isArray(a.affects) ? a.affects.join(', ') : ''), gate: ascii(a ? (a.gate || 'none') : 'unknown'), action: ascii(a ? (a.action || 'none') : 'read the page yourself') }) }];"
+      }
+    },
+    {
+      "id": "6f233f04-b021-4443-b4b9-0c5649bdea4a",
+      "name": "Record Change",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        2016,
+        96
+      ],
+      "parameters": {
+        "redacted": true
+      },
+      "onError": "continueRegularOutput",
+      "disabled": true
+    },
+    {
+      "id": "c9c45724-df81-45bf-bbf8-517939d56650",
+      "name": "Notify: Change",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        2240,
+        272
+      ],
+      "parameters": {
+        "redacted": true
+      },
+      "onError": "stopWorkflow",
+      "disabled": true
+    },
+    {
+      "id": "4cbd2489-ee1b-44f8-a8ed-3d1397a102fe",
+      "name": "One Source At A Time",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        448,
+        272
+      ],
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      }
+    },
+    {
+      "id": "4a539a45-4a22-424b-946b-55298c54fe94",
+      "name": "Record Checked",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1560,
+        340
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "KofEMzR049iMbOBv"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $json.id }}"
+            },
+            {
+              "keyName": "url",
+              "condition": "eq",
+              "keyValue": "={{ $json.url }}"
+            },
+            {
+              "keyName": "watch",
+              "condition": "eq",
+              "keyValue": true
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "={{ $json.status }}",
+            "last_checked": "={{ $json.last_checked }}",
+            "ai_verdict": "={{ $json.ai_verdict }}",
+            "consecutive_failures": "={{ $json.consecutive_failures }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_checked",
+              "displayName": "last_checked",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ai_verdict",
+              "displayName": "ai_verdict",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "consecutive_failures",
+              "displayName": "consecutive_failures",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "0fcdd455-cae3-4f2a-9ab0-13f8f59018cf",
+      "name": "Run Now",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        368
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Needs Render?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        400
+      ],
+      "parameters": {
+        "looseTypeValidation": true,
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "needsrender",
+              "leftValue": "={{ $json.failed }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "eef6dce1-405a-47a8-a58c-72d18bb2c638",
+      "notes": "Plain HTTP failed for this source, so give it a second chance through a renderer before reporting it unwatched."
+    },
+    {
+      "name": "Fingerprint Rendered",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1568,
+        480
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const crypto = require('crypto');\nconst row = $('One Source At A Time').first().json;\nconst f = row.fields || row;\nconst recId = row.id;\nconst source = String(f.Source || '(unnamed source)');\nconst url = String(f.URL || '');\nconst prevIndexRaw = String(f['Block Index'] || '');\nconst prevFp = String(f['Last Fingerprint'] || '');\nconst fails = Number(f['Consecutive Failures'] || 0);\nconst now = new Date().toISOString();\nconst MIN_TEXT = 1000;\nconst fail = function (reason) {\n  const n = fails + 1;\n  const chase = n >= 3 ? ' This has now failed ' + n + ' days running, so re-point the URL or fetch it another way.' : '';\n  return [{ json: { recId: recId, source: source, url: url, now: now, changed: false, failed: true, first_sight: false, consecutive_failures: n, fingerprint: prevFp, blockIndex: prevIndexRaw, note: reason + chase, excerpt: '', added_text: '', removed_text: '', added_count: 0, removed_count: 0, volatile_count: 0, newly_volatile: 0, block_count: 0, removed_text_available: false, newly_volatile_text: '' } }];\n};\n// Second chance. Plain HTTP could not read this page, so Firecrawl rendered it.\n// Firecrawl's exact output shape is not verified here, so look in every plausible\n// place and refuse naming what was actually seen, rather than fingerprinting\n// nothing and calling the source watched.\nconst r = $json || {};\nconst dd = r.data || {};\nconst candidates = [r.markdown, dd.markdown, r.content, dd.content, r.text, dd.text,\n  (Array.isArray(r.data) && r.data[0] ? r.data[0].markdown : ''),\n  (Array.isArray(r) && r[0] ? r[0].markdown : '')];\nlet md = '';\nfor (let i = 0; i < candidates.length; i++) {\n  const c = candidates[i];\n  if (typeof c === 'string' && c.length > md.length) md = c;\n}\nif (!md) {\n  return fail('Firecrawl returned no readable markdown. Top level keys seen: ' + (Object.keys(r).join(', ') || '(none)') + '. Nested data keys: ' + ((dd && typeof dd === 'object' && !Array.isArray(dd)) ? (Object.keys(dd).join(', ') || '(none)') : '(not an object)') + '.');\n}\n// Markdown already carries its own line structure, so blocks come straight from\n// it. Images and link targets go first: a rotating CDN path inside a link is a\n// volatile token that would otherwise change a block that reads identically.\nconst lines = String(md)\n  .replace(/!\\[[^\\]]*\\]\\([^)]*\\)/g, ' ')\n  .replace(/\\[([^\\]]*)\\]\\([^)]*\\)/g, '$1')\n  .split('\\n');\n// ---- block diff core. This block is IDENTICAL in Fingerprint & Compare and in\n// Fingerprint Rendered on purpose. If the two drift, a source that switches\n// between the plain HTTP path and the Firecrawl path rehashes every block and\n// reports a total rewrite that never happened.\nconst SNIP_LEN = 120;\nconst SNIP_TOTAL_CAP = 30000;\nconst SEEN_CAP = 6000;\nconst FLIP_CAP = 2000;\nconst MIN_BLOCK = 12;\n// A block must oscillate TWICE before it counts as chrome. Once is not evidence:\n// a policy line deleted and then restored would otherwise be marked volatile on\n// the restore, and its next deletion, the one that matters, would pass in\n// silence. Two flips costs three noisy scans per chrome block, once, and buys\n// back that failure mode. Measured 2026-09-08 against executions 6418 and 6419,\n// where Meta's support-chat promo moved two pages by 280 and 341 characters with\n// no policy change behind it.\nconst FLIPS_TO_VOLATILE = 2;\nfunction normBlock(s) {\n  return String(s)\n    .replace(/\\b\\d{4}-\\d{2}-\\d{2}([T ]\\d{2}:\\d{2}(:\\d{2})?)?\\b/g, ' ')\n    .replace(/\\b[0-9a-f]{16,}\\b/gi, ' ')\n    .replace(/\\b\\d{6,}\\b/g, ' ')\n    .replace(/[#*_`>|~-]+/g, ' ')\n    .replace(/\\s+/g, ' ')\n    .trim()\n    .toLowerCase();\n}\nfunction hash8(s) { return crypto.createHash('sha256').update(s).digest('hex').slice(0, 8); }\nfunction toBlocks(lines) {\n  const out = []; const here = Object.create(null);\n  for (let i = 0; i < lines.length; i++) {\n    const t = normBlock(lines[i]);\n    if (t.length < MIN_BLOCK) continue;\n    const h = hash8(t);\n    if (here[h]) continue;\n    here[h] = 1; out.push({ h: h, t: t });\n  }\n  return out;\n}\nfunction parseIndex(raw) {\n  if (!raw) return null;\n  try {\n    const o = JSON.parse(raw);\n    if (!o || o.v !== 2 || !Array.isArray(o.blocks)) return null;\n    return { blocks: o.blocks, seen: Array.isArray(o.seen) ? o.seen : [],\n      flips: o.flips && typeof o.flips === 'object' ? o.flips : {},\n      snip: o.snip && typeof o.snip === 'object' ? o.snip : {}, snipOff: o.snipOff === true };\n  } catch (e) { return null; }\n}\nfunction blockDiff(blocks, prevRaw) {\n  const cur = blocks.map(function (b) { return b.h; });\n  const curSet = Object.create(null);\n  for (let i = 0; i < cur.length; i++) curSet[cur[i]] = 1;\n  const prev = parseIndex(prevRaw);\n  let snip = {}; let snipOff = false; let budget = 0;\n  for (let i = 0; i < blocks.length; i++) {\n    const s = blocks[i].t.slice(0, SNIP_LEN);\n    budget += s.length + 12;\n    if (budget > SNIP_TOTAL_CAP) { snipOff = true; snip = {}; break; }\n    snip[blocks[i].h] = s;\n  }\n  if (!prev) {\n    return { firstIndex: true, changed: false, added: [], removed: [], newlyVolatile: [],\n      volatileCount: 0, prevSnip: {}, snipOff: snipOff,\n      index: { v: 2, blocks: cur, seen: cur.slice(0, SEEN_CAP), flips: {}, snip: snip, snipOff: snipOff } };\n  }\n  const prevSet = Object.create(null);\n  for (let i = 0; i < prev.blocks.length; i++) prevSet[prev.blocks[i]] = 1;\n  const seenSet = Object.create(null);\n  for (let i = 0; i < prev.seen.length; i++) seenSet[prev.seen[i]] = 1;\n  const flips = Object.assign({}, prev.flips);\n  const isVol = function (h) { return (flips[h] || 0) >= FLIPS_TO_VOLATILE; };\n  const addedAll = cur.filter(function (h) { return !prevSet[h]; });\n  const removedAll = prev.blocks.filter(function (h) { return !curSet[h]; });\n  const newlyVolatile = [];\n  for (let i = 0; i < addedAll.length; i++) {\n    const h = addedAll[i];\n    if (!seenSet[h]) continue;\n    const before = isVol(h);\n    flips[h] = (flips[h] || 0) + 1;\n    if (!before && isVol(h)) newlyVolatile.push(h);\n  }\n  const added = addedAll.filter(function (h) { return !isVol(h); });\n  const removed = removedAll.filter(function (h) { return !isVol(h); });\n  const nextSeen = prev.seen.slice();\n  for (let i = 0; i < cur.length; i++) if (!seenSet[cur[i]]) { nextSeen.push(cur[i]); seenSet[cur[i]] = 1; }\n  const trimmedSeen = nextSeen.length > SEEN_CAP ? nextSeen.slice(nextSeen.length - SEEN_CAP) : nextSeen;\n  const carry = {};\n  if (!snipOff && !prev.snipOff) {\n    for (let i = 0; i < removedAll.length; i++) { const h = removedAll[i]; if (prev.snip[h]) carry[h] = prev.snip[h]; }\n  }\n  const flipKeys = Object.keys(flips);\n  let trimmedFlips = flips;\n  if (flipKeys.length > FLIP_CAP) {\n    trimmedFlips = {};\n    const keep = flipKeys.sort(function (a, b) { return (flips[b] || 0) - (flips[a] || 0); }).slice(0, FLIP_CAP);\n    for (let i = 0; i < keep.length; i++) trimmedFlips[keep[i]] = flips[keep[i]];\n  }\n  let volCount = 0;\n  for (let i = 0; i < flipKeys.length; i++) if (isVol(flipKeys[i])) volCount++;\n  return { firstIndex: false, changed: added.length > 0 || removed.length > 0,\n    added: added, removed: removed, newlyVolatile: newlyVolatile, volatileCount: volCount,\n    prevSnip: prev.snip, snipOff: snipOff || prev.snipOff,\n    index: { v: 2, blocks: cur, seen: trimmedSeen, flips: trimmedFlips,\n      snip: (snipOff || prev.snipOff) ? {} : Object.assign({}, carry, snip), snipOff: snipOff || prev.snipOff } };\n}\n// Completeness. A section is hollow when a lead-in line ending in ':' is\n// answered by a heading at the same level or shallower than the section it\n// sits in. A deeper heading is the list the lead-in promised, so\n// \"## Prohibited formats\" then \"cannot be monetized:\" then \"### Static videos\"\n// is complete. Measured 2026-09-08 on ten real captures: three hits on the one\n// known hollow capture (execution 6420, Meta Content), zero on the other nine.\n// An empty level 2 heading is NOT a signal on its own: proving run 6436 refused\n// YouTube Shorts on \"Learn more about YouTube Shorts monetization\", a real\n// heading with nothing under it, so that clause was removed the same night.\n// A hollow capture is a reported failure, never a baseline: a floor on total\n// text cleared by four times over while three prohibition lists were missing.\nfunction hollowSections(rawLines) {\n  const ls = rawLines.map(function (l) { return String(l).trim(); }).filter(function (l) { return l.length > 0; });\n  const lvl = function (l) { const m = /^(#{1,6})\\s+\\S/.exec(l); return m ? m[1].length : 0; };\n  const hits = []; let section = 0;\n  for (let i = 0; i < ls.length; i++) {\n    const l = ls[i], L = lvl(l), nxt = ls[i + 1], NL = nxt ? lvl(nxt) : 0;\n    if (L) { section = L; continue; }\n    if (/:$/.test(l) && nxt && NL && section && NL <= section) hits.push(l.slice(0, 80));\n  }\n  return hits;\n}\nfunction emit(blocks, prevIndexRaw, via) {\n  const joined = blocks.map(function (b) { return b.t; }).join(' ');\n  const fp = crypto.createHash('sha256').update(joined).digest('hex').slice(0, 32);\n  const d = blockDiff(blocks, prevIndexRaw);\n  const byHash = Object.create(null);\n  for (let i = 0; i < blocks.length; i++) byHash[blocks[i].h] = blocks[i].t;\n  const addedText = d.added.map(function (h) { return byHash[h] || ''; }).filter(Boolean);\n  // Removed text is only recoverable when the page was small enough to keep\n  // snippets. On a large page it is a count, and the prompt says so rather than\n  // letting the model invent what the missing lines said.\n  const removedText = d.snipOff ? [] : d.removed.map(function (h) { return d.prevSnip[h] || ''; }).filter(Boolean);\n  const note = d.firstIndex\n    ? ('block baseline recorded via ' + via + ', ' + blocks.length + ' blocks')\n    : (d.changed\n      ? (d.added.length + ' block(s) added, ' + d.removed.length + ' removed via ' + via)\n      : ('unchanged via ' + via + (d.newlyVolatile.length ? (', ' + d.newlyVolatile.length + ' block(s) newly classed as volatile chrome') : '')));\n  return [{ json: {\n    recId: recId, source: source, url: url, now: now,\n    changed: d.changed, failed: false, first_sight: d.firstIndex,\n    consecutive_failures: 0, fingerprint: fp, chars: joined.length,\n    excerpt: joined.slice(0, 7000), note: note,\n    blockIndex: JSON.stringify(d.index),\n    block_count: blocks.length,\n    added_count: d.added.length, removed_count: d.removed.length,\n    volatile_count: d.volatileCount, newly_volatile: d.newlyVolatile.length,\n    removed_text_available: !d.snipOff,\n    added_text: addedText.join('\\n'), removed_text: removedText.join('\\n'),\n    newly_volatile_text: d.newlyVolatile.map(function (h) { return byHash[h] || d.prevSnip[h] || ''; }).filter(Boolean).join('\\n')\n  } }];\n}\nconst blocks = toBlocks(lines);\nconst joinedCheck = blocks.map(function (b) { return b.t; }).join(' ');\nif (joinedCheck.length < MIN_TEXT) {\n  return fail('Firecrawl rendered the page but only ' + joinedCheck.length + ' characters of readable text came back, under the ' + MIN_TEXT + ' minimum. This source is still NOT being watched.');\n}\nconst hollow = hollowSections(lines);\nif (hollow.length) {\n  return fail('Firecrawl rendered the page but ' + hollow.length + ' section(s) came back hollow, a heading and a lead-in with no body, so the capture is PARTIAL and is NOT being fingerprinted. Lead-ins: ' + hollow.join(' | ') + '.');\n}\nreturn emit(blocks, prevIndexRaw, 'Firecrawl');\n"
+      },
+      "id": "b2db463a-fbef-4e48-882a-48f043704348",
+      "notes": "Mirrors Fingerprint & Compare on Firecrawl markdown and returns the identical twelve key shape, so nothing downstream changes. Volatile tokens are normalised before markdown punctuation; the other order splits a date stamp and fires the sensor daily."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Output ceiling for the materiality assessment.\n//\n// The answer is one small JSON object, a few hundred tokens at most. The ceiling\n// sits far above that because max_completion_tokens on Cerebras INCLUDES the\n// model's reasoning tokens, and a truncated response fails closed to\n// CHANGE DETECTED, ASSESSMENT FAILED, which is safe but costs a human read.\nconst MAX_TOKENS = 8000;\n\n// Cerebras gpt-oss-120b carries this call from 16 Sep 2026, on Tee's ruling\n// after the Anthropic key returned HTTP 400 whose body read \"Your credit balance\n// is too low to access the Anthropic API\" (request req_011Cf6L2vyK6pRVWS2LtvRJC,\n// probe execution 216). The key authenticates; the account behind it is empty.\n// n8n printed that 400 as \"Bad request - please check your parameters\", which is\n// n8n's wording, not Anthropic's, and reads like a parameter bug when it is not.\n// Build Assessment Prompt still emits the Anthropic shape, so the whole swap is\n// this conversion plus one extraction line in Parse Assessment downstream.\nconst SUFFIX = '\\n\\nOutput rules that override anything above: return only the JSON object, with no markdown fences and no commentary; never use an em dash or an en dash in any field, use a comma, a full stop or the word to instead; use plain ASCII hyphens, never a typographic hyphen or a minus sign.';\nconst toGemini = (b) => {\n  if (!b || !Array.isArray(b.messages)) return b;\n  const sys = (typeof b.system === 'string' && b.system) ? [{ role: 'system', content: b.system + SUFFIX }] : [];\n  return { model: 'gemini-3.8-flash', messages: [...sys, ...b.messages], max_completion_tokens: MAX_TOKENS, reasoning_effort: 'medium', response_format: { type: 'json_object' } };\n};\nconst j = { ...$json };\nif (j.claudeBody) j.claudeBody = toGemini(j.claudeBody);\nreturn [{ json: j }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1472,
+        96
+      ],
+      "id": "b1f0c2a4-7d33-4c11-9a52-0e1f8d6b4a70",
+      "name": "Token Budget: Assessment"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "options": {
+          "timeout": 300000
+        },
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ (() => { const raw = (JSON.stringify($json.claudeBody));\nconst b = typeof raw === 'string' ? JSON.parse(raw) : {...raw};\nif (typeof b.system === 'string' && b.system) b.messages = [{role:'system',content:b.system},...(b.messages||[])];\nb.model = 'gemini-3.8-flash';\nif (b.max_completion_tokens != null) b.max_tokens = b.max_completion_tokens;\ndelete b.system; delete b.max_completion_tokens; delete b.reasoning_effort; delete b.top_k;\nreturn JSON.stringify(b); })() }}"
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1664,
+        96
+      ],
+      "id": "ff513096-0c3c-46b6-a76e-24c88a25d8a7",
+      "name": "Assess Materiality (Gemini)",
+      "onError": "continueRegularOutput",
+      "disabled": true
+    },
+    {
+      "name": "Newly Volatile?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1344,
+        288
+      ],
+      "parameters": {
+        "looseTypeValidation": true,
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "vol",
+              "leftValue": "={{ $json.newly_volatile }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "0f7a1eea-28fb-4abf-a2a0-e849a76fee8d",
+      "notes": "Nothing changed on this page, but one or more blocks just crossed the two flip threshold and will no longer count as change. That must be visible to a human, because the counter cannot tell chrome that flickers from policy that flickers. On 2026-09-08 it silenced seven policy lines and nobody was told."
+    },
+    {
+      "name": "Build Silencing Note",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1568,
+        400
+      ],
+      "parameters": {
+        "jsCode": "// A block classed as volatile chrome stops counting as change forever, so the\n// text goes into AI Verdict and the row is flagged. If a line here is policy\n// rather than chrome, clearing Block Index on the row re-arms it.\nconst d = $json;\nconst stamp = new Date().toISOString();\nconst n = Number(d.newly_volatile || 0);\nconst txt = String(d.newly_volatile_text || '').trim();\nconst assessment = [\n  stamp + ' - SILENCED ' + n + ' block(s) as volatile chrome, meaning each left and returned twice. No verdict was asked for. From now on these blocks do NOT count as change on this page.',\n  '',\n  txt || '(text not retained)',\n  '',\n  'If any line above is policy rather than chrome, clear the Block Index cell on this row to re-arm it. Nothing else was changed.',\n  '',\n  'source: ' + d.source,\n  d.url\n].join('\\n');\nreturn [{ json: Object.assign({}, d, { assessment: assessment }) }];\n"
+      },
+      "id": "ba0e6dbf-5654-4dcb-b3a9-8d382ba36949"
+    },
+    {
+      "name": "Record Silencing",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1792,
+        400
+      ],
+      "parameters": {
+        "redacted": true
+      },
+      "id": "64db31c7-2073-4a4d-943a-5967377ffc6d",
+      "notes": "Same append-only AI Verdict write as Record Change, newest on top, capped at 60,000 characters. Status goes orange so the silencing is reviewed like a change is.",
+      "onError": "continueRegularOutput",
+      "disabled": true
+    },
+    {
+      "name": "Fetch Failed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1568,
+        288
+      ],
+      "parameters": {
+        "looseTypeValidation": true,
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fetchfailed",
+              "leftValue": "={{ $json.failed }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "5adfe8fc-39e1-4d0c-b85b-1181f4533508",
+      "notes": "Ruled 2026-09-08: a failed fetch writes its reason into the row and sends no email. The failed item carries the reason in note. Before this node existed the reason was dropped and the row read Fetch failing with nothing behind it."
+    },
+    {
+      "name": "Record Fetch Failure",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1792,
+        320
+      ],
+      "parameters": {
+        "redacted": true
+      },
+      "id": "92c9fb16-9819-4a60-89eb-c5fe3c0128bc",
+      "notes": "Same append-only AI Verdict write as Record Change, newest on top, capped at 60,000 characters, carrying the fetch failure reason. Fingerprint and Block Index are carried forward untouched so a bad morning wipes nothing the sensor learned. No email, by ruling.",
+      "onError": "continueRegularOutput",
+      "disabled": true
+    },
+    {
+      "name": "Firecrawl Render",
+      "type": "@mendable/n8n-nodes-firecrawl.firecrawl",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        480
+      ],
+      "parameters": {
+        "resource": "Scraping",
+        "operation": "scrape",
+        "url": "={{ $json.url }}",
+        "useCustomBody": true,
+        "customBody": "{\n  \"formats\": [\"markdown\"],\n  \"onlyMainContent\": false,\n  \"waitFor\": 15000,\n  \"timeout\": 60000,\n  \"maxAge\": 0,\n  \"location\": { \"country\": \"US\", \"languages\": [\"en-US\"] }\n}",
+        "requestOptions": {
+          "timeout": 120000
+        }
+      },
+      "id": "3fc499e1-619d-4cd8-8f6b-2ee24ef037ac",
+      "notes": "On Gateway credits. Renders JavaScript, which is the only thing that reaches Meta's Help Center, X's help pages and TikTok's support site. Five of the nine watched sources take this path on every sweep (measured on execution 6437), so about 150 scrapes a month, because it runs only on sources plain HTTP could not read. maxAge 0: Firecrawl's documented default hands back a cached copy up to two days old when the request matches a cached entry, and a daily sensor cannot run on that; added 2026-09-08 by the close-out session as its own judgement, not a ruling. location pins the render to US English. It is UNPROVEN after three fresh renders: en-GB (6442), en-US (6443), en-US (6467, the first scheduled firing), so Meta may still flip and a flip reads as about 116 moved blocks and a not-material verdict. A Firecrawl failure here reaches the row as Status Fetch failing with the reason prepended to AI Verdict and no email, by Tee's ruling of 2026-09-08.",
+      "onError": "continueRegularOutput",
+      "disabled": true
+    },
+    {
+      "id": "c8d2deb6-d907-4577-b7f5-4e0bd1ea0a13",
+      "name": "Notify: Silencing",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        2240,
+        448
+      ],
+      "parameters": {
+        "redacted": true
+      },
+      "notes": "Silencing path needs its own email node: each branch reads its own builder by paired item, and a shared node would reference a builder that did not run in the other branch.",
+      "onError": "stopWorkflow",
+      "disabled": true
+    },
+    {
+      "name": "Preserve policy baseline",
+      "id": "3c1c419b-6855-4d64-850a-2e39d1e9480d",
+      "position": [
+        1500,
+        -400
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const x=$input.first().json;\nconst row=$('One Source At A Time').first().json;\nconst f=row.fields||row;\nif(!x.recId || x.recId!==row.id) throw Error('Policy source mismatch');\nreturn [{json:{...x,failed:true,changed:false,coverage:'UNVERIFIED',reviewStatus:(!x.failed || f.Status==='Changed — unreviewed')?'Changed — unreviewed':'Fetch failing',fingerprint:String(f['Last Fingerprint']||''),blockIndex:String(f['Block Index']||''),consecutive_failures:Number(f['Consecutive Failures']||0)+(x.failed?1:0),note:x.failed?'Coverage unknown. Free HTTP capture incomplete. Render disabled. '+String(x.note||'').slice(0,420):'Unassessed change. Paid assessment disabled. Review this execution against the preserved baseline.'}}];"
+      }
+    },
+    {
+      "name": "Validate native watch list",
+      "id": "73d297f3-ea85-4959-8597-530ca5a7a2ae",
+      "position": [
+        350,
+        192
+      ],
+      "parameters": {
+        "jsCode": "const expected={\"1\":\"https://support.spotify.com/us/creators/article/spotify-partner-program/\",\"2\":\"https://support.google.com/youtube/answer/1311392\",\"3\":\"https://www.facebook.com/business/help/1348682518563619\",\"4\":\"https://help.x.com/en/using-x/creator-revenue-sharing\",\"5\":\"https://help.x.com/en/using-x/original-content-rewards\",\"6\":\"https://support.google.com/youtube/answer/6162278\",\"7\":\"https://support.google.com/youtube/answer/12504220\",\"8\":\"https://www.facebook.com/business/help/169845596919485\",\"9\":\"https://support.tiktok.com/en/business-and-creator/creator-rewards-program\"};\nconst rows=$input.all().map(x=>x.json);\nif(rows.length!==9||new Set(rows.map(r=>r.id)).size!==9)throw Error('Watched list changed. Verify before fetching.');\nreturn rows.map(r=>{\n if(!Number.isSafeInteger(r.id)||r.watch!==true||expected[r.id]!==r.url)throw Error('Source URL or identity changed');\n return {json:{id:r.id,Source:r.source,URL:r.url,Status:r.status,'Block Index':r.block_index,'Last Fingerprint':r.last_fingerprint,'Consecutive Failures':r.consecutive_failures,'AI Verdict':r.ai_verdict}};\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "name": "Policy evidence",
+      "id": "4141339a-1f30-4a67-8020-8ab75a9a2aee",
+      "position": [
+        1130,
+        192
+      ],
+      "parameters": {
+        "jsCode": "const snapshots={\"4\":{\"url\":\"https://help.x.com/en/using-x/creator-revenue-sharing\",\"digest\":\"07aadf2382d8d477e8765220c6efff9b79e24f66fa473b8f4ceae0bbd79bf260\",\"length\":8151,\"blocks\":75,\"time\":\"2026-12-27T11:00:49.846Z\",\"title\":\"Creator Revenue Sharing | X Help Center\",\"status\":200},\"5\":{\"url\":\"https://help.x.com/en/using-x/original-content-rewards\",\"digest\":\"b4a168920687f6b6c9fd10b44d943f4c5a0e8d33b7d4b1be9978e9265fea3100\",\"length\":19855,\"blocks\":137,\"time\":\"2026-12-27T11:01:05.968Z\",\"title\":\"Original Content Rewards | X Help Center\",\"status\":200},\"9\":{\"url\":\"https://www.tiktok.com/support/faq_detail?id=7581821550694013452&category=web_monetization\",\"time\":\"2026-12-27T22:59:56.367Z\",\"length\":9941,\"digest\":\"f4f53becd7ac689dd3ecade95c1373164b73e5274ed4caf57825245bac8e74fd\",\"markers\":[\"original\",\"qualified views\",\"eligible\",\"appeal\",\"10,000\",\"100,000\",\"one minute\"]}};\nconst r=$('One Source At A Time').first().json,x=$input.first().json;\nif(x.recId!==r.id||x.url!==r.URL)throw Error('Source mismatch');\nconst prior=snapshots[r.id]||null;\nconst failed=x.failed!==false||!x.block_count;\nconst changed=!failed&&(x.changed||x.first_sight||x.newly_volatile>0);\nconst pending=changed||r.Status==='Changed — unreviewed'||r.id===8;\nconst coverage=failed?'UNVERIFIED':changed?'COMPARE':'CAPTURED';\nconst note='[OS29 '+coverage+'] '+String(x.note||'').slice(0,330)+(failed&&prior?' Last independent receipt '+prior.time+' SHA256 '+prior.digest+'. Historical evidence only.':'');\nconst prev=String(r['AI Verdict']||'');\nreturn [{json:{id:r.id,source:r.Source,url:r.URL,coverage,blocks:x.block_count||0,review:pending,archived:prior,last_checked:x.now,status:pending?'Changed — unreviewed':(failed?'Fetch failing':'Stable'),consecutive_failures:failed?Number(r['Consecutive Failures']||0)+1:0,ai_verdict:prev.startsWith(note)?prev:(note+'\\n'+prev).slice(0,60000)}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "name": "Scheduled run?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1350,
+        192
+      ],
+      "parameters": {
+        "looseTypeValidation": true,
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "needsrender",
+              "leftValue": "={{ $('Daily 06:00 Scan').isExecuted && ['production','trigger'].includes($execution.mode) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "40a1c3fe-00b1-49fe-8b04-9255a520f39c",
+      "notes": "Plain HTTP failed for this source, so give it a second chance through a renderer before reporting it unwatched."
+    }
+  ],
+  "connections": {
+    "Daily 06:00 Scan": {
+      "main": [
+        [
+          {
+            "node": "Get Watched Sources",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Watched Sources": {
+      "main": [
+        [
+          {
+            "node": "Validate native watch list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Policy Page": {
+      "main": [
+        [
+          {
+            "node": "Fingerprint & Compare",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fingerprint & Compare": {
+      "main": [
+        [
+          {
+            "node": "Policy evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Moved?": {
+      "main": [
+        [
+          {
+            "node": "Preserve policy baseline",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Newly Volatile?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Assessment Prompt": {
+      "main": [
+        [
+          {
+            "node": "Token Budget: Assessment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Assessment": {
+      "main": [
+        [
+          {
+            "node": "Record Change",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Change": {
+      "main": [
+        [
+          {
+            "node": "Notify: Change",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One Source At A Time": {
+      "main": [
+        [
+          {
+            "node": "Sweep Complete",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fetch Policy Page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Checked": {
+      "main": [
+        [
+          {
+            "node": "One Source At A Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Now": {
+      "main": [
+        [
+          {
+            "node": "Get Watched Sources",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assess Materiality (Gemini)": {
+      "main": [
+        [
+          {
+            "node": "Parse Assessment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs Render?": {
+      "main": [
+        [
+          {
+            "node": "Preserve policy baseline",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Text Moved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fingerprint Rendered": {
+      "main": [
+        [
+          {
+            "node": "Text Moved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Newly Volatile?": {
+      "main": [
+        [
+          {
+            "node": "Build Silencing Note",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fetch Failed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Silencing Note": {
+      "main": [
+        [
+          {
+            "node": "Record Silencing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Failed?": {
+      "main": [
+        [
+          {
+            "node": "Record Fetch Failure",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record Checked",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Fetch Failure": {
+      "main": [
+        [
+          {
+            "node": "One Source At A Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Firecrawl Render": {
+      "main": [
+        [
+          {
+            "node": "Fingerprint Rendered",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Token Budget: Assessment": {
+      "main": [
+        [
+          {
+            "node": "Assess Materiality (Gemini)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify: Change": {
+      "main": [
+        [
+          {
+            "node": "One Source At A Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Silencing": {
+      "main": [
+        [
+          {
+            "node": "Notify: Silencing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify: Silencing": {
+      "main": [
+        [
+          {
+            "node": "One Source At A Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preserve policy baseline": {
+      "main": [
+        [
+          {
+            "node": "Record Fetch Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate native watch list": {
+      "main": [
+        [
+          {
+            "node": "One Source At A Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Policy evidence": {
+      "main": [
+        [
+          {
+            "node": "Scheduled run?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scheduled run?": {
+      "main": [
+        [
+          {
+            "node": "Record Checked",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "One Source At A Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "versionId": "ad8007ee-d873-4463-bafb-a0526728129f",
+  "active": true,
+  "workflowId": "vpe8TglGmFwz4YRu",
+  "settings": {
+    "timezone": "America/New_York",
+    "errorWorkflow": "GbeNilHQzjmoWDz3"
+  }
+}

@@ -17,6 +17,13 @@ const TABLES = [
   { show: 'NCO', tableRef: 'DSH1tn4TZjzAEKxp', node: 'Get NCO Idea Rows' }
 ];
 const s = (v) => (v === null || v === undefined) ? '' : String(v).trim();
+// Ruling 2026-11-30: a row with no primary_subject is searched by its title plus the first two
+// sentences of its idea, not the title alone. Titles are written to be clicked, not searched.
+function ideaHint(idea) {
+  const t = s(idea).replace(/^PRIORITY[^.]*\.\s*/i, '');
+  const two = t.split(/(?<=[.!?])\s+/).filter(Boolean).slice(0, 2).join(' ');
+  return two.length > 180 ? two.slice(0, 180).replace(/\s+\S*$/, '') : two;
+}
 function sourcesOk(raw) {
   let list = null;
   try { list = JSON.parse(s(raw)); } catch (e) { return false; }
@@ -27,6 +34,8 @@ for (const t of TABLES) {
   rows.push(...$(t.node).all().map(i => i.json)
     .filter(j => j.id !== undefined && s(j.status) === 'Idea' && s(j.package_locked) && !sourcesOk(j.sources) && !pausedNote(j.research_note))
     .sort((a, b) => Number(a.id) - Number(b.id))
+    .filter(j=>!String(j.sources||'').trim()||String(j.sources).trim()==='[]')
+    .map((j,k,a)=>a[(k+MAX_ROWS*Math.max(0,Math.floor((today-Date.UTC(2026,11,27))/86400000)))%a.length])
     .slice(0, MAX_ROWS)
     .map(j => ({ ...j, __show: t.show, __tableRef: t.tableRef })));
 }
@@ -39,5 +48,5 @@ return rows.map(j => ({ json: {
   idea: s(j.idea),
   primary_subject: s(j.primary_subject),
   notes: s(j.notes),
-  searchQuery: (s(j.primary_subject) || s(j.topic)) + ' 2026 report data -site:linkedin.com -site:instagram.com -site:facebook.com -site:tiktok.com -site:x.com -site:youtube.com'
+  searchQuery: (s(j.primary_subject) || [s(j.topic) || s(j.video_title), ideaHint(j.idea)].filter(Boolean).join(' ')) + ' 2026 report data -site:linkedin.com -site:instagram.com -site:facebook.com -site:tiktok.com -site:x.com -site:youtube.com'
 } }));

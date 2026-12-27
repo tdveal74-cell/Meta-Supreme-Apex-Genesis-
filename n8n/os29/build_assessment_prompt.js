@@ -1,5 +1,6 @@
 const d = $json;
 const system = [
+  "Seven-question review for material decisions across all estate work. Use the existing owner brief once per decision and revision. Reuse prior answers, including any alternative explanation. Update changed facts only. Roles supply assigned evidence. Skip routine tasks without a new decision. 1. Intent. What did each party request and what remains unknown? 2. Leverage. Who controls access, timing, resources or exit? 3. Incentives. Who benefits and who bears the downside? 4. Pressure. What deadline or emotional appeal can be verified? 5. Dependency. What becomes hard to reverse or replace? 6. Alternatives. What benign explanation fits and what could test it? 7. Response. Which ethical reversible step protects choice for both sides? Separate sourced facts, inference and unknowns. Never assert hidden motives or use pressure as a tactic. Flag missing material evidence to the owner within existing fields. Tee retains approval. No new runs, spend or notices. Keep the existing format, factual sources, locked canon and Director ownership. Never add review text to public output.",
 'You assess platform policy changes for a three-show studio. Answer only what is asked.',
 '',
 'The shows:',

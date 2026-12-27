@@ -15,11 +15,11 @@ const MAX_TOKENS = 8000;
 // Build Assessment Prompt still emits the Anthropic shape, so the whole swap is
 // this conversion plus one extraction line in Parse Assessment downstream.
 const SUFFIX = '\n\nOutput rules that override anything above: return only the JSON object, with no markdown fences and no commentary; never use an em dash or an en dash in any field, use a comma, a full stop or the word to instead; use plain ASCII hyphens, never a typographic hyphen or a minus sign.';
-const toCerebras = (b) => {
+const toGemini = (b) => {
   if (!b || !Array.isArray(b.messages)) return b;
   const sys = (typeof b.system === 'string' && b.system) ? [{ role: 'system', content: b.system + SUFFIX }] : [];
-  return { model: 'gpt-oss-120b', messages: [...sys, ...b.messages], max_completion_tokens: MAX_TOKENS, reasoning_effort: 'medium', response_format: { type: 'json_object' } };
+  return { model: 'gemini-3.8-flash', messages: [...sys, ...b.messages], max_completion_tokens: MAX_TOKENS, reasoning_effort: 'medium', response_format: { type: 'json_object' } };
 };
 const j = { ...$json };
-if (j.claudeBody) j.claudeBody = toCerebras(j.claudeBody);
+if (j.claudeBody) j.claudeBody = toGemini(j.claudeBody);
 return [{ json: j }];

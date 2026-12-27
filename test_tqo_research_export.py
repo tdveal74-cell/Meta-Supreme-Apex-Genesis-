@@ -1,13 +1,8 @@
 """TQO Research, read from its record rather than described.
 
 ``n8n/tqo-research/workflow.json`` is the active version of TQO Research
-(``0zLNB34UOOTq6mck``) as it was read back after the publish on 2026-10-07,
-and the ``.js`` files beside it are its Code node bodies, named after the
-nodes in snake case. This module fails when a body drifts from its record, and
-it pins the promises the stage makes about the row: it writes only the
-``sources`` and ``research_note`` columns, never ``status``, back to the table
-the row came from, and it reads Idea rows from both ``tqo_content`` and
-``nco_content``. The behaviour of the bodies is tested by
+(``0zLNB34UOOTq6mck``) from the active readback. The disabled writer retains its two-column contract.
+The behaviour of the bodies is tested by
 ``n8n/tqo-research/research.test.mjs`` in the standalone job.
 """
 
@@ -21,6 +16,15 @@ RECORD = json.loads((HERE / "workflow.json").read_text())
 NODES = {node["name"]: node for node in RECORD["nodes"]}
 
 MIRRORS = {
+    "Local evidence checks": "local_evidence_checks.js",
+    "Local Script Doctor": "local_script_doctor.js",
+    "Publisher selection": "publisher_selection.js",
+    "Evidence only - approval required": "evidence_only_approval_required.js",
+    "Free source batches": "free_source_batches.js",
+    "Normalize extract reply": "normalize_extract_reply.js",
+    "Normalize extract retry": "normalize_extract_retry.js",
+    "Normalize doctor reply": "normalize_doctor_reply.js",
+    "Normalize doctor retry": "normalize_doctor_retry.js",
     "Credit Floor": "credit_floor.js",
     "Rows Needing Sources": "rows_needing_sources.js",
     "Build Extract Prompt": "build_extract_prompt.js",
@@ -64,7 +68,7 @@ def test_it_runs_daily_at_0940_utc_and_alarms_through_the_shared_handler() -> No
     assert RECORD["settings"]["errorWorkflow"] == "GbeNilHQzjmoWDz3"
 
 
-def test_the_balance_is_read_before_any_row_is() -> None:
+def test_free_route_bypasses_paid_nodes_and_preserves_the_dormant_floor() -> None:
     edges = {src: [e["node"] for branch in v.get("main", []) for e in (branch or [])] for src, v in RECORD["connections"].items()}
     assert edges["Firecrawl Balance"] == ["Credit Floor"]
     assert edges["Credit Floor"] == ["Get TQO Idea Rows"]
@@ -75,4 +79,15 @@ def test_the_balance_is_read_before_any_row_is() -> None:
     for name in ("Get TQO Idea Rows", "Get NCO Idea Rows"):
         assert NODES[name].get("alwaysOutputData") is True, name
     for trigger in ("Run Research by Hand", "Daily 09:40Z Research"):
-        assert edges[trigger] == ["Firecrawl Balance"]
+        assert edges[trigger] == ["Get TQO Idea Rows"]
+        seen = set()
+        queue = [trigger]
+        while queue:
+            name = queue.pop()
+            if name not in seen:
+                seen.add(name)
+                queue.extend(edges.get(name, []))
+        assert "Local Script Doctor" in seen
+        assert "Write Research to Row" not in seen
+        assert not any("Firecrawl" in key or "Claude" in key for key in seen)
+    assert NODES["Write Research to Row"]["disabled"] is True

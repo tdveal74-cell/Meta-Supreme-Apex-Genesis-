@@ -15,5 +15,5 @@ const system = [
 ].join(' ');
 const user = 'EPISODE TOPIC: ' + row.topic + '\nANGLE: ' + row.angle + '\nIDEA: ' + row.idea + '\n\nSOURCES:\n' +
   list.map((s, i) => '[' + i + '] PUBLISHER: ' + s.publisher + '\nORIGIN OF THE FIGURE: ' + s.origin + (s.primary ? ' (the publisher itself)' : '') + '\nURL: ' + s.url + '\nQUOTE: "' + (s.quote_text || s.quote) + '"\nCLAIM: ' + s.claim).join('\n\n');
-const body = { model: 'gpt-oss-120b', messages: [{ role: 'system', content: system }, { role: 'user', content: user }], max_completion_tokens: 4000, reasoning_effort: 'medium', response_format: { type: 'json_object' } };
+const body = { model: 'gemini-3.8-flash', messages: [{ role: 'system', content: system }, { role: 'user', content: user }], max_completion_tokens: 4000, reasoning_effort: 'medium', response_format: { type: 'json_object' } };
 return [{ json: { id: $input.first().json.id, show: $input.first().json.show, tableRef: $input.first().json.tableRef, checked: list, dropped: $input.first().json.dropped, body: body } }];
