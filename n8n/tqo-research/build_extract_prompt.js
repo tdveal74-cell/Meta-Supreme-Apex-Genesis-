@@ -4,6 +4,14 @@
 // text character for character.
 const row = $('One Row at a Time').first().json;
 const r = $input.first().json || {};
+// First lines in Build Extract Prompt, after const r, before const raw.
+const hasList = Array.isArray(r.data) || Array.isArray(r.data?.web) || Array.isArray(r.web);
+if (!hasList || r.error || r.errors || (r.success !== undefined && r.success !== true)
+    || (r.statusCode !== undefined && r.statusCode !== 200)
+    || r.data?.error || r.data?.success === false) {
+  throw new Error('Research provider unavailable or malformed response. Hold before row write.');
+}
+
 const raw = Array.isArray(r.data) ? r.data : (r.data && Array.isArray(r.data.web) ? r.data.web : (Array.isArray(r.web) ? r.web : []));
 const PAGE_CHARS = 8000;
 const pages = [];
@@ -29,5 +37,5 @@ const system = [
 ].join(' ');
 const user = 'EPISODE TOPIC: ' + row.topic + '\nANGLE: ' + row.angle + '\nIDEA: ' + row.idea + '\n\n' +
   pages.map(p => '=== PAGE ' + p.n + ' ===\nURL: ' + p.url + '\nTITLE: ' + p.title + '\nTEXT:\n' + p.markdown.slice(0, PAGE_CHARS)).join('\n\n');
-const body = { model: 'gpt-oss-120b', messages: [{ role: 'system', content: system }, { role: 'user', content: user }], max_completion_tokens: 8000, reasoning_effort: 'medium', response_format: { type: 'json_object' } };
+const body = { model: 'gemini-3.8-flash', messages: [{ role: 'system', content: system }, { role: 'user', content: user }], max_completion_tokens: 8000, reasoning_effort: 'medium', response_format: { type: 'json_object' } };
 return [{ json: { id: row.id, show: row.show, tableRef: row.tableRef, hasPages: true, pages: pages, body: body } }];

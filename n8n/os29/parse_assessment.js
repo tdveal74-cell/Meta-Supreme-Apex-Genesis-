@@ -25,13 +25,13 @@ try {
   parseError = String(err.message || err);
 }
 // gpt-oss-120b emits typographic hyphens in prose: probe execution 217 returned
-// "non<U+2011>compliance" with a NON-BREAKING HYPHEN. U+2010, U+2011 and U+2212
+// "non‑compliance" with a NON-BREAKING HYPHEN. U+2010, U+2011 and U+2212
 // are the same character as an ASCII hyphen typographically, so folding them is
 // lossless. Em and en dashes are deliberately NOT folded here. A dash between
 // digits can be a range, and rewriting one invents a number that was never
 // written. The system prompt asks the model not to emit those; if one lands it
 // lands visible in a line a human reads, rather than silently rewritten.
-const ascii = function (s) { return String(s == null ? '' : s).replace(/[\u2010\u2011\u2212]/g, '-'); };
+const ascii = function (s) { return String(s == null ? '' : s).replace(/[‐‑−]/g, '-'); };
 const material = a ? a.material === true : null;
 const stamp = new Date().toISOString();
 let assessment;
@@ -42,7 +42,7 @@ if (a) {
     a.headline || '(no headline)',
     '',
     'affects: ' + (Array.isArray(a.affects) && a.affects.length ? a.affects.join(', ') : 'none'),
-    'OS 28 gate: ' + (a.gate || 'none'),
+    'OS 29 gate: ' + (a.gate || 'none'),
     'action: ' + (a.action || 'none'),
     '',
     'source: ' + d.source,
