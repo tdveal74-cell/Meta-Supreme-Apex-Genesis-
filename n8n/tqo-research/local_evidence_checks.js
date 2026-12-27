@@ -1,3 +1,21 @@
+function plainText(html){
+ if(html.length>2000000)return '';
+ const out=[],stack=[];
+ const tags=/<(\/?)([a-z][a-z0-9]*)\b[^<>]*>|<[^<>]*>/gi;
+ let start=0,t;
+ while((t=tags.exec(html))){
+  if(!stack.length)out.push(html.slice(start,t.index));
+  const tag=(t[2]||'').toLowerCase();
+  if(['script','style','svg','footer','nav'].includes(tag)){
+   if(t[1]){if(stack.at(-1)===tag)stack.pop();}
+   else if(!/\/>$/.test(t[0]))stack.push(tag);
+  }
+  start=tags.lastIndex;
+ }
+ if(stack.length)return '';
+ out.push(html.slice(start));
+ return out.join(' ').replace(/\s+/g,' ').trim();
+}
 const crypto=require('crypto');
 const trusted={'NCO':['www.army.mil','www.armyupress.army.mil'],'TQO':['www.nist.gov','www.bls.gov','www.census.gov','learn.microsoft.com','developers.google.com','www.ffmpeg.org','ffmpeg.org']};
 return $input.all().map(({json:r},i)=>{
@@ -12,7 +30,7 @@ return $input.all().map(({json:r},i)=>{
   const j=item.pairedItem?.item,s=publisher[j],v=item.json;
   if(!Number.isInteger(j)||!s||s.url!==r.url||s.origin!==r.origin||!s.assignments.some(match)||v.statusCode!==200||v.error)return false;
   const raw=String(v.body||v.data||'');
-  const cleaned=raw.replace(/<(script|style|nav|footer|svg)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+ const cleaned=plainText(raw);
   return text.length>=850&&cleaned===text&&crypto.createHash('sha256').update(raw).digest('hex')===r.digest;
  });
  if(!verified)reasons.push('unbound source or digest');

@@ -41,3 +41,22 @@ for(const entry of prep({all:()=>list})){
  assert.equal(y[0].json.failed,true);
 }
 console.log("Local doctor, isolation, identity and nine unrelated-page tests passed");
+const hold=code(r,"Free source batches")({all:()=>[{json:row},{json:{...row,id:12,topic:"private edit"}}]});
+assert.equal(hold.length,2);
+assert(hold.every(h=>h.json.reason==="PLAN_MISMATCH"&&!h.json.query&&!h.json.topic&&h.json.release===false));
+assert.deepEqual(r.connections["Planned query?"].main[1],[]);
+const hints=code(r,"Rows Needing Sources")(null,k=>({all:()=>k.includes("TQO")?[{},false,"invalid","[{}]","[]"].map((sources,id)=>({json:{sources,id,status:"Idea",package_locked:true,idea:"PRIORITY 1: Keep this. Second. Third."}})):[]}));
+assert.equal(hints.length,1);
+assert(hints[0].json.searchQuery.startsWith("Keep this. Second."));
+const broken={...page,json:{...page.json,body:"<nav>".repeat(80000)+body}};
+const fail=code(r,"Evidence only - approval required")({all:()=>[broken]},node,req);
+assert(fail.every(v=>v.json.sourceState==="UNVERIFIED"));
+assert.equal(code(r,"Publisher selection")({all:()=>[{pairedItem:{item:0},json:{results:[{url:s.url},{url:s.url+"2"}]}}]},()=>({all:()=>[{json:query}]})).length,1);
+console.log("Plan holds, existing sources, hints, malformed pages and request cap passed");
+for(const extra of [{credits:500},{status:"ok"},{status:204},{statusCode:429}]){
+ assert.throws(()=>code(r,"Credit Floor")({first:()=>({json:{remainingCredits:500,...extra}})}));
+}
+for(const origin of ["learn.microsoft.com","developers.google.com"]){
+ const x=code(r,"Local evidence checks")({all:()=>[{json:{...candidate,origin}}]},node,req);
+ assert(x[0].json.reasons.includes("vendor conflict"));
+}

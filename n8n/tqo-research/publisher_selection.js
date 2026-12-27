@@ -1,4 +1,4 @@
-const requests=$('Free source batches').all(),urls=new Map();
+const requests=$('Planned query?').all(0),urls=new Map();
 const safe=['www.army.mil','www.armyupress.army.mil','www.nist.gov','www.bls.gov','www.census.gov','learn.microsoft.com','developers.google.com','ffmpeg.org','www.ffmpeg.org'];
 for(const item of $input.all()){
  const j=item.pairedItem?.item;

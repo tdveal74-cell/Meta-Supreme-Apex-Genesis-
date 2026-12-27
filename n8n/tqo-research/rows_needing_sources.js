@@ -20,7 +20,7 @@ const s = (v) => (v === null || v === undefined) ? '' : String(v).trim();
 // Ruling 2026-11-30: a row with no primary_subject is searched by its title plus the first two
 // sentences of its idea, not the title alone. Titles are written to be clicked, not searched.
 function ideaHint(idea) {
-  const t = s(idea).replace(/^PRIORITY[^.]*\.\s*/i, '');
+  const t = s(idea).replace(/^PRIORITY\b(?:\s+\d+)?(?:\s*[:.-])?\s*/i, '');
   const two = t.split(/(?<=[.!?])\s+/).filter(Boolean).slice(0, 2).join(' ');
   return two.length > 180 ? two.slice(0, 180).replace(/\s+\S*$/, '') : two;
 }
@@ -34,7 +34,7 @@ for (const t of TABLES) {
   rows.push(...$(t.node).all().map(i => i.json)
     .filter(j => j.id !== undefined && s(j.status) === 'Idea' && s(j.package_locked) && !sourcesOk(j.sources) && !pausedNote(j.research_note))
     .sort((a, b) => Number(a.id) - Number(b.id))
-    .filter(j=>!String(j.sources||'').trim()||String(j.sources).trim()==='[]')
+    .filter(j=>j.sources==null||typeof j.sources==='string'&&(!j.sources.trim()||j.sources.trim()==='[]')||Array.isArray(j.sources)&&!j.sources.length)
     .map((j,k,a)=>a[(k+MAX_ROWS*Math.max(0,Math.floor((today-Date.UTC(2026,11,27))/86400000)))%a.length])
     .slice(0, MAX_ROWS)
     .map(j => ({ ...j, __show: t.show, __tableRef: t.tableRef })));

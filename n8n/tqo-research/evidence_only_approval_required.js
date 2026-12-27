@@ -1,9 +1,27 @@
+function plainText(html){
+ if(html.length>2000000)return '';
+ const out=[],stack=[];
+ const tags=/<(\/?)([a-z][a-z0-9]*)\b[^<>]*>|<[^<>]*>/gi;
+ let start=0,t;
+ while((t=tags.exec(html))){
+  if(!stack.length)out.push(html.slice(start,t.index));
+  const tag=(t[2]||'').toLowerCase();
+  if(['script','style','svg','footer','nav'].includes(tag)){
+   if(t[1]){if(stack.at(-1)===tag)stack.pop();}
+   else if(!/\/>$/.test(t[0]))stack.push(tag);
+  }
+  start=tags.lastIndex;
+ }
+ if(stack.length)return '';
+ out.push(html.slice(start));
+ return out.join(' ').replace(/\s+/g,' ').trim();
+}
 const crypto=require('crypto'),ref=$('Publisher selection').all(),results=[];
 for(const item of $input.all()){
  const j=item.pairedItem?.item;
  if(!Number.isInteger(j)||!ref[j]) throw Error('Missing publisher identity');
  const s=ref[j].json,v=item.json,body=String(v.body||v.data||'');
- const clean=body.replace(/<(script|style|nav|footer|svg)\b[^>]*>[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+ const clean=plainText(body);
  const ok=!v.error&&v.statusCode===200&&/<\/html>/i.test(body)&&clean.length>=850&&!/captcha challenge|access denied|verify you are human/i.test(clean.slice(0,400));
  for(const a of s.assignments){
  const words=a.terms.split(' ').filter(w=>w.length>=3);
