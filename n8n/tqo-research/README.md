@@ -6,7 +6,7 @@ Both triggers select eligible locked Idea rows. Existing nonempty source records
 
 Local evidence checks bind the page hash, original response, row, topic and query. The local reader can veto. The final node rejects incomplete, conflicting and unsupported sources even if the reader approves. A favorable vote allows owner review only. The writer is disabled. No release gate is changed.
 
-Execution 13008 reached the local doctor for four rows and rejected all four. No unattended result is inferred. The legacy provider path is disconnected. Its balance parser and search error guard are retained for regression testing. Do not reconnect it without authorization and request budgeting.
+Execution 13009 reached the local doctor for four rows and rejected all four. No unattended result is inferred. The legacy provider path is disconnected. Its balance parser and search error guard are retained for regression testing. Do not reconnect it without authorization and request budgeting.
 
 Run node n8n/tqo-research/research.test.mjs and node n8n/tqo-research/local.test.mjs and the root export test. All three run offline.
 

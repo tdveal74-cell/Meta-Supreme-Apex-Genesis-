@@ -60,3 +60,10 @@ for(const origin of ["learn.microsoft.com","developers.google.com"]){
  const x=code(r,"Local evidence checks")({all:()=>[{json:{...candidate,origin}}]},node,req);
  assert(x[0].json.reasons.includes("vendor conflict"));
 }
+for(const html of [body.slice(6),...["script","style","nav","footer"].map(k=>body.replace("<body>","<body><"+k+"/>").replace("</body>","</"+k+"></body>"))]){
+ const bad={...page,json:{...page.json,body:html}};
+ const rejected=code(r,"Evidence only - approval required")({all:()=>[bad]},node,req);
+ assert.equal(rejected[0].json.sourceState,"UNVERIFIED");
+ refs["Free publisher HTTP"]=[bad];
+ assert.equal(verdict(rejected[0].json),"REJECT");
+}

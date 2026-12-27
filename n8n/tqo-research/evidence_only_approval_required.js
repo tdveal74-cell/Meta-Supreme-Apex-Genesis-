@@ -1,5 +1,10 @@
 function plainText(html){
- if(html.length>2000000)return '';
+ if(html.length>2000000||!/<html(?:\s[^<>]*)?>/i.test(html)||!/<\/html>/i.test(html))return '';
+ const startTag=/<html(?:\s[^<>]*)?>/i.exec(html);
+ const endTag=html.search(/<\/html>/i);
+ if(endTag<=startTag.index||/\/>$/.test(startTag[0]))return '';
+ if(/<(?:script|style|nav|footer|svg)\b/i.test(html.slice(0,startTag.index)))return '';
+ html=html.slice(startTag.index+startTag[0].length,endTag);
  const out=[],stack=[];
  const tags=/<(\/?)([a-z][a-z0-9]*)\b[^<>]*>|<[^<>]*>/gi;
  let start=0,t;
@@ -8,7 +13,8 @@ function plainText(html){
   const tag=(t[2]||'').toLowerCase();
   if(['script','style','svg','footer','nav'].includes(tag)){
    if(t[1]){if(stack.at(-1)===tag)stack.pop();}
-   else if(!/\/>$/.test(t[0]))stack.push(tag);
+   else if(/\/>$/.test(t[0])){if(tag!=='svg')return '';}
+   else stack.push(tag);
   }
   start=tags.lastIndex;
  }
