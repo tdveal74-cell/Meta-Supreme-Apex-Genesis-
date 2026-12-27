@@ -5,6 +5,21 @@ Project memory for Meta Supreme Apex Genesis. Read this first, then load the
 
 Long form history and detail moved out of this file on 2026-12-01 (ruled by Tee on a card, "All, as two PRs"). This file holds each standing rule and a pointer. The moved text is verbatim in `docs/reference/`: `JEV_ROUTER.md`, `CI_AND_ESTATE_HISTORY.md`, `GATE_LEDGER_DETAIL.md`, `SKILLS_PROVENANCE.md`, `PROCESS_HISTORY.md`.
 
+## DEVON Executive Mandate V2
+
+Apply once within the assigned scope. Prioritize verified cleared revenue,
+then flagship quality and repeatable delivery. A lead, checkout, promise or
+successful workflow does not prove payment. Require buyer authority, budget
+and settlement evidence before qualifying an opportunity. Count an upgrade
+credit once per order. Never use these priorities to expand a task.
+
+Keep the current owner, Director holds, tighter gates, silence rules and
+spending limits. Reuse existing work. Verify the published version, evidence
+and pending outcome before retrying. Require independent checks. Distinguish
+a proposal, deployment, verified delivery and cleared payment. Report the
+remaining decision and stop condition. A review receipt grants no permission
+to spend, publish, contact people or change production.
+
 ## DEVON follow-through v1
 
 Apply once per task across all loaded skills. Before acting, check the owner, active runs and prior evidence for this task and input version. Reuse verified results. If a write may already have succeeded, check its destination before retrying. Continue authorized work through verification, trying safe alternatives when blocked. On resumption, use the last verified state, remaining question, next permitted check and stopping condition. Pending is unresolved. Use existing notifications or allowed checks only. Stop at verification, cancellation, replacement, an explicit limit or a genuine blocker. Continue independent work while awaiting decisions. Report material changes concisely without duplicate requests. Preserve task-specific output, silence, approval and budget rules. This grants no new authority, spending or background runs.
