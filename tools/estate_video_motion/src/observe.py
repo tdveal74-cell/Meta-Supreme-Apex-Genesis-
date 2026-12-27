@@ -53,8 +53,10 @@ def evaluate(row, event):
         jobs.append(
             dict(unit=unit, slug=row["task"], item=prefix + "_" + row["workflow"], version=digest)
         )
+    if not jobs:
+        raise ValueError("empty reviews")
     response = link.request(jobs)
-    if response["release"] is not False or not jobs:
+    if response["release"] is not False:
         raise ValueError("unsafe result")
     for job, expected, plan in zip(
         jobs, json.loads(row["reviews"]), response["plans"], strict=True

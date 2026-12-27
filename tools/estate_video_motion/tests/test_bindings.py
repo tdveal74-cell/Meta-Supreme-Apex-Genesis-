@@ -69,3 +69,14 @@ class BindingTest(unittest.TestCase):
         self.assertEqual(
             b.event_patch(row, event), dict(last_run="10", result="success")
         )
+
+    def test_empty_review_never_requests_catalog(self):
+        from unittest.mock import Mock, patch
+
+        import observe
+
+        client = Mock()
+        with patch.dict(sys.modules, {"link": client}):
+            with self.assertRaisesRegex(ValueError, "empty reviews"):
+                observe.evaluate({"reviews": "[]"}, {"id": 1})
+        client.request.assert_not_called()
