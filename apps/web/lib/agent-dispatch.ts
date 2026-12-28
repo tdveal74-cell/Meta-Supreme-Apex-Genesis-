@@ -4,6 +4,8 @@ export type DispatchTask = {
   task_id: string; goal: string; state: string; current_step: number;
   plan: { steps: { title?: string; approval_request_id?: string; tool_call?: unknown }[] };
   context?: { max_steps?: number; parent_task_id?: string };
+  owner_handoff?: { next_action: string; workflow_url?: string; lookup_key?: string } | null;
+  outcome?: { plan_finished: boolean; declared_checks: string; final_approval: string };
   final_summary?: string; failure_reason?: string;
 };
 
@@ -45,4 +47,8 @@ export async function dispatchRequest(base: string, token: string, path: string,
     throw new Error(typeof data.detail === "string" ? data.detail : `Request refused (HTTP ${response.status}).`);
   }
   return response.json();
+}
+
+export function estateWorkflowUrl(value: unknown): value is string {
+  return typeof value === "string" && /^https:\/\/n8n\.editforge\.online\/workflow\/[A-Za-z0-9_-]+$/.test(value);
 }

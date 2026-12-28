@@ -11,6 +11,7 @@ from services.agent_runtime.contracts import (
     AgentTask,
     EffectStatus,
     Observation,
+    PlanStep,
     RuntimeResult,
     StepState,
     TaskCheckpoint,
@@ -143,6 +144,7 @@ class AgentRuntime:
         soul: Optional["SoulLayer"] = None,
         result_recorder: Optional[Callable[..., Awaitable[Dict[str, Any]]]] = None,
         cancellation_check: Optional[Callable[[], Awaitable[Optional[str]]]] = None,
+        effect_handoff: Optional[Callable[[AgentTask, PlanStep], Awaitable[Optional[dict]]]] = None,
     ) -> None:
         self.planner = planner
         self.tools = tools
@@ -154,6 +156,7 @@ class AgentRuntime:
         self.soul = soul
         self.result_recorder = result_recorder
         self.cancellation_check = cancellation_check
+        self.effect_handoff = effect_handoff
 
     async def create_task(
         self,
@@ -229,7 +232,7 @@ class AgentRuntime:
             if (
                 result.approval_token
                 or result.task.done
-                or result.task.state is TaskState.WAITING_APPROVAL
+                or result.task.state in {TaskState.WAITING_APPROVAL, TaskState.WAITING_OWNER}
             ):
                 break
         return result
@@ -254,6 +257,9 @@ class AgentRuntime:
                 cancelled = self.cancel(task_id, reason=reason)
                 return RuntimeResult(task=cancelled, message="schedule cancelled before next step")
 
+        if task.state is TaskState.WAITING_OWNER and task.owner_handoff:
+            return RuntimeResult(task=task, message=task.owner_handoff["next_action"])
+
         step = task.active_step
         if step is None:
             self._complete(task)
@@ -269,6 +275,15 @@ class AgentRuntime:
             return RuntimeResult(task=task, message=task.failure_reason)
 
         binding: Optional[str] = None
+        if spec.approval_required and self.effect_handoff is not None:
+            handoff = await self.effect_handoff(task, step)
+            if handoff is not None:
+                task.state = TaskState.WAITING_OWNER
+                task.owner_handoff = handoff
+                task.touch()
+                self.store.put(task)
+                return RuntimeResult(task=task, message=handoff["next_action"])
+
         if spec.approval_required:
             binding = approval_binding(
                 task_id=task.task_id,
@@ -391,6 +406,13 @@ class AgentRuntime:
         )
         task.observations.append(observation)
 
+        if spec.name == "n8n.dispatch" and isinstance((result.metadata or {}).get("estate_handoff"), dict):
+            task.owner_handoff = dict(result.metadata["estate_handoff"])
+            task.state = TaskState.WAITING_OWNER
+            task.touch()
+            self.store.put(task)
+            return RuntimeResult(task=task, message=task.owner_handoff["next_action"])
+
         if not result.ok:
             step.state = StepState.FAILED
             task.state = TaskState.FAILED
@@ -436,6 +458,10 @@ class AgentRuntime:
         if checkpoint is None:
             raise AgentRuntimeError(f"unknown checkpoint: {checkpoint_id}")
 
+        if task.owner_handoff and task.active_step and task.active_step.tool_call.name == "n8n.dispatch":
+            if any(item.step_id == task.active_step.step_id for item in task.observations[checkpoint.observation_count:]):
+                raise AgentRuntimeError("An external submission may already exist. Reconcile its owner before rollback.")
+
         for index in range(
             checkpoint.current_step,
             min(task.current_step, len(task.plan.steps)),
@@ -457,6 +483,7 @@ class AgentRuntime:
         del task.observations[checkpoint.observation_count :]
         task.state = TaskState.PLANNED if task.current_step == 0 else TaskState.RUNNING
         task.failure_reason = ""
+        task.owner_handoff = None
         task.final_summary = ""
         task.verification = {"verdict": "UNVERIFIED", "scope": "declared_checks_only", "reason": "task rewound"}
         task.touch()

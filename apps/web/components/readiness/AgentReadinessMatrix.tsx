@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { API_BASE } from "@/lib/api-base";
+import { estateWorkflowUrl } from "@/lib/agent-dispatch";
 import { PINNED_TOOL_COUNT } from "./pinned-tool-risk.ts";
 import {
   TASK_STATES,
@@ -47,8 +48,8 @@ import {
  *                                  name.
  *
  * The spec also guessed the states were IDLE, THINKING, EXECUTING, BLOCKED and
- * FAILED. The code defines planned, running, waiting_approval, completed,
- * failed and cancelled. This renders the six the code defines.
+ * FAILED. The code defines planned, running, waiting_approval, waiting_owner, completed,
+ * failed and cancelled. This renders the states the code defines.
  *
  * Three display states are all real and all distinct: a failed request says so
  * and shows its status, a successful request that returned nothing says the
@@ -93,6 +94,7 @@ type MatrixRow = {
 const STATE_ORDER: readonly TaskState[] = [
   "running",
   "waiting_approval",
+  "waiting_owner",
   "planned",
   "failed",
   "cancelled",
@@ -103,7 +105,8 @@ const STATE_LABEL: Record<TaskState, string> = {
   planned: "PLANNED",
   running: "RUNNING",
   waiting_approval: "WAITING APPROVAL",
-  completed: "COMPLETED",
+  waiting_owner: "WAITING FOR OWNER",
+  completed: "PLAN FINISHED",
   failed: "FAILED",
   cancelled: "CANCELLED",
 };
@@ -111,6 +114,7 @@ const STATE_LABEL: Record<TaskState, string> = {
 const STATE_CLASS: Record<TaskState, string> = {
   running: "border-emerald-400/40 bg-emerald-400/[0.08] text-emerald-200",
   waiting_approval: "border-amber-400/40 bg-amber-400/[0.08] text-amber-200",
+  waiting_owner: "border-amber-400/40 bg-amber-400/[0.08] text-amber-200",
   planned: "border-sky-400/35 bg-sky-400/[0.06] text-sky-200",
   failed: "border-rose-400/40 bg-rose-400/[0.08] text-rose-200",
   cancelled: "border-[#3e617c] bg-white/[0.03] text-[#93a6b5]",
@@ -445,7 +449,7 @@ export function AgentReadinessMatrix({
 
           {counts.unrecognized > 0 && (
             <p className="mt-2 font-mono text-[11px] text-amber-300">
-              {counts.unrecognized} task(s) reported a state outside the six TaskState values. They
+              {counts.unrecognized} task(s) reported a state outside the recognized TaskState values. They
               are grouped separately below and their state is printed verbatim.
             </p>
           )}
@@ -510,6 +514,22 @@ export function AgentReadinessMatrix({
                             <p className="mt-0.5 font-mono text-[11px] text-[#718898]">
                               {task.task_id}
                             </p>
+                            {state === "completed" && task.outcome && (
+                              <p className="mt-1 text-[11px] text-[#93a6b5]">
+                                Declared checks {task.outcome.declared_checks.toLowerCase()}. Final approval {task.outcome.final_approval}.
+                              </p>
+                            )}
+                            {state === "waiting_owner" && task.owner_handoff && (
+                              <div className="mt-1 text-[11px] text-[#93a6b5]">
+                                <p>{task.owner_handoff.next_action}</p>
+                                {task.owner_handoff.lookup_key && <code className="break-all">{task.owner_handoff.lookup_key}</code>}
+                                {estateWorkflowUrl(task.owner_handoff.workflow_url) && (
+                                  <a className="block text-sky-300 underline" href={task.owner_handoff.workflow_url}>
+                                    Open owning workflow
+                                  </a>
+                                )}
+                              </div>
+                            )}
                             {task.failure_reason ? (
                               <p className="mt-0.5 text-[11px] text-rose-300/80" title={task.failure_reason}>
                                 {task.failure_reason}

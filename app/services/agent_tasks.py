@@ -60,9 +60,11 @@ from services.browser.http_fetcher import maybe_live_fetcher
 from services.code_worker.agent_adapter import CodeWorkerCapabilityAdapter
 from services.code_worker.client import CodeWorkerClient
 from services.editforge.agent_adapter import EditForgeCapabilityAdapter
+from services.editforge.estate_handoff import render_handoff, retry_handoff
 from services.github.agent_adapter import GitHubCapabilityAdapter
 from services.github.client import GitHubRESTClient
 from services.intelligence.council_adapter import CouncilCapabilityAdapter
+from services.n8n_actions import estate_intake
 from services.n8n_actions.agent_adapter import N8NActionCapabilityAdapter
 from services.n8n_actions.client import N8NActionClient
 from services.notion.agent_adapter import NotionCapabilityAdapter
@@ -212,6 +214,33 @@ async def _read_editforge_execution(
     return await _editforge_client().execution(command_id, poll=poll)
 
 
+async def _media_handoff(task: AgentTask, step: PlanStep) -> Optional[dict]:
+    call = step.tool_call
+    scoped_key = task.context.get("estate_work_key")
+    if (call.name == "n8n.dispatch" and scoped_key is not None
+            and call.arguments.get("action") != "spine.echo" and call.arguments.get("work_key") != scoped_key):
+        return estate_intake.held("The plan must carry the same work key as the estate task before dispatch.")
+    if call.name == "n8n.dispatch" and estate_intake.is_estate_dispatch(call.arguments):
+        try:
+            body = estate_intake.intake_body(call.arguments)
+        except ValueError as exc:
+            return estate_intake.held(str(exc))
+        if not _is_estate_owner(task.context.get("owner_id")):
+            return estate_intake.held("Have the configured estate owner pick up this key in DEVON intake.")
+        if not n8n_action_client.key or n8n_action_client.url != estate_intake.ROUTER_URL:
+            return estate_intake.held("Use the existing keyed intake. This app has no confirmed intake connection.", body["idempotency_key"])
+    if call.name == "editforge.render":
+        intent = call.arguments.get("intent")
+        if isinstance(intent, dict):
+            handoff = render_handoff(intent, work_key=scoped_key)
+            if scoped_key is not None and handoff is None:
+                return estate_intake.held("Match the estate task to its owning production workflow before rendering.")
+            return handoff
+    if call.name == "editforge.control" and str(call.arguments.get("action", "")).strip().lower() == "retry":
+        return await retry_handoff(call.arguments.get("command_id"), _read_editforge_execution)
+    return None
+
+
 async def _control_editforge(command_id: str, action: str) -> Dict[str, Any]:
     return await _editforge_client().action(command_id, action)
 
@@ -287,12 +316,21 @@ def _scheduler_tick_installed() -> bool:
     return bool(getattr(settings, "SCHEDULER_TICK_INSTALLED", False))
 
 
+def _is_estate_owner(owner_id):
+    from app.services.n8n_inventory import InventoryAccessError, authorize
+    try:
+        authorize(owner_id, os.environ)
+    except InventoryAccessError:
+        return False
+    return True
+
+
 def build_tool_registry() -> ToolRegistry:
     registry = ToolRegistry()
     OperatorCapabilityAdapter(operator_bridge, approvals).register(registry)
     GitHubCapabilityAdapter(github_client, approvals).register(registry)
     NotionCapabilityAdapter(notion_client, approvals).register(registry)
-    N8NActionCapabilityAdapter(n8n_action_client, approvals).register(registry)
+    N8NActionCapabilityAdapter(n8n_action_client, approvals, estate_owner=_is_estate_owner).register(registry)
     CodeWorkerCapabilityAdapter(code_worker_client, approvals).register(registry)
     BrowserCapabilityAdapter(
         approvals,
@@ -1054,6 +1092,7 @@ class DurableAgentTaskService:
             effect_idempotency_key=effect_idempotency_key,
             result_recorder=result_recorder,
             cancellation_check=cancellation_check,
+            effect_handoff=_media_handoff,
         )
 
     @staticmethod

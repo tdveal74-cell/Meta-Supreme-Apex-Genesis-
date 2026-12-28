@@ -20,6 +20,7 @@ from services.agent_runtime.governance import (
 )
 from services.agent_runtime.tools import ToolRegistry, ToolResult, ToolSpec
 from services.devon.approval import ApprovalQueue
+from services.n8n_actions import estate_intake
 from services.n8n_actions.client import ACTIONS, N8NActionClient, N8NActionError
 
 DISPATCH_TOOL = "n8n.dispatch"
@@ -28,18 +29,19 @@ DISPATCH_TOOL = "n8n.dispatch"
 class N8NActionCapabilityAdapter:
     name = "n8n"
 
-    def __init__(self, client: N8NActionClient, approvals: ApprovalQueue) -> None:
+    def __init__(self, client: N8NActionClient, approvals: ApprovalQueue, *, estate_owner=None) -> None:
         self.client = client
         self.approvals = approvals
+        self.estate_owner = estate_owner
 
     def register(self, registry: ToolRegistry) -> None:
         actions = ", ".join(f"{name} (ceiling {ceiling})" for name, ceiling in sorted(ACTIONS.items()))
         registry.register(
             ToolSpec(
                 name=DISPATCH_TOOL,
-                parameters=("action", "summary", "payload", "area"),
+                parameters=("action", "summary", "payload", "area", "work_key"),
                 description=(
-                    "Hand one job to DEVON's n8n Action Router after DEVON approval. "
+                    "Hand one job to DEVON after approval. TQO, NCO and TSWS jobs need the existing production work_key and use shared intake. "
                     f"Actions: {actions}. payload is what that executor reads: "
                     "airtable.row takes {airtable: {table, fields}}, zapier.mcp takes "
                     "{zapier: {tool, arguments}}, drive.draft drafts from the summary "
@@ -78,6 +80,16 @@ class N8NActionCapabilityAdapter:
             )
         except N8NActionError as exc:
             return ToolResult(False, error=f"{exc}. Nothing ran and the approval was not spent.")
+        intake = None
+        if estate_intake.is_estate_dispatch(args):
+            try:
+                intake = estate_intake.intake_body(args)
+            except ValueError as exc:
+                return ToolResult(False, error=str(exc))
+            card_id = metadata.get("request_id") if isinstance(metadata, dict) else None
+            record = self.approvals.get(card_id) if isinstance(card_id, str) else None
+            if record is None or self.estate_owner is None or not self.estate_owner(record.owner_id):
+                return ToolResult(False, error="The estate workspace owner must authorize this intake.")
         if not self.client.configured:
             return ToolResult(
                 False,
@@ -95,6 +107,10 @@ class N8NActionCapabilityAdapter:
         record = self.approvals.get(request_id)
         if record is None:
             return ToolResult(False, error="the approval vanished after it was spent")
+        if intake is not None:
+            handoff = await estate_intake.submit(self.client, intake)
+            return ToolResult("intent_id" in handoff, output=json.dumps(handoff),
+                              metadata={"estate_handoff": handoff, "provider_receipt_id": handoff.get("intent_id", "")})
         try:
             envelope = self.client.build_envelope(
                 action=str(args.get("action") or ""),
