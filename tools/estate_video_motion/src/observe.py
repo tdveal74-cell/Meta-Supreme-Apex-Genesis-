@@ -59,7 +59,9 @@ def mandate(row, event):
         raise ValueError("EMV2 ownership, authority or event hold")
     return {
         "policy": "DEVON Executive Mandate V2",
-        "priority": ["cleared_revenue", "flagship_quality", "repeatable_delivery"],
+        "priority": ["cleared_revenue", "employment", "enterprise", "flagship_quality", "repeatable_delivery"],
+        "register": "V2-EER",
+        "portfolio": "private",
         "payment": "unverified",
         "release": False,
         "spend": False,
@@ -106,6 +108,14 @@ def evaluate(row, event):
         legacy = hashlib.sha256(json.dumps(response, sort_keys=True).encode()).hexdigest()
         if row.get("receipt") == legacy:
             return legacy
+        # Read back an existing V2 receipt without issuing it for new events.
+        former = {k: v for k, v in decision.items() if k not in ("register", "portfolio")}
+        former["priority"] = ["cleared_revenue", "flagship_quality", "repeatable_delivery"]
+        prior = hashlib.sha256(
+            json.dumps(dict(response, mandate=former), sort_keys=True).encode()
+        ).hexdigest()
+        if row.get("receipt") == prior:
+            return prior
     response = dict(response, mandate=decision)
     return hashlib.sha256(json.dumps(response, sort_keys=True).encode()).hexdigest()
 
