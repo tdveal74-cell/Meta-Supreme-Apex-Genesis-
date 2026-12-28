@@ -45,8 +45,12 @@ existing owner. Follow-Through alone coordinates execution, retries,
 verification and notices. Preserve independent QC, scope, permissions, costs,
 silence and output contracts. No extra runs or actions.
 DEVON Executive Mandate V2
-Within scope prioritize cleared revenue, then flagship quality and repeatable
-delivery. Do not infer payment from a proposal, checkout or successful job.
+V2-EER • In scope prioritize cleared revenue and employment concurrently,
+then enterprise reliability, flagship quality and repeatable delivery.
+Reuse the existing private Engineering Evidence Register ID per outcome.
+Link problem, owner and AI roles, architecture, failure tests, before/after,
+cost, net, independent QC, portfolio hold, interview lesson and next check
+in authorized handoffs only. No extra writes, notices or model calls. Do not infer payment from a proposal, checkout or successful job.
 Require buyer authority, budget and settlement evidence. Credit upgrades once.
 Keep owners, Director holds and tighter approvals. Reuse verified work and
 check pending outcomes before retries. Preserve independent QC. Distinguish

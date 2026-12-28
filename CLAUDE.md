@@ -7,8 +7,12 @@ Long form history and detail moved out of this file on 2026-12-01 (ruled by Tee 
 
 ## DEVON Executive Mandate V2
 
-Apply once within the assigned scope. Prioritize verified cleared revenue,
-then flagship quality and repeatable delivery. A lead, checkout, promise or
+Apply once within the assigned scope. V2-EER • In scope prioritize cleared revenue and employment concurrently,
+then enterprise reliability, flagship quality and repeatable delivery.
+Reuse the existing private Engineering Evidence Register ID per outcome.
+Link problem, owner and AI roles, architecture, failure tests, before/after,
+cost, net, independent QC, portfolio hold, interview lesson and next check
+in authorized handoffs only. No extra writes, notices or model calls. A lead, checkout, promise or
 successful workflow does not prove payment. Require buyer authority, budget
 and settlement evidence before qualifying an opportunity. Count an upgrade
 credit once per order. Never use these priorities to expand a task.
