@@ -32,6 +32,7 @@ const path = require('path');
 const fs = require('fs');
 
 const J = require('./jobs.js');
+const estate = require('./estate-dispatch.js');
 
 // --- configuration ---------------------------------------------------------
 
@@ -381,16 +382,6 @@ const server = http.createServer(async (req, res) => {
         error: `unknown job type ${JSON.stringify(type)}. Known: ${Object.keys(J.JOBS).sort().join(', ')}`,
       });
     }
-    let spec;
-    try {
-      // Validation happens HERE, at submit, synchronously. That is why a
-      // non-202 means bad parameters and retrying will not help, which is
-      // exactly what Submit Rejected in TSWS 00 tells the operator.
-      spec = J.JOBS[type].build(payload.params || {});
-    } catch (e) {
-      const code = e && [400, 409, 503].includes(e.statusCode) ? e.statusCode : 500;
-      return send(res, code, { error: String(e && e.message || e) });
-    }
     if (queue.length >= MAX_QUEUE) {
       // 503 and not 400: the parameters were fine, the box is full. TSWS 00's
       // Accepted? treats any non-202 as a rejection and stops, which is the
@@ -398,6 +389,20 @@ const server = http.createServer(async (req, res) => {
       res.setHeader('retry-after', '60');
       return send(res, 503, { error: `queue is full (${queue.length}/${MAX_QUEUE})` });
     }
+    let spec;
+    try {
+      // Validation happens HERE, at submit, synchronously. That is why a
+      // non-202 means bad parameters and retrying will not help, which is
+      // exactly what Submit Rejected in TSWS 00 tells the operator.
+      await estate.redeem(payload, WORK_ROOT);
+      spec = J.JOBS[type].build(payload.params || {});
+      estate.guardMarker(payload, spec, WORK_ROOT, J.safePath);
+    } catch (e) {
+      const code = e && [400, 409, 503].includes(e.statusCode) ? e.statusCode : 500;
+      return send(res, code, { error: String(e && e.message || e) });
+    }
+    // The broker request yielded. A parallel submit may have used the last slot.
+    if (queue.length >= MAX_QUEUE) return send(res, 503, { error: 'queue is full; reconcile any dispatch grant' });
     const id = crypto.randomUUID();
     // Repair envelopes commit an exclusive durable intent before any native effect.
     // Queue rejection above does not claim; an orphan claim refuses automatic retry.
@@ -407,7 +412,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, code, { error: String(e && e.message || e) });
     }
     const j = {
-      id, type, spec,
+      id, type, spec, estate: payload.estate_dispatch?.work_key,
       status: 'queued',
       result: null, error: null, exitCode: null, seconds: null,
       queued_at: Date.now(), started: null, ended: null,
@@ -429,6 +434,7 @@ const server = http.createServer(async (req, res) => {
       id: j.id,
       type: j.type,
       status: j.status,
+      ...(j.estate ? { estate_work_key: j.estate, final_approval: 'requires_tee' } : {}),
       ok: j.status === 'done',
       result: j.result,
       error: j.error,

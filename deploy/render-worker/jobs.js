@@ -263,6 +263,13 @@ const MEASURE = ['-nostdin', '-hide_banner', '-nostats'];
 //   parse:   (stdout, stderr) -> result object
 
 const JOBS = {
+  artifact_stat: {
+    build(p) {
+      const file = existingPath(p.path, 'path');
+      return { native: () => require('./estate-dispatch.js').artifactStat(file) };
+    },
+  },
+
 
   tsws_repair: {
     build(p) { return require('./tsws-repair.js').build(p, { safePath, getRoot }); },
