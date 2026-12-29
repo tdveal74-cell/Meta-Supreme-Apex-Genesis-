@@ -19,7 +19,9 @@ No network: the script's HTTP calls are never reached here.
 
 from __future__ import annotations
 
+import copy
 import importlib.util
+import json
 import pathlib
 
 import pytest
@@ -61,7 +63,7 @@ def test_an_empty_table_wants_every_row():
     missing, problems = seed.diff("show_series", [])
     assert problems == []
     assert [(row["show"], row["key"]) for row in missing] == [(row["show"], row["key"]) for row in series_rows()]
-    assert len(missing) == 16
+    assert len(missing) == 17
 
 
 def test_a_drifted_value_is_reported_and_never_rewritten():
@@ -165,7 +167,7 @@ def test_a_wrong_table_name_blocks_the_post(monkeypatch, capsys):
     assert seed.main(["--seed"]) == 1
     out = capsys.readouterr().out
     assert f"show_series ({series_id}): the table is named 'publishing_slots', not 'show_series'" in out
-    assert f"show_series ({series_id}): REFUSED to insert 16 rows" in out
+    assert f"show_series ({series_id}): REFUSED to insert 17 rows" in out
     assert _posts(api) == [f"/data-tables/{REGISTRY_TABLES['show_registry']}/rows"]
 
 
@@ -178,7 +180,7 @@ def test_a_matching_table_is_seeded_and_reads_back_clean(monkeypatch, capsys):
     assert "REFUSED" not in out
     assert _posts(api) == [f"/data-tables/{table_id}/rows" for table_id in REGISTRY_TABLES.values()]
     assert f"show_registry ({REGISTRY_TABLES['show_registry']}): 2 rows read back, 2 expected, CLEAN" in out
-    assert f"show_series ({REGISTRY_TABLES['show_series']}): 16 rows read back, 16 expected, CLEAN" in out
+    assert f"show_series ({REGISTRY_TABLES['show_series']}): 17 rows read back, 17 expected, CLEAN" in out
 
 
 def test_the_guard_reads_the_table_definition_before_every_insert_and_not_otherwise(monkeypatch):
@@ -241,7 +243,7 @@ def test_seed_refuses_to_insert_beside_a_stranger(capsys):
     assert "show_registry: row (' nco',) is in the table and not in the module" in out
     assert "show_registry (xmNWLUm49QyZ4ysO): REFUSED to insert 1 rows: the table reads DRIFT" in out
     assert "show_registry (xmNWLUm49QyZ4ysO): 1 rows missing: [('nco',)]" in out
-    assert "show_series (s1IxySUuphOVrOqU): 16 rows read back, 16 expected, CLEAN" in out
+    assert "show_series (s1IxySUuphOVrOqU): 17 rows read back, 17 expected, CLEAN" in out
 
 
 def test_seed_dry_run_refuses_the_same_way(capsys):
@@ -267,7 +269,7 @@ def test_seed_still_inserts_into_a_clean_table_that_lacks_rows(capsys):
     out = capsys.readouterr().out
     assert "REFUSED" not in out
     assert "show_series (s1IxySUuphOVrOqU): 3 of 3 posted rows inserted, proven by read back" in out
-    assert "show_series (s1IxySUuphOVrOqU): 16 rows read back, 16 expected, CLEAN" in out
+    assert "show_series (s1IxySUuphOVrOqU): 17 rows read back, 17 expected, CLEAN" in out
 
 
 def test_check_on_a_drifted_table_reports_and_writes_nothing(capsys):
@@ -302,10 +304,10 @@ def _seed_run(monkeypatch, capsys, landed_after_insert, insert_result):
 def test_a_seed_the_instance_dropped_never_calls_the_rows_inserted(monkeypatch, capsys):
     code, out = _seed_run(monkeypatch, capsys, landed_after_insert=False, insert_result={"count": 0})
     assert code == 1
-    assert "inserted 2 rows" not in out and "inserted 16 rows" not in out
+    assert "inserted 2 rows" not in out and "inserted 17 rows" not in out
     assert "show_registry (xmNWLUm49QyZ4ysO): posted 2 rows, instance reports count 0" in out
     assert "show_registry (xmNWLUm49QyZ4ysO): 0 of 2 posted rows inserted, proven by read back" in out
-    assert "show_series (s1IxySUuphOVrOqU): 0 of 16 posted rows inserted, proven by read back" in out
+    assert "show_series (s1IxySUuphOVrOqU): 0 of 17 posted rows inserted, proven by read back" in out
 
 
 def test_a_seed_that_landed_is_counted_from_the_read_back_not_the_request(monkeypatch, capsys):
@@ -313,7 +315,7 @@ def test_a_seed_that_landed_is_counted_from_the_read_back_not_the_request(monkey
     assert code == 0
     assert "show_registry (xmNWLUm49QyZ4ysO): posted 2 rows, instance reports count 2" in out
     assert "show_registry (xmNWLUm49QyZ4ysO): 2 of 2 posted rows inserted, proven by read back" in out
-    assert "show_series (s1IxySUuphOVrOqU): 16 of 16 posted rows inserted, proven by read back" in out
+    assert "show_series (s1IxySUuphOVrOqU): 17 of 17 posted rows inserted, proven by read back" in out
 
 class _FakeInstance:
     """Stands in for `_api`: two tables in memory, every call recorded.
@@ -363,7 +365,7 @@ def test_seed_on_an_empty_instance_inserts_every_row_and_reads_it_back_clean(mon
         assert len(instance.gets(table_id)) == 2, "one read before the insert and one after it"
     out = capsys.readouterr().out
     assert "show_registry (xmNWLUm49QyZ4ysO): 2 rows read back, 2 expected, CLEAN" in out
-    assert "show_series (s1IxySUuphOVrOqU): 16 rows read back, 16 expected, CLEAN" in out
+    assert "show_series (s1IxySUuphOVrOqU): 17 rows read back, 17 expected, CLEAN" in out
     assert "DRIFT" not in out
 
 
@@ -378,7 +380,7 @@ def test_seed_never_writes_when_a_row_has_drifted(monkeypatch, capsys):
     out = capsys.readouterr().out
     assert "show_registry: ('nco',) tagline: table 'Military Mindset. Civilian Impact.'" in out
     assert "show_registry (xmNWLUm49QyZ4ysO): 2 rows read back, 2 expected, DRIFT" in out
-    assert "show_series (s1IxySUuphOVrOqU): 16 rows read back, 16 expected, CLEAN" in out
+    assert "show_series (s1IxySUuphOVrOqU): 17 rows read back, 17 expected, CLEAN" in out
 
 
 def test_a_read_back_that_still_lacks_rows_after_the_insert_exits_1(monkeypatch, capsys):
@@ -391,7 +393,7 @@ def test_a_read_back_that_still_lacks_rows_after_the_insert_exits_1(monkeypatch,
     assert "show_registry (xmNWLUm49QyZ4ysO): 0 of 2 posted rows inserted, proven by read back" in out
     assert "show_registry (xmNWLUm49QyZ4ysO): 2 rows missing: [('tqo',), ('nco',)]" in out
     assert "show_registry (xmNWLUm49QyZ4ysO): 0 rows read back, 2 expected, DRIFT" in out
-    assert "show_series (s1IxySUuphOVrOqU): 16 rows missing:" in out
+    assert "show_series (s1IxySUuphOVrOqU): 17 rows missing:" in out
     assert "CLEAN" not in out
 
 
@@ -441,3 +443,198 @@ def test_the_url_defaults_the_way_the_watchdogs_do(monkeypatch):
     else:
         raise AssertionError("a missing key must refuse before any request")
     assert len(seen) == 1
+
+
+def _reorder_voice_settings(row):
+    settings = json.loads(row["voice_settings"])
+    block = settings["approved_brand_voice_default"]
+    # Reproduce run 48908390247: verification follows integration_checked_at.
+    block["verification"] = block.pop("verification")
+    return json.dumps(settings)
+
+
+@pytest.mark.parametrize("show", ["tqo", "nco"])
+def test_voice_settings_reordered_logged_keys_read_clean_without_mutation(show):
+    seed = _seed()
+    expected_before = registry_rows()
+    rows = _as_table(expected_before)
+    row = next(row for row in rows if row["key"] == show)
+    original = row["voice_settings"]
+    row["voice_settings"] = _reorder_voice_settings(row)
+    assert row["voice_settings"] != original
+    assert json.loads(row["voice_settings"]) == json.loads(original)
+    before = copy.deepcopy(rows)
+    assert seed.diff("show_registry", rows) == ([], [])
+    assert rows == before and registry_rows() == expected_before
+
+
+def test_voice_settings_recursive_order_whitespace_and_escaping_are_ignored(monkeypatch):
+    seed = _seed()
+    wanted = list(registry_rows())
+    settings = json.loads(wanted[0]["voice_settings"])
+    settings["fixture_objects"] = [{"first": 1, "second": 2}]
+    wanted[0]["voice_settings"] = json.dumps(settings)
+    rows = _as_table(wanted)
+
+    def reverse_objects(value):
+        if isinstance(value, dict):
+            return {key: reverse_objects(item) for key, item in reversed(value.items())}
+        if isinstance(value, list):
+            return [reverse_objects(item) for item in value]
+        return value
+
+    rows[0]["voice_settings"] = json.dumps(reverse_objects(settings), indent=2).replace(
+        '"Tee"', '"\\u0054ee"'
+    )
+    monkeypatch.setattr(seed, "expected", lambda table: wanted)
+    before = copy.deepcopy(rows), copy.deepcopy(wanted)
+    assert seed.diff("show_registry", rows) == ([], [])
+    assert (rows, wanted) == before
+
+
+@pytest.mark.parametrize("field,value", [
+    ("provider", "changed-provider"), ("voice_profile_id", "changed-profile"),
+    ("postprocess_atempo", 0.85), ("approval_quote", "changed approval"),
+    ("verification", "changed verification"), ("integration_checked_at", "changed timestamp"),
+    ("pitch_preserved", 1), ("seed", "42"),
+])
+def test_voice_settings_genuine_nested_changes_still_report_drift(field, value):
+    seed = _seed()
+    rows = _as_table(registry_rows())
+    settings = json.loads(rows[0]["voice_settings"])
+    settings["approved_brand_voice_default"][field] = value
+    rows[0]["voice_settings"] = json.dumps(settings)
+    before = copy.deepcopy(rows)
+    missing, problems = seed.diff("show_registry", rows)
+    assert missing == [] and len(problems) == 1
+    assert "('tqo',) voice_settings: table " in problems[0]
+    assert rows == before
+
+
+@pytest.mark.parametrize("mutation", ["missing-key", "extra-key", "array-order", "legacy-setting"])
+def test_voice_settings_structure_and_array_order_still_matter(mutation):
+    seed = _seed()
+    rows = _as_table(registry_rows())
+    settings = json.loads(rows[0]["voice_settings"])
+    block = settings["approved_brand_voice_default"]
+    if mutation == "missing-key":
+        del block["verification"]
+    elif mutation == "extra-key":
+        block["unexpected"] = "fixture"
+    elif mutation == "array-order":
+        block["integration_workflows"].reverse()
+    else:
+        settings["stability"] = 0.6
+    rows[0]["voice_settings"] = json.dumps(settings)
+    missing, problems = seed.diff("show_registry", rows)
+    assert missing == [] and len(problems) == 1
+    assert "voice_settings" in problems[0]
+
+
+@pytest.mark.parametrize("bad", [
+    "", "{", '{"seed":42,}', '{"seed":41,"seed":42}',
+    '{"nested":{"seed":42,"seed":42}}', '{"seed":NaN}',
+    '{"seed":Infinity}', '{"seed":-Infinity}',
+    "null", "[]", "true", "42", '"{}"', None, {}, [], b"{}",
+])
+@pytest.mark.parametrize("side", ["table", "module", "both"])
+def test_voice_settings_invalid_values_fail_closed_even_when_identical(monkeypatch, bad, side):
+    seed = _seed()
+    wanted = list(registry_rows())
+    rows = _as_table(wanted)
+    if side in {"table", "both"}:
+        rows[0]["voice_settings"] = bad
+    if side in {"module", "both"}:
+        wanted[0]["voice_settings"] = bad
+    monkeypatch.setattr(seed, "expected", lambda table: wanted)
+    missing, problems = seed.diff("show_registry", rows)
+    assert missing == [] and len(problems) == 1
+    assert "voice_settings" in problems[0]
+
+
+@pytest.mark.parametrize("module_json,table_json,equal", [
+    ('{"seed":42}', '{"seed":42.0}', True),
+    ('{"speed":0.99}', '{"speed":9.9e-1}', True),
+    ('{"huge":1e999}', '{"huge":10e998}', True),
+    ('{"huge":1e999}', '{"huge":2e999}', False),
+    ('{"speed":0.99}', '{"speed":0.99000000000000001}', False),
+    ('{"stability":0.5}', '{"stability":0.50000000000000001}', False),
+    ('{"speed":0.0}', '{"speed":1e-999}', False),
+    ('{"large":9007199254740992.0}', '{"large":9007199254740993.0}', False),
+    ('{"flag":true}', '{"flag":1}', False),
+    ('{"speed":0.99}', '{"speed":[0.99]}', False),
+])
+def test_voice_settings_numbers_compare_exactly_without_type_collisions(
+    monkeypatch, module_json, table_json, equal
+):
+    seed = _seed()
+    wanted = list(registry_rows())
+    wanted[0]["voice_settings"] = module_json
+    rows = _as_table(wanted)
+    rows[0]["voice_settings"] = table_json
+    monkeypatch.setattr(seed, "expected", lambda table: wanted)
+    before = copy.deepcopy(rows), copy.deepcopy(wanted)
+    missing, problems = seed.diff("show_registry", rows)
+    assert missing == [] and len(problems) == (0 if equal else 1)
+    assert (rows, wanted) == before
+
+
+@pytest.mark.parametrize("mode,code", [("order", 0), ("voice-id", 1), ("malformed", 1)])
+def test_check_voice_settings_exit_status_and_no_writes(monkeypatch, capsys, mode, code):
+    seed = _seed()
+    rows = _as_table(registry_rows())
+    for row in rows:
+        row["voice_settings"] = _reorder_voice_settings(row)
+    if mode == "voice-id":
+        rows[1]["voice_id"] = "changed-voice-id"
+    elif mode == "malformed":
+        rows[1]["voice_settings"] = "{"
+    before = copy.deepcopy(rows)
+    instance = _FakeInstance({
+        REGISTRY_TABLES["show_registry"]: rows,
+        REGISTRY_TABLES["show_series"]: _as_table(series_rows()),
+    })
+    assert _run(seed, monkeypatch, instance, ["--check"]) == code
+    assert instance.posts() == [] and rows == before
+    out = capsys.readouterr().out
+    assert ("2 expected, CLEAN" if code == 0 else "2 expected, DRIFT") in out
+    assert "17 expected, CLEAN" in out
+
+
+@pytest.mark.parametrize("argv", [["--seed"], ["--seed", "--dry-run"]])
+def test_malformed_voice_settings_refuse_seed_beside_missing_peer(monkeypatch, capsys, argv):
+    seed = _seed()
+    rows = _as_table(registry_rows())[:1]
+    rows[0]["voice_settings"] = "{"
+    instance = _FakeInstance({
+        REGISTRY_TABLES["show_registry"]: rows,
+        REGISTRY_TABLES["show_series"]: _as_table(series_rows()),
+    })
+    assert _run(seed, monkeypatch, instance, argv) == 1
+    assert instance.posts() == []
+    assert "REFUSED to insert 1 rows: the table reads DRIFT" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("table,column", [("show_registry", "brief_sections"), ("show_series", "canon")])
+def test_other_columns_keep_raw_comparison(monkeypatch, table, column):
+    seed = _seed()
+    wanted = seed.expected(table)
+    wanted[0][column] = '{"first":1,"second":2}'
+    rows = _as_table(wanted)
+    rows[0][column] = '{"second":2,"first":1}'
+    monkeypatch.setattr(seed, "expected", lambda name: wanted)
+    missing, problems = seed.diff(table, rows)
+    assert missing == [] and len(problems) == 1
+    assert f" {column}: table " in problems[0]
+
+
+@pytest.mark.parametrize("column", ["alias_of", "segment"])
+def test_table_null_requires_present_column_and_exact_value(column):
+    seed = _seed()
+    rows = _as_table(series_rows())
+    pwm = next(row for row in rows if row["key"] == "power without manipulation")
+    assert seed.diff("show_series", rows) == ([], [])
+    pwm[column] = ""
+    assert seed.diff("show_series", rows)[1]
+    del pwm[column]
+    assert seed.diff("show_series", rows)[1]

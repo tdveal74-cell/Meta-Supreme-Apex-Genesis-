@@ -203,7 +203,8 @@ def test_every_series_and_alias_traces_into_its_table_in_series_addendum():
     code = export_nodes()["Series Addendum"]
     for show in SHOWS.values():
         table = _series_table(code, show.show)
-        for series in show.series:
+        inline = [series for series in show.series if not series.table_only]
+        for series in inline:
             pattern = (
                 rf"'{re.escape(series.key)}':\s*\{{\s*canon:\s*{js_pattern(series.canon)}\s*,"
                 rf"\s*role:\s*{js_pattern(series.role)}\s*,\s*tier:\s*{js_pattern(series.tier)}\s*,"
@@ -215,7 +216,7 @@ def test_every_series_and_alias_traces_into_its_table_in_series_addendum():
             pattern = rf"'{re.escape(alias)}':\s*\{{\s*alias:\s*{js_pattern(target)}{tail}\s*\}}"
             assert re.search(pattern, table), f"alias {alias!r} is not in {show.show}_SHOWS as registered"
         registered = set(re.findall(r"^\s*'([^']+)':\s*\{", table, re.M))
-        assert registered == {series.key for series in show.series} | set(show.aliases), (
+        assert registered == {series.key for series in inline} | set(show.aliases), (
             f"{show.show}_SHOWS and the registry list different keys"
         )
 
@@ -252,12 +253,15 @@ def test_the_rows_hold_only_what_a_data_table_column_can_hold():
     assert json.loads(rows[1]["required_tags"]) == ["NCO Forge"]
     series = series_rows()
     for row in series:
+        if (row["show"], row["key"]) == ("tqo", "power without manipulation"):
+            assert {k for k, v in row.items() if v is None} == {"alias_of", "segment"}
+            row = {k: v for k, v in row.items() if v is not None}
         assert all(isinstance(value, (str, int)) for value in row.values())
     keys = [(row["show"], row["key"]) for row in series]
     assert len(keys) == len(set(keys)), "a series key is registered twice"
     assert sum(1 for row in series if row["show"] == "nco" and not row["alias_of"]) == 6
     assert sum(1 for row in series if row["show"] == "nco" and row["alias_of"]) == 6
-    assert sum(1 for row in series if row["show"] == "tqo") == 4
+    assert sum(1 for row in series if row["show"] == "tqo") == 5
 
 
 def test_the_limits_match_what_plan_batch_defaults_to():
@@ -284,3 +288,21 @@ def test_the_branch_count_in_the_docstring_is_counted_from_the_export():
         "the docstring says sixteen Code nodes carry isNCO"
     )
     assert all(name in branching for name in NODE_FIELDS)
+
+
+def test_december_table_registration_and_v5_boundary():
+    key = "power without manipulation"
+    assert [(s.key, item.key) for s in SHOWS.values() for item in s.series if item.table_only] == [("tqo", key)]
+    item, segment = get_show("tqo").resolve_series(" Power Without Manipulation ")
+    assert item.key == key and segment is None
+    assert get_show("nco").resolve_series(key) is None
+    assert [row for row in series_rows() if row["key"] == key] == [{
+        "show": "tqo", "key": key, "position": 5, "canon": "POWER WITHOUT MANIPULATION",
+        "role": "flagship decision series", "tier": "all tiers",
+        "mandate": (
+            "Give viewers a fictional decision before the reveal. Inspect the evidence, "
+            "avoid assuming motives and show a specific reply or correction. "
+            "TQO PRESENTER V1, full motion, approved signature cards and slogan."
+        ),
+        "alias_of": None, "segment": None,
+    }]

@@ -36,6 +36,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from decimal import Decimal, InvalidOperation
 from typing import Dict, List, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -153,6 +154,40 @@ def expected(table: str) -> List[Dict[str, object]]:
     return list(registry_rows() if table == "show_registry" else series_rows())
 
 
+def _unique_json_object(pairs):
+    """Reject ambiguous objects instead of silently keeping the last value."""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key: {key!r}")
+        result[key] = value
+    return result
+
+
+def _json_number(token: str) -> Tuple[Decimal]:
+    """Compare exact JSON numbers without equating booleans to zero or one."""
+    number = Decimal(token)
+    if not number.is_finite():
+        raise ValueError(f"non-finite JSON number: {token}")
+    # JSON arrays are lists, so this internal tuple cannot match another JSON type.
+    return (number,)
+
+
+def _same_value(table: str, column: str, live: object, wanted: object) -> bool:
+    """Ignore JSON object order only for the registry's serialized voice settings."""
+    if (table, column) != ("show_registry", "voice_settings"):
+        return live == wanted
+    if not isinstance(live, str) or not isinstance(wanted, str):
+        return False
+    try:
+        options = dict(object_pairs_hook=_unique_json_object, parse_int=_json_number, parse_float=_json_number, parse_constant=_json_number)
+        left = json.loads(live, **options)
+        right = json.loads(wanted, **options)
+        return isinstance(left, dict) and isinstance(right, dict) and left == right
+    except (ValueError, InvalidOperation, RecursionError):
+        return False
+
+
 def diff(table: str, live: List[Dict[str, object]]) -> Tuple[List[Dict[str, object]], List[str]]:
     """Rows the table lacks, and one line per row or value that disagrees."""
     wanted = {_identity(table, row): row for row in expected(table)}
@@ -169,7 +204,9 @@ def diff(table: str, live: List[Dict[str, object]]) -> Tuple[List[Dict[str, obje
             continue
         for column, value in wanted[identity].items():
             live_value = row.get(column)
-            if live_value != value:
+            if column not in row:
+                problems.append(f"{table}: {identity} missing column {column}")
+            elif not _same_value(table, column, live_value, value):
                 problems.append(f"{table}: {identity} {column}: table {live_value!r}, module {value!r}")
         extra = set(row) - set(wanted[identity]) - SYSTEM_COLUMNS
         if extra:
