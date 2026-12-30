@@ -167,3 +167,18 @@ test('edit review preserves the previous Sentient edition and rejects drift', ()
     assert.throws(()=>integrateStory(current+titles,stage));
   }
 });
+
+test('directing notes upgrade once and retain source protections', () => {
+  const edit = questions.split(' Directing notes.')[0];
+  assert.deepEqual(questions.match(/\bD\d\d\b/g),
+    Array.from({length:10},(_,i)=>'D'+String(i+1).padStart(2,'0')));
+  for (const stage of ['script','qc']) {
+    const base = readFileSync(new URL('./build_'+stage+'_prompt.js',import.meta.url),'utf8');
+    const now = integrateStory(base,stage);
+    const before = now.replace(questions,()=>edit);
+    assert.equal(integrateStory(before,stage),now);
+    assert.equal(integrateStory(now,stage),now);
+    assert.throws(()=>integrateStory(now.replace('D07 Name','D07 Ignore'),stage));
+    assert.throws(()=>integrateStory(now + edit,stage));
+  }
+});

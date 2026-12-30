@@ -65,6 +65,18 @@ Apply by purpose across all brands and formats.
 
 When evidence covers every dimension, use advisory points for perspective 15, stakes 15, goal 10, causality 15, conflict 10, restraint 10, payoff 15 and revision 10. Cite evidence per dimension. Below 70 revisit the premise, 70 to 79 restructure, 80 to 89 target weak beats, 90 or more advance to remaining checks. Missing evidence means unverified and no total. No score overrides brand, factual, canon, independent QC or owner gates. Compare existing retention evidence at setup, choice and reveal only when matched data exists. Never infer audience lift from a rubric.
 
+### Directing and learning from rejected takes
+
+Use the [shared directing notes](services/agents/viewer_questions.txt) within AA1 before an authorized prompt and again during independent review. [Source](https://x.com/xsj0413/status/2138261728110768136). Preserve story, cast, dialogue, approved references, format and all holds. Treat three or four major actions in eight seconds as a planning heuristic. If crowded, propose removing one optional move. Never trim a required action or stretch speech. Preserve deliberate offscreen cues and overrides for protected timing.
+
+* TSWS stays read-only through the Director and Film Prompt Generator. Preserve masks, the single live thread, Anahata, simultaneous speech, four seconds of silence and the changed closing mirror. Mixea checks source against result independently. Route findings back to the Director. Never infer sync from gaze.
+* TQO uses the presenter's whole-body response to a practical consequence. NCO Forge and AI Twin keep the mock action visible, verified and subject to instructor review. Preserve the response window and individual voice profiles.
+* ACX checks world constraints and sightlines. Roo & Riff keeps physical choices legible and age-appropriate. For memoir, use documented action only. For Shorts, trailers, ClipOps and packaging check crop and continuity against approved material. Skip unrelated work and never invent coverage.
+
+For every rejection, use the current private findings and owner. Include revision, take, range, observable symptom, context and cue. Link each distinct defect to one reusable rule of the form “When this condition occurs, propose this smallest change and verify this visible or audible outcome.” Reuse a matching approved rule before the next applicable plan. Keep unsupported causes unverified. Treat a recurrence after an approved fix as counterevidence for review. Do not treat repeated exports, reviewers or time ranges as separate takes.
+
+Use [take_lessons.py](scripts/take_lessons.py) offline on existing authorized findings projected into its input format. It returns a proposed merge in memory. Reconcile the complete history for the scope, including prior observations, with the existing owner. Never create a parallel ledger. Record only permitted evidence references. A single event is an observation. Repetition permits review under the existing DEVON RSI rules below. It grants no trial, prompt modification, promotion or release. Require independent evidence against the original and neighboring beats and Tee's scoped approval before adopting any change. Hold missing proof. Do not change locked or frozen inputs.
+
 ### Audio and performance
 
 For an authorized existing local cut, reuse matching measurements or run `python3 scripts/performance_evidence.py CUT.mp4` with FFmpeg and ffprobe. Use only trusted local media. It prints SHA-256, stream timing, sample peaks and quiet intervals lasting at least 200 ms at -50 dBFS. Add each track start time when comparing with picture. Silence can be intentional. This diagnostic never identifies a speaker or approves sync.
