@@ -85,3 +85,16 @@ test('reviewed live nodes refuse mismatched workflows and edited inputs', () => 
   }
   assert.equal(seen.size,8);
 });
+
+test('previous viewer rules upgrade once and reject drift', () => {
+  const prior = questions.split(' For open audience work,')[0];
+  assert.ok(prior.length < questions.length);
+  for (const stage of ['script','qc']) {
+    const base = readFileSync(new URL('./build_' + stage + '_prompt.js', import.meta.url),'utf8');
+    const now = integrateStory(base, stage);
+    const old = now.replace(questions, prior);
+    assert.equal(integrateStory(old, stage), now);
+    assert.throws(() => integrateStory(old.replace(prior, prior + prior), stage));
+    assert.throws(() => integrateStory(old.replace('Stay:', 'Drift:'), stage));
+  }
+});

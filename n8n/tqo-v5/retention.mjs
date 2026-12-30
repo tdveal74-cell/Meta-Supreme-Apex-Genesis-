@@ -1,5 +1,5 @@
 // Pure transform of reviewed, published prompt fields only. Never pass a workflow draft.
-import {questions} from './viewer-questions.mjs';
+import {questions, upgradeQuestions} from './viewer-questions.mjs';
 import {reviewPublished, sourceFor} from './published-story.mjs';
 import {createHash} from 'node:crypto';
 import {integrateStory} from './story.mjs';
@@ -9,6 +9,7 @@ const main = new Map([['Build Script Prompt','script'], ['Build QC Prompt','qc']
   ['Packaging agent (Claude)','packaging']]);
 
 export function integrateRetention(id, name, value) {
+  value = upgradeQuestions(value);
   const source = sourceFor(id, name);
   if (!source) throw Error('Unreviewed workflow or prompt');
   const published = reviewPublished(id, name, value);
