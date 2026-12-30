@@ -131,3 +131,9 @@ test('TL100 upgrades the sound edition once for script and QC', () => {
     }
   }
 });
+
+test('viewer text round trips in both published JavaScript literal styles', () => {
+  for (const quote of ["'", '"']) {
+    assert.equal(Function('return ' + quote + questions + quote)(), questions);
+  }
+});
