@@ -10,7 +10,7 @@ WHERE THE VALUES COME FROM
 Five Code nodes in the workflow each return a per show object selected on
 `$json.nco === true`: `Show Context: Script`, `Show Context: Promote`,
 `Show Context: Render`, `Show Context: Publish` and `Show Context: Brief`.
-`Series Addendum` carries the series registries and their aliases. Every value
+`Series Addendum` carries the series registries and their aliases. Except for table-only series, each value
 below was copied from the published version named in SOURCE, read through the
 export this repository keeps under `n8n/tqo-v5/exports/`, and
 `test_devon_show_registry.py` traces each value back into the node that
@@ -136,13 +136,14 @@ class Brief:
 
 @dataclass(frozen=True)
 class Series:
-    """One canonical series inside a show, as `Series Addendum` registers it."""
+    """One canonical series inside a show, including later table registrations."""
 
     key: str
     canon: str
     role: str
     tier: str
     mandate: str
+    table_only: bool = False
 
 
 @dataclass(frozen=True)
@@ -371,6 +372,19 @@ TQO = Show(
                 "to do about it in fifteen minutes a day. Reject anything that is merely "
                 "interesting."
             ),
+        ),
+        # show_series row 17, 2026-12-28. V5 uses its flagship fallback.
+        Series(
+            key="power without manipulation",
+            canon="POWER WITHOUT MANIPULATION",
+            role="flagship decision series",
+            tier="all tiers",
+            mandate=(
+                "Give viewers a fictional decision before the reveal. Inspect the evidence, "
+                "avoid assuming motives and show a specific reply or correction. "
+                "TQO PRESENTER V1, full motion, approved signature cards and slogan."
+            ),
+            table_only=True,
         ),
     ),
     aliases={},
@@ -632,8 +646,8 @@ def series_rows() -> Tuple[Dict[str, object], ...]:
                     "role": series.role,
                     "tier": series.tier,
                     "mandate": series.mandate,
-                    "alias_of": "",
-                    "segment": "",
+                    "alias_of": None if series.table_only else "",
+                    "segment": None if series.table_only else "",
                 }
             )
         for alias, (target, segment) in entry.aliases.items():
