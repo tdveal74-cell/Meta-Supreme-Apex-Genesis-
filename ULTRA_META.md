@@ -12,6 +12,15 @@ Use this once for each open creative decision in the task, including an offer, b
 4. For a business offer, demonstrate the judgment a customer would pay for using a real or clearly labeled fictional sample. Give the customer a useful next step and define an observable response that would change the business decision. Separate interest, a commitment to test, payment and a verified outcome. Never infer demand from creative quality.
 5. Check the actual deliverable against its source. In the existing handoff, where permitted, record AA1, brand, revision, choice, evidence and status. Recheck only changed decisions. Respect read-only and silent work. Follow-Through retains execution, retries and reporting. No new tracking system, outreach, spending, publishing or approval authority.
 
+### Audience review inside AA1
+
+Apply [Thisath's slides](https://x.com/ThisathKR/status/2138002111463878894) and [linked article](https://x.com/ThisathKR/status/2136830969021608295) once within the existing open decision. Use the shared viewer questions. Reuse the selected angle across script, packaging, cuts, social copy and offers. Only revisit a changed promise or audience. Keep evidence private and avoid unsupported superlatives.
+
+- Study comparable channel outliers for a reason to care. Compare concepts before details. Check the title against the first editable image, hide the title and ask what a one-second look conveys. Missing evidence remains unverified.
+- For long videos check stakes by ten seconds, evidence in the first minute, action through minute three and a meaningful consequence near minutes three and six where appropriate. Compress by story beat for short work. Vary repeated formats. Check lighting and voice clarity. Preserve signature endings, disclosures, protected silence, accessibility and approved pacing.
+- TQO shows a practical decision. NCO Forge uses labeled offline exercises and gives critical guidance immediately. ACX preserves lore. TSWS routes open proposals through its Director only. Children's work uses age-appropriate discovery. Offers show verified value and material limits before the existing CTA. Locked work, operational messages and factual extraction stay unchanged.
+- In the existing review, compare eligible thumbnail views from impressions divided by registered impressions, average view duration and average percentage viewed at equal age against the median of ten comparable recent items where available. Separate Shorts and long form. Flag sparse evidence, zero denominators and unavailable retention. Inspect early exits, flat stretches and worst dips. Choose one improvement for the next authorized item. Preserve V5 attribution. No automatic spend, generation, publishing or new run.
+
 ### Storytelling inside AA1
 
 For open narrative work across the estate, apply these questions once within the existing creative decision. Reuse the answer by content ID, revision, decision and evidence across Council, skills, retries and repurposing. Recheck only changed inputs. Do not add a workflow, agent, log, field, render or service call.

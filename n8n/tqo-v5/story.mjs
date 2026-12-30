@@ -1,5 +1,5 @@
 // Transform one reviewed Code body locally. Never import a snapshot as a live workflow.
-import {questions} from './viewer-questions.mjs';
+import {questions, upgradeQuestions} from './viewer-questions.mjs';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
@@ -22,6 +22,7 @@ const stages = new Map([
 ]);
 
 export function integrateStory(body, stage) {
+  body = upgradeQuestions(body);
   if (stage === 'packaging') return integratePackaging(body);
   const config = stages.get(stage);
   if (!config) throw Error('Unknown story stage');

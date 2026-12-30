@@ -1,7 +1,7 @@
 // Published prompts carry additional approved instructions. Keep those bytes intact.
 // Input is one prompt field. This function has no workflow write or publish capability.
 import {createHash} from 'node:crypto';
-import {questions} from './viewer-questions.mjs';
+import {questions, upgradeQuestions} from './viewer-questions.mjs';
 
 // Each row holds workflow, node, reviewed published digest and legacy base digest.
 // Legacy script, QC and QO packaging digests are checked in their existing adapters.
@@ -22,6 +22,7 @@ export function sourceFor(id, name) {
 }
 
 export function reviewPublished(id, name, value) {
+  value = upgradeQuestions(value);
   const source = sourceFor(id, name);
   if (!source) throw Error('Unreviewed workflow or prompt');
   const anchor = name === 'Packaging agent (Claude)' ? 'Preserve the existing output contract.'
