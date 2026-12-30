@@ -1,4 +1,5 @@
-from title_review import review,options
+from title_review import options, review
+
 assert len(set(options().values()))==100
 item=dict(content_id='sample',revision='r',brand='TQO',title='A check before signing',
           opening='first beat',payoff='second beat',promise='verify entries',image='receipt',
@@ -14,7 +15,7 @@ for brand,gate in [('NCO Forge','instructor_checked'),('TSWS','canon_checked'),
     assert check(b)['status']=='hold'
     b.update({gate:True},basis='labeled simulation',owner='@tsws-director',promo_only=True)
     assert check(b)['status']=='private owner review'
-for change in [dict(format=0),dict(format=101),dict(editable=False),dict(aa1_checked=False),
+for change in [dict(format=True),dict(format=0),dict(format=101),dict(editable=False),dict(aa1_checked=False),
                dict(payoff=''),dict(history_checked=False),dict(brand='TSWS',canon_checked=True),
                dict(brand='NCO',instructor_checked=True)]:
     assert check(change)['status']=='hold'
