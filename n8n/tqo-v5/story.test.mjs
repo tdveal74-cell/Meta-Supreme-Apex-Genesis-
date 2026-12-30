@@ -154,3 +154,16 @@ test('Sentient 05 through 20 extend the title edition exactly once', () => {
     assert.throws(()=>integrateStory(now.replace('13 Resolve','13 Drop'),stage));
   }
 });
+
+test('edit review preserves the previous Sentient edition and rejects drift', () => {
+  const titles = questions.split(' Edit review.')[0];
+  for (const stage of ['script','qc']) {
+    const base = readFileSync(new URL('./build_'+stage+'_prompt.js',import.meta.url),'utf8');
+    const current = integrateStory(base,stage);
+    const previous = current.replace(questions,()=>titles);
+    assert.equal(integrateStory(previous,stage),current);
+    assert.equal(current.split(' Edit review.').length,2);
+    assert.throws(()=>integrateStory(current.replace('all gates. Missing','no gates. Missing'),stage));
+    assert.throws(()=>integrateStory(current+titles,stage));
+  }
+});

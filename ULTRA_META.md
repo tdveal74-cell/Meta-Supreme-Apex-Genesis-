@@ -108,6 +108,17 @@ Use the existing devon-rsi skill for improvement requests or repeated failures. 
 - A regression wins over other outcomes. Otherwise report HOLD, NO_CHANGE or IMPROVED on the measured case count as supported by the checker. Validate the record with the supplied check_record.py at most twice. Its consistency check cannot certify truth. If the skill, evidence or checker is unavailable, withhold any gain claim.
 - Use the supplied budgets, evidence windows and lane rules. Only Tee's current explicit scoped words authorize spend, override or extension. Preserve silence, strict output schemas and read-only duties. Never infer authority to run or submit trials, file a receipt, write a skill, sign, merge, promote, change Canon or gates, or start a background process. Keep promoted false. Return evidence and undo instructions to Tee when allowed. Any Canon candidate needs a second independent session and owner review.
 
+### Selecting a private review
+
+Use [review options](services/agents/review_options.csv) inside the existing AA1 review. For offline selection run `python services/agents/review_options.py P033 E11` with the needed IDs. Select only what changes the current decision. The [prompt cards](https://x.com/aiinpublic/status/2138083900731920879) map in order to P001 through P100. The [editing cards](https://x.com/calixavelarde/status/2138258111974821910) retain printed numbers. E07 is unavailable. These are original studio adaptations. Do not infer provider capabilities or results from either post.
+
+* DEVON uses P011 to P020 and P081 to P090 for private review and handoff. Use authorized, redacted material. Never send a draft.
+* TSWS Director owns intake and returns. For contact use P033 and E11. Preserve source, script, masks and silence. Use Film Prompt Generator for any authorized shot prompt. EditForge proposes cut ranges through P053 and E03. Mixea independently compares source and candidate using P003, P055, P074 and E12. Never count a proxy as phoneme verification.
+* TQO V5 selects performance and packaging checks from P021 to P030 and P051 to P060. Preserve attribution. NCO Forge uses P041 to P050 and P071 to P080 on fictional offline exercises with instructor review. Other brands including ACX retain their own canon.
+* Prompt revisions use P091 to P100 on optional text only. Keep original facts, natural speech, disclosures, approval gates and output schema. Compare before and after in the same review. Reject superficial variants. Never apply a prompt edit automatically.
+
+Use the existing findings space for revision, evidence range, proposed correction, unaffected neighbors and residual uncertainty. Reuse by content, revision, decision and evidence. Hold any missing proof for the existing owner. No new workflow, model call, external action or permission.
+
 ## Routine work
 
 Identify the outcome, one material omission if any, strongest available evidence, suitable method and observable test. Keep this internal unless it changes the result. For exact transformations preserve the requested content. Skip irrelevant steps.
