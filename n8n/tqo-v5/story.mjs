@@ -1,4 +1,5 @@
 // Transform one reviewed Code body locally. Never import a snapshot as a live workflow.
+import {questions} from './viewer-questions.mjs';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
@@ -25,14 +26,15 @@ export function integrateStory(body, stage) {
   const config = stages.get(stage);
   if (!config) throw Error('Unknown story stage');
   const {anchor, insert, accepted} = config;
-  const updated = insert + line;
-  const prior = body.replace(updated + anchor, anchor);
-  const clean = prior === body ? body.replace(insert + anchor, anchor) : prior;
-  if (!accepted.includes(sha(clean)) || clean.split(anchor).length !== 2)
-    throw Error('Story source changed. Check the current published node and draft.');
-  const result = clean.replace(anchor, () => updated + anchor);
-  if (clean !== body && result !== body && clean.replace(anchor, () => insert + anchor) !== body) throw Error('Story conflict');
-  return result;
+  const previous = insert + line;
+  const updated = previous + '  ' + JSON.stringify(questions) + ',\n';
+  // Accept only a pristine reviewed body or an exact earlier insertion.
+  for (const version of [updated, previous, insert, '']) {
+    const clean = body.replace(version + anchor, () => anchor);
+    if (accepted.includes(sha(clean)) && clean.split(anchor).length === 2)
+      return clean.replace(anchor, () => updated + anchor);
+  }
+  throw Error('Story source changed. Check the current published node and draft.');
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url)
