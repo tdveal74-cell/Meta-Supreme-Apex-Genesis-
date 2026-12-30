@@ -11,7 +11,10 @@ for (const stage of ['script', 'qc']) {
     assert.equal(integrateStory(src,stage),src);
     assert.throws(() => integrateStory(base+' ',stage));
     assert.throws(() => integrateStory(src+src,stage));
-    const prior = src.split('\n').filter(l => !l.includes('Audio-first performance inside AA1')).join('\n');
+    const legacy = src.split('\n').filter(l => !l.includes('Within the same AA1 decision')).join('\n');
+    assert.equal(integrateStory(legacy,stage),src);
+    assert.throws(() => integrateStory(src.replace('Send:', 'Push:'),stage));
+    const prior = legacy.split('\n').filter(l => !l.includes('Audio-first performance inside AA1')).join('\n');
     assert.equal(integrateStory(prior,stage),src);
     assert.throws(() => integrateStory(src.replace('01 Audio first','bad'),stage));
     const row = {Topic:'fixture', channel:show, show, tagline:'fixed', tagline2:'fixed', id:'sample'};
@@ -22,7 +25,7 @@ for (const stage of ['script', 'qc']) {
     assert.equal(body.system.split('Audio-first performance inside AA1').length,2);
     assert.equal(body.system.match(/^\d{2} [A-Z]/gm).filter(x => Number(x.slice(0,2)) <= 12).length,12);
     assert.equal(body.system.split('Storytelling inside AA1:').length,2);
-    for (const step of ['Believe','Care','Want','Build','Withhold','Rewrite'])
+    for (const step of ['Believe','Care','Want','Build','Withhold','Rewrite','Stop','Stay','Feel','Finish','Send'])
       assert.ok(body.system.includes(step + ':'));
     assert.equal(body.system.includes('documented receipt'),show === 'NCO');
     assert.equal(body.system.includes('visible next action'),show === 'TQO');
@@ -48,4 +51,37 @@ test('route only the reviewed show and node, reusing the existing transform', ()
     for (const other of ['Build Packaging Prompt','Build Doctor Prompt','Build Brief Prompt','Package: Build Prompt'])
       assert.throws(() => integrateRetention(workflow,other,source));
   }
+});
+
+import {questions} from './viewer-questions.mjs';
+import {sourceFor} from './published-story.mjs';
+
+test('the single viewer review keeps each question and the release boundary', () => {
+  for (const stage of ['Stop','Stay','Feel','Finish','Send'])
+    assert.equal(questions.split(stage + ':').length,2);
+  assert.ok(questions.includes('No extra CTA'));
+  for (const stage of ['script','qc']) {
+    const base = readFileSync(new URL('./build_' + stage + '_prompt.js', import.meta.url),'utf8');
+    const src = integrateStory(base,stage);
+    assert.equal(src.split(questions).length,2);
+    assert.throws(() => integrateStory(src.replace(questions,questions + questions),stage));
+  }
+});
+
+test('reviewed live nodes refuse mismatched workflows and edited inputs', () => {
+  const routes = [
+    ['qEkGOUsNyVaRAmm6',['Build Script Prompt','Build QC Prompt','Build Brief Prompt',
+      'Build Doctor Prompt','Build Packaging Prompt','Package: Build Prompt']],
+    ['WYFKWPWUHZUWL6Q3',['Packaging agent (Claude)']],
+    ['FdQgiX2Thgk38CSa',['Validate and Plan']]
+  ];
+  const seen = new Set();
+  for (const [id,names] of routes) for (const name of names) {
+    const {published} = sourceFor(id,name);
+    assert.match(published,/^[0-9a-f]{64}$/);
+    seen.add(published);
+    assert.throws(() => integrateRetention(id,name,'unreviewed draft'));
+    assert.throws(() => integrateRetention('unknown',name,'unreviewed draft'));
+  }
+  assert.equal(seen.size,8);
 });

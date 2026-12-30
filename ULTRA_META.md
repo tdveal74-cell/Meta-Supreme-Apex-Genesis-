@@ -25,6 +25,15 @@ During Build, draft the title and thumbnail promise before production where appl
 
 6. Rewrite. In existing independent QC, cite the weakest beat with a timestamp or paragraph. Propose one correction, compare the changed artifact with the same observation and retain unresolved holds. Never self-certify.
 
+For audience-facing stories, use [Emma Habiba’s summary](https://x.com/P2Pwriter/status/2137858678476939625) of [Tuan Le’s five stages](https://x.com/tuanle/status/2127094045239566601) as viewer questions inside the six checks above. These are editorial prompts, never a prediction of reach or an extra release gate.
+
+* Stop and Stay during Build and Withhold. At the first editable moment, what familiar situation does the viewer recognize? Which true detail changes their expectation and raises a question? For a Short, test whether the first two editable seconds make the situation clear, even muted. Keep required openings and give useful guidance early.
+* Feel during Care and Want. What does a person stand to lose? Show the choice through an action or reaction the audience can picture. Let a product enter only when it helps with that choice.
+* Finish during Build. Point to the moment that answers the opening question. Each intervening beat should change what someone knows, feels or chooses. A protected silence can carry that change.
+* Send during Rewrite. Name one person who might want this and say why in one sentence. Could they repeat it accurately with the necessary context? If the retelling overclaims, narrow the opening or restore the missing qualification. Keep this exercise internal. Add no share prompt or extra CTA.
+
+For example, in a fictional NCO Forge exercise, a hand receipt lists ten radios. Nine are on the table. A teammate is waiting for a signature. The learner checks the serials and finds the tenth radio on a separate signed record. A new team leader can retell why the empty spot alone did not prove a loss. Keep the mock label visible and retain instructor review.
+
 Apply by purpose across all brands and formats.
 
 * TQO and leadership lessons use a practical tradeoff, one decision and a visible next action.

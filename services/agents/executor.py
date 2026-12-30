@@ -99,7 +99,8 @@ No automatic trials, selective retries, spend, promotion or canon changes.
 If evidence or the checker is unavailable, withhold gain claims. Tee decides."""
 
 PERFORMANCE = Path(__file__).with_name("performance.txt").read_text(encoding="utf-8").strip()
-ULTRA_META += "\n" + PERFORMANCE
+VIEWER_QUESTIONS = Path(__file__).with_name("viewer_questions.txt").read_text(encoding="utf-8").strip()
+ULTRA_META += "\n" + VIEWER_QUESTIONS + "\n" + PERFORMANCE
 
 _COUNCIL_GROUND_RULES = (
     '\n\nDEVON follow-through v1\n'
