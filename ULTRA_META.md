@@ -14,6 +14,9 @@ Use this once for each open creative decision in the task, including an offer, b
 
 ### Audience review inside AA1
 
+For open titles across all brands, agents, skills and formats, use the [shared TubeLab TL100 options](services/agents/viewer_questions.txt) once in this review. Inherit an existing selection. [Source](https://x.com/TubeLabHQ/status/2138250773985411074) scores describe selected outliers only. Keep them out of scoring and V5 attribution. Where private evidence is permitted use the offline title_review.py check in n8n/tqo-v5. Missing context stays on hold.
+
+
 Apply [Thisath's slides](https://x.com/ThisathKR/status/2138002111463878894) and [linked article](https://x.com/ThisathKR/status/2136830969021608295) once within the existing open decision. Use the shared viewer questions. Reuse the selected angle across script, packaging, cuts, social copy and offers. Only revisit a changed promise or audience. Keep evidence private and avoid unsupported superlatives.
 
 - Study comparable channel outliers for a reason to care. Compare concepts before details. Check the title against the first editable image, hide the title and ask what a one-second look conveys. Missing evidence remains unverified.
