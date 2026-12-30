@@ -112,3 +112,28 @@ test('upgrade the audience edition once, preserve surrounding gates and reject d
     assert.throws(() => integrateStory(now + previous,stage));
   }
 });
+
+test('TL100 upgrades the sound edition once for script and QC', () => {
+  const sound=questions.split(' TubeLab TL100.')[0];
+  for (const stage of ['script','qc']) {
+    const base=readFileSync(new URL('./build_'+stage+'_prompt.js',import.meta.url),'utf8');
+    const current=integrateStory(base,stage);
+    const old=current.replace(questions,()=>sound);
+    assert.equal(integrateStory(old,stage),current);
+    assert.equal(integrateStory(current,stage),current);
+    assert.throws(()=>integrateStory(current.replace('TL89 ','TL88 '),stage));
+    for (const show of ['TQO','NCO']) {
+      const row={Topic:'fixture',channel:show,show,id:'sample',tagline:'fixed',tagline2:'fixed'};
+      const out=Function('$','$json',current)(()=>({first:()=>({json:row})}),row)[0].json;
+      const system=(out.body??out.claudeBody).system;
+      assert.equal(system.split(questions).length,2);
+      assert.equal(system.split('make calls. ').at(-1).match(/\bTL\d+ /g).length,100);
+    }
+  }
+});
+
+test('viewer text round trips in both published JavaScript literal styles', () => {
+  for (const quote of ["'", '"']) {
+    assert.equal(Function('return ' + quote + questions + quote)(), questions);
+  }
+});
