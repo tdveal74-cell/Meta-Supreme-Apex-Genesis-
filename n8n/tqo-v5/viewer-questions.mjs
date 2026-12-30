@@ -4,7 +4,9 @@ export const questions = readFileSync(
   new URL('../../services/agents/viewer_questions.txt', import.meta.url), 'utf8'
 ).trim();
 
-// Accept exact predecessors longest first, including the pre-title edition.
+// Accept exact predecessors longest first, including the title edition.
+const titles = questions.slice(0, questions.indexOf(' Sentient story options'));
+if (!titles.endsWith('TL100 Explain a personal survival scenario.')) throw Error('Check story boundary');
 const sound = questions.slice(0, questions.indexOf(' TubeLab TL100.'));
 if (!sound.endsWith('authorized by this guidance.')) throw Error('Check title boundary');
 const prior = questions.slice(0, questions.indexOf(' Where editable,'));
@@ -15,5 +17,6 @@ export function upgradeQuestions(text) {
   if (!text.includes(original)) return text;
   if (text.split(original).length !== 2) throw Error('Duplicate viewer review');
   if (text.includes(questions)) return text;
-  return text.replace(text.includes(sound) ? sound : text.includes(prior) ? prior : original, () => questions);
+  const previous = text.includes(titles) ? titles : text.includes(sound) ? sound : text.includes(prior) ? prior : original;
+  return text.replace(previous, () => questions);
 }

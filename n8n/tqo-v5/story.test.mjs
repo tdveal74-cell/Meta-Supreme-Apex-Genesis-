@@ -137,3 +137,20 @@ test('viewer text round trips in both published JavaScript literal styles', () =
     assert.equal(Function('return ' + quote + questions + quote)(), questions);
   }
 });
+
+test('Sentient 05 through 20 extend the title edition exactly once', () => {
+  const [titles, options, duplicate] = questions.split(' Sentient story options');
+  assert.equal(duplicate, undefined);
+  assert.deepEqual(options.match(/\b\d{2} /g),Array.from({length:16},(_,k)=>String(k+5).padStart(2,'0')+' '));
+  assert.ok(options.includes('Never obscure facts'));
+  assert.equal(titles.match(/\bTL\d+ /g).length,100);
+  for (const stage of ['script','qc']) {
+    const base = readFileSync(new URL('./build_'+stage+'_prompt.js',import.meta.url),'utf8');
+    const now = integrateStory(base,stage);
+    const before = now.replace(questions,()=>titles);
+    assert.equal(integrateStory(before,stage),now);
+    assert.equal(integrateStory(now,stage),now);
+    assert.throws(()=>integrateStory(before + titles,stage));
+    assert.throws(()=>integrateStory(now.replace('13 Resolve','13 Drop'),stage));
+  }
+});
