@@ -98,3 +98,17 @@ test('previous viewer rules upgrade once and reject drift', () => {
     assert.throws(() => integrateStory(old.replace('Stay:', 'Drift:'), stage));
   }
 });
+
+test('upgrade the audience edition once, preserve surrounding gates and reject drift', () => {
+  const previous = questions.split(' Where editable,')[0];
+  for (const stage of ['script','qc']) {
+    const base = readFileSync(new URL('./build_' + stage + '_prompt.js', import.meta.url),'utf8');
+    const now = integrateStory(base, stage);
+    assert.ok(now.includes('material, action and space'));
+    const old = now.replace(questions,previous);
+    assert.equal(integrateStory(old,stage),now);
+    assert.equal(integrateStory(now,stage),now);
+    assert.throws(() => integrateStory(old.replace('thumbnail passed.', 'thumbnail changed.'),stage));
+    assert.throws(() => integrateStory(now + previous,stage));
+  }
+});
