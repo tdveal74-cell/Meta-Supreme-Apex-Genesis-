@@ -1,8 +1,9 @@
 """Offline private review. Never writes to V5, grants clearance or calls providers."""
-from pathlib import Path
 import re
 import unicodedata
 from difflib import SequenceMatcher
+from pathlib import Path
+
 
 def key(value):
     return ' '.join(re.findall(r'[^_\W]+', unicodedata.normalize('NFKC',value).casefold()))
@@ -44,7 +45,7 @@ def review(item,history,metrics=()):
     if brand in ('NCO','NCO Forge') and item.get('basis') not in ('documented','labeled simulation'):
         return hold('training basis')
     n=item.get('format')
-    if type(n)!=int or n not in options():
+    if not isinstance(n,int) or isinstance(n,bool) or n not in options():
         return hold('unknown format')
     if history is None or item.get('history_checked') is not True:
         return hold('unverified history')
@@ -53,9 +54,9 @@ def review(item,history,metrics=()):
         if not isinstance(old,dict) or any(not isinstance(old.get(k),str) or not key(old[k])
                                            for k in ('title','promise')):
             return hold('incomplete history')
-        if 'same_batch' in old and type(old['same_batch']) is not bool:
+        if 'same_batch' in old and not isinstance(old['same_batch'],bool):
             return hold('invalid batch')
-        if old.get('same_batch') and (type(old.get('format'))!=int or not 1<=old['format']<=100):
+        if old.get('same_batch') and (not isinstance(old.get('format'),int) or isinstance(old.get('format'),bool) or not 1<=old['format']<=100):
             return hold('invalid format')
         if (old.get('content_id'),old.get('revision'))==(item['content_id'],item['revision']):
             return hold('reuse existing review')
