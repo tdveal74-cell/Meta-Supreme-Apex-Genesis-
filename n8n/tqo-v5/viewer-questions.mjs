@@ -5,6 +5,8 @@ export const questions = readFileSync(
 ).trim();
 
 // Accept exact predecessors longest first, including the title edition.
+const directing = questions.slice(0, questions.indexOf(' Selective test rendering.'));
+if (!directing.endsWith('No extra calls, output fields, trials, renders or release.')) throw Error('Check selective review boundary');
 const edit = questions.slice(0, questions.indexOf(' Directing notes.'));
 if (!edit.endsWith('No new fields, calls, renders or releases.')) throw Error('Check directing boundary');
 const sentient = questions.slice(0, questions.indexOf(' Edit review.'));
@@ -21,6 +23,6 @@ export function upgradeQuestions(text) {
   if (!text.includes(original)) return text;
   if (text.split(original).length !== 2) throw Error('Duplicate viewer review');
   if (text.includes(questions)) return text;
-  const previous = text.includes(edit) ? edit : text.includes(sentient) ? sentient : text.includes(titles) ? titles : text.includes(sound) ? sound : text.includes(prior) ? prior : original;
+  const previous = text.includes(directing) ? directing : text.includes(edit) ? edit : text.includes(sentient) ? sentient : text.includes(titles) ? titles : text.includes(sound) ? sound : text.includes(prior) ? prior : original;
   return text.replace(previous, () => questions);
 }

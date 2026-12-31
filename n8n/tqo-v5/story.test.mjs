@@ -182,3 +182,24 @@ test('directing notes upgrade once and retain source protections', () => {
     assert.throws(()=>integrateStory(now + edit,stage));
   }
 });
+
+test('selective review is advisory and preserves every earlier check', async () => {
+  const {createHash} = await import('node:crypto');
+  const marker = ' Selective test rendering.';
+  const [prior, rule, extra] = questions.split(marker);
+  assert.equal(extra, undefined);
+  assert.ok(prior.includes(' Directing notes.'));
+  assert.equal(createHash('sha256').update(marker + rule).digest('hex'),
+    'd652f6b8adade3d0b0a7c5965fddc7618f5482c37282a5790bd99db55b4e3f95');
+  assert.ok(rule.includes('Never skip mandatory QC.'));
+  assert.ok(rule.endsWith('No render, retry, spend, upload, approval or release is authorized.'));
+  for (const stage of ['script','qc']) {
+    const base = readFileSync(new URL('./build_'+stage+'_prompt.js',import.meta.url),'utf8');
+    const now = integrateStory(base,stage);
+    assert.equal(now.split(marker).length,2);
+    assert.equal(integrateStory(now.replace(questions,()=>prior),stage),now);
+    assert.equal(integrateStory(now,stage),now);
+    assert.throws(()=>integrateStory(now.replace('Never skip mandatory QC.', 'Skip QC.'),stage));
+    assert.throws(()=>integrateStory(now+prior,stage));
+  }
+});
