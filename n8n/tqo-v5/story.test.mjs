@@ -186,7 +186,7 @@ test('directing notes upgrade once and retain source protections', () => {
 test('selective review is advisory and preserves every earlier check', async () => {
   const {createHash} = await import('node:crypto');
   const marker = ' Selective test rendering.';
-  const [prior, rule, extra] = questions.split(marker);
+  const [prior, rule, extra] = questions.split(' Evidence review.')[0].split(marker);
   assert.equal(extra, undefined);
   assert.ok(prior.includes(' Directing notes.'));
   assert.equal(createHash('sha256').update(marker + rule).digest('hex'),
@@ -201,5 +201,18 @@ test('selective review is advisory and preserves every earlier check', async () 
     assert.equal(integrateStory(now,stage),now);
     assert.throws(()=>integrateStory(now.replace('Never skip mandatory QC.', 'Skip QC.'),stage));
     assert.throws(()=>integrateStory(now+prior,stage));
+  }
+});
+
+test('evidence review upgrades selective guidance once and preserves prior gates', () => {
+  const selective = questions.split(' Evidence review.')[0];
+  for (const stage of ['script','qc']) {
+    const base = readFileSync(new URL('./build_'+stage+'_prompt.js',import.meta.url),'utf8');
+    const src = integrateStory(base,stage);
+    assert.equal(integrateStory(src.replace(questions,()=>selective),stage),src);
+    assert.equal(src.split(' Evidence review.').length,2);
+    assert.equal(integrateStory(src,stage),src);
+    assert.throws(()=>integrateStory(src.replace('Hold conflicts.', 'Ignore conflicts.'),stage));
+    assert.throws(()=>integrateStory(src+selective,stage));
   }
 });
