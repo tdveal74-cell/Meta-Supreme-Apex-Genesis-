@@ -30,4 +30,10 @@ def draft_skill_proposal_from_task(
         task_id=task.task_id,
         goal=task.goal,
         observations=observations,
+        receipt_candidate=(
+            len(task.observations) == 1
+            and task.observations[0].ok
+            and not task.observations[0].error
+            and len(task.observations[0].output or "") <= 500
+        ),
     )

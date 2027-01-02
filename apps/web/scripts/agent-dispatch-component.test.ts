@@ -72,6 +72,8 @@ function harness(commitFirstRuling: boolean) {
         if (name === "react") return react;
         if (name === "react/jsx-runtime") return jsx;
         if (name === "next/link") return { default: "Link" };
+        // Keep the display wrapper transparent to this DOM-free hook host.
+        if (name === "../command-center/DecisionDesk") return { Decision: "Decision" };
         if (name === "@/lib/api-base") return { API_BASE: "https://fixture.invalid/api/v1" };
         if (name === "@/lib/agent-dispatch") return load("lib/agent-dispatch.ts");
         throw new Error(`Unexpected import: ${name}`);

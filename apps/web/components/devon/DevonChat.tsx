@@ -1,4 +1,5 @@
 "use client";
+import { Decision } from "../command-center/DecisionDesk";
 
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { API_BASE, PRESENCE_BASE } from "@/lib/api-base";
@@ -101,8 +102,9 @@ async function readApiError(response: Response): Promise<string> {
  *
  * Works on a phone: big targets, mic behind a tap.
  */
-export function DevonChat() {
+export function DevonChat({ onSession, onSignedOut }: { onSession?: (active: boolean) => void; onSignedOut?: () => void } = {}) {
   const [token, setToken] = useState("");
+  useEffect(() => { onSession?.(Boolean(token)); }, [token, onSession]);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   // Recovery reuses `password` as the new password, because it is the same
@@ -277,12 +279,33 @@ export function DevonChat() {
     [token],
   );
 
+  const signOut = useCallback(() => {
+    setToken("");
+    setStatus(null);
+    setConfirming(null);
+    setPending(null);
+    try {
+      localStorage.removeItem(TOKEN_KEY);
+      sessionStorage.removeItem(TOKEN_KEY);
+    } catch {
+      // Keep this instance signed out if storage is unavailable.
+      return;
+    }
+    onSignedOut?.();
+  }, [onSignedOut]);
+
   // Once signed in, learn whether the mind is live or simulated, and say so.
   useEffect(() => {
     if (!token) return;
     let active = true;
     authedFetch("/intelligence/status")
-      .then(async (r) => (r.ok ? ((await r.json()) as IntelligenceStatus) : null))
+      .then(async (r) => {
+        if (active && r.status === 401 && tokenRef.current === token) {
+          const current = localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY);
+          if (current === token) signOut();
+        }
+        return r.ok ? ((await r.json()) as IntelligenceStatus) : null;
+      })
       .then((data) => {
         if (active && data) setStatus(data);
       })
@@ -290,7 +313,7 @@ export function DevonChat() {
     return () => {
       active = false;
     };
-  }, [token, authedFetch]);
+  }, [token, authedFetch, signOut]);
 
   async function signIn(event?: FormEvent) {
     event?.preventDefault();
@@ -385,18 +408,6 @@ export function DevonChat() {
       setRecoveryKey("");
       setRecovering(false);
       await signIn();
-    }
-  }
-
-  function signOut() {
-    setToken("");
-    setStatus(null);
-    setPending(null);
-    try {
-      localStorage.removeItem(TOKEN_KEY);
-      sessionStorage.removeItem(TOKEN_KEY);
-    } catch {
-      // Nothing to clean if storage was never writable.
     }
   }
 
@@ -679,7 +690,7 @@ export function DevonChat() {
   const send = useCallback(
     async (raw?: string) => {
       const text = (raw ?? input).trim();
-      if (!text || busy || !token) return;
+      if (!text || busy || pending || confirming || !token) return;
       // Before the first await, while this is still the tap's own task. Moving
       // it below any await puts it outside the gesture and iOS ignores it.
       primeVoice();
@@ -715,7 +726,7 @@ export function DevonChat() {
         setBusy(false);
       }
     },
-    [append, ask, busy, converse, execute, input, mode, primeVoice, remember, speak, token],
+    [append, ask, busy, pending, confirming, converse, execute, input, mode, primeVoice, remember, speak, token],
   );
 
   const sendRef = useRef(send);
@@ -911,6 +922,7 @@ export function DevonChat() {
       </div>
 
       {pending && (
+        <Decision source="Voice or text · task approval">
         <div className="border-t border-sky-400/20 bg-sky-400/[0.06] px-4 py-4 sm:px-6">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-300">
             Your ruling required
@@ -935,9 +947,11 @@ export function DevonChat() {
             </button>
           </div>
         </div>
+        </Decision>
       )}
 
       {confirming && (
+        <Decision source="Voice or text · confirm action">
         <div className="border-t border-amber-400/25 bg-amber-400/[0.07] px-4 py-4 sm:px-6">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">
             This one cannot be walked back
@@ -970,6 +984,7 @@ export function DevonChat() {
             </button>
           </div>
         </div>
+        </Decision>
       )}
 
       {turnId && (
@@ -1128,7 +1143,7 @@ export function DevonChat() {
             />
             <button
               type="submit"
-              disabled={busy || !input.trim()}
+              disabled={busy || !!pending || !!confirming || !input.trim()}
               className="min-h-12 rounded-lg bg-amber-300 px-5 text-xs font-bold text-[#151006] transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-30"
             >
               SEND

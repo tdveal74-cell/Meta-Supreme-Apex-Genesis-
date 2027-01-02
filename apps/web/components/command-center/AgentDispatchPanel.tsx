@@ -1,4 +1,5 @@
 "use client";
+import { Decision } from "../command-center/DecisionDesk";
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
@@ -93,7 +94,7 @@ export function AgentDispatchPanel() {
     <main className="mx-auto max-w-6xl space-y-6 px-4 py-7 sm:px-7">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">Agent dispatch</h1>
-        <div className="flex gap-3"><Link href="/command-center" className={button}>Sign in / Command Center</Link><button className={button} onClick={() => void refresh()} disabled={busy}>Refresh tasks</button></div>
+        <div className="flex gap-3"><Link href="/command-center?view=command" scroll={false} className={button}>System &amp; access</Link><button className={button} onClick={() => void refresh()} disabled={busy}>Refresh tasks</button></div>
       </div>
       <p className="text-sm text-white/65">Give DEVON a goal or create a child agent under one of your tasks. Agents use the configured model and tools. Read steps can spend provider tokens. Writes and high-impact tools stop for your approval.</p>
       <p role="status" className="rounded-lg border border-white/15 p-3 text-sm">{message}</p>
@@ -105,12 +106,12 @@ export function AgentDispatchPanel() {
           <button className={button} disabled={busy || !loaded || !goal.trim() || !!pending}>Create planned {parent ? "child agent" : "task"}</button>
         </div>
       </form>
-      {pending && <section aria-label="Agent approval" className="space-y-3 rounded-xl border border-amber-400/50 p-4">
+      {pending && <Decision source="Agent dispatch"><section aria-label="Agent approval" className="space-y-3 rounded-xl border border-amber-400/50 p-4">
         <h2 className="font-semibold">Rule on this step</h2><p>{pending.step.title}</p>
         <pre className="overflow-auto whitespace-pre-wrap break-all text-xs">{JSON.stringify(pending.step.tool_call, null, 2)}</pre>
         <p className="text-sm text-white/65">This decision applies only to request {pending.requestId}. It does not approve the rest of the task. If a ruling response was lost, use Run / continue task below to resume it. Run may execute a step whose approval was already recorded.</p>
         <button className={button} disabled={busy} onClick={() => void decide("approve")}>Approve this step</button>{" "}<button className={button} disabled={busy} onClick={() => void decide("refuse")}>Refuse this step</button>
-      </section>}
+      </section></Decision>}
       <div className="space-y-3">{loaded && tasks.length === 0 && <p>No tasks returned for this account.</p>}{tasks.map(task => <section key={task.task_id} className="space-y-2 rounded-xl border border-white/15 p-4">
         <h2 className="font-medium">{task.goal}</h2><p className="text-xs text-white/60">{task.task_id} · {task.state}{task.context?.parent_task_id ? ` · child of ${task.context.parent_task_id}` : ""}</p>
         <details><summary className="cursor-pointer text-sm">Review plan and result</summary><pre className="mt-2 overflow-auto whitespace-pre-wrap break-all text-xs">{JSON.stringify({ plan: task.plan, summary: task.final_summary, failure: task.failure_reason }, null, 2)}</pre></details>
