@@ -350,7 +350,7 @@ async function readDock(token, label, { mockOn = false } = {}) {
     { timeout: VERDICT_TIMEOUT_MS },
   );
   const at = Date.now();
-  await page.goto(`${WEB_ORIGIN}/command-center`, { waitUntil: "domcontentloaded" });
+  await page.goto(`${WEB_ORIGIN}/command-center?view=command`, { waitUntil: "domcontentloaded" });
   const response = await soulResponse;
   const request = {
     url: response.url(),

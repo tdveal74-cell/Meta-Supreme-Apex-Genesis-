@@ -118,6 +118,14 @@ export function UnifiedCommandCenter() {
   }, []);
 
   const refreshStatus = useCallback(async () => {
+    // Capture the session that initiated these probes before chat clears an expired login.
+    let token = "";
+    try {
+      token = localStorage.getItem("devon-chat-token") || sessionStorage.getItem("devon-chat-token") || "";
+    } catch {
+      token = "";
+    }
+
     setApiState("checking");
     setOperatorState("checking");
     setLayerState("checking");
@@ -152,13 +160,6 @@ export function UnifiedCommandCenter() {
     } catch {
       setOperatingLayer(null);
       setLayerState("offline");
-    }
-
-    let token = "";
-    try {
-      token = localStorage.getItem("devon-chat-token") || sessionStorage.getItem("devon-chat-token") || "";
-    } catch {
-      token = "";
     }
 
     if (!token) {

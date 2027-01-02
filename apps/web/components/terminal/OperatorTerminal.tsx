@@ -153,7 +153,8 @@ export function OperatorTerminal() {
   }, []);
 
   useEffect(() => {
-    transcriptEnd.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    const transcript = transcriptEnd.current?.parentElement;
+    if (transcript) transcript.scrollTop = transcript.scrollHeight;
   }, [lines, pending]);
 
   function append(kind: LineKind, text: string) {
@@ -312,7 +313,7 @@ export function OperatorTerminal() {
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-4 py-5 font-mono text-[13px] leading-6 sm:px-6">
+        <div className="max-h-[68vh] flex-1 overflow-y-auto px-4 py-5 font-mono text-[13px] leading-6 sm:px-6">
           {lines.map((line) => (
             <pre
               key={line.id}

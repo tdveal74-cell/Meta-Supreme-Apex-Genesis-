@@ -17,10 +17,14 @@ export function DevonWorkspace({ command, control, agents }: {
   const [outlet, setOutlet] = useState<HTMLDivElement|null>(null);
   const [session, setSession] = useState(0);
   const [signedIn, setSignedIn] = useState(false);
+  const [panelSession, setPanelSession] = useState(0);
+  const refreshPanels = useCallback(() => setPanelSession(value => value + 1), []);
+  const expire = useCallback(() => { setSignedIn(false); setSession(value => value + 1); }, []);
   const reset = useCallback(() => {
+    refreshPanels();
     setSession(value => value + 1);
     setSignedIn(false);
-  }, []);
+  }, [refreshPanels]);
   useEffect(() => {
     function changed(e: StorageEvent) {
       if (!e.key || e.key === "devon-chat-token") reset();
@@ -45,9 +49,9 @@ export function DevonWorkspace({ command, control, agents }: {
         </section>
         <div className="mx-auto grid max-w-[1560px] gap-5 pt-4 xl:grid-cols-[minmax(360px,0.9fr)_minmax(0,1.3fr)]">
           <div id="conversation" className="min-w-0">
-            <DevonChat key={session} onSession={setSignedIn} onSignedOut={reset}/>
+            <DevonChat key={session} onSession={setSignedIn} onSignedOut={reset} onExpired={expire} onSignedIn={refreshPanels}/>
           </div>
-          <div key={session + (signedIn ? "-active" : "-inactive")} className="min-w-0">
+          <div key={panelSession} className="min-w-0">
             {signedIn && <div hidden={view!=="agents"}>{agents}</div>}
             {!signedIn && view==="agents" && <p className="p-6 text-white/75">Sign in to review recent tasks and decisions.</p>}
             {view==="learning" && (signedIn ? <LearningReview key={session}/> : <p>Sign in to review task evidence.</p>)}

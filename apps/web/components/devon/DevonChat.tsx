@@ -102,7 +102,7 @@ async function readApiError(response: Response): Promise<string> {
  *
  * Works on a phone: big targets, mic behind a tap.
  */
-export function DevonChat({ onSession, onSignedOut }: { onSession?: (active: boolean) => void; onSignedOut?: () => void } = {}) {
+export function DevonChat({ onSession, onSignedOut, onSignedIn, onExpired }: { onSession?: (active: boolean) => void; onSignedOut?: () => void; onSignedIn?: () => void; onExpired?: () => void } = {}) {
   const [token, setToken] = useState("");
   useEffect(() => { onSession?.(Boolean(token)); }, [token, onSession]);
   const [email, setEmail] = useState("");
@@ -263,7 +263,8 @@ export function DevonChat({ onSession, onSignedOut }: { onSession?: (active: boo
   }, []);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    const thread = endRef.current?.parentElement;
+    if (thread) thread.scrollTop = thread.scrollHeight;
   }, [messages, pending]);
 
   const authedFetch = useCallback(
@@ -279,7 +280,7 @@ export function DevonChat({ onSession, onSignedOut }: { onSession?: (active: boo
     [token],
   );
 
-  const signOut = useCallback(() => {
+  const clearSession = useCallback((expired = false) => {
     setToken("");
     setStatus(null);
     setConfirming(null);
@@ -291,8 +292,8 @@ export function DevonChat({ onSession, onSignedOut }: { onSession?: (active: boo
       // Keep this instance signed out if storage is unavailable.
       return;
     }
-    onSignedOut?.();
-  }, [onSignedOut]);
+    if (expired) onExpired?.(); else onSignedOut?.();
+  }, [onExpired, onSignedOut]);
 
   // Once signed in, learn whether the mind is live or simulated, and say so.
   useEffect(() => {
@@ -302,7 +303,7 @@ export function DevonChat({ onSession, onSignedOut }: { onSession?: (active: boo
       .then(async (r) => {
         if (active && r.status === 401 && tokenRef.current === token) {
           const current = localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY);
-          if (current === token) signOut();
+          if (current === token) clearSession(true);
         }
         return r.ok ? ((await r.json()) as IntelligenceStatus) : null;
       })
@@ -313,7 +314,7 @@ export function DevonChat({ onSession, onSignedOut }: { onSession?: (active: boo
     return () => {
       active = false;
     };
-  }, [token, authedFetch, signOut]);
+  }, [token, authedFetch, clearSession]);
 
   async function signIn(event?: FormEvent) {
     event?.preventDefault();
@@ -361,6 +362,7 @@ export function DevonChat({ onSession, onSignedOut }: { onSession?: (active: boo
       if (!response.ok) throw new Error(await readApiError(response));
       const data = await response.json();
       setToken(data.access_token);
+      onSignedIn?.();
       try {
         localStorage.setItem(TOKEN_KEY, data.access_token);
         localStorage.setItem(EMAIL_KEY, email);
@@ -877,7 +879,7 @@ export function DevonChat({ onSession, onSignedOut }: { onSession?: (active: boo
           {authed && (
             <button
               type="button"
-              onClick={signOut}
+              onClick={() => clearSession()}
               className="rounded-md px-2 py-1 text-white/45 transition hover:bg-white/5 hover:text-white/80"
             >
               Sign out
@@ -886,7 +888,7 @@ export function DevonChat({ onSession, onSignedOut }: { onSession?: (active: boo
         </div>
       </div>
 
-      <div className="flex-1 space-y-3 overflow-y-auto px-4 py-5 sm:px-6">
+      <div className="max-h-[60vh] flex-1 space-y-3 overflow-y-auto px-4 py-5 sm:px-6">
         {messages.map((message) => (
           <div
             key={message.id}
