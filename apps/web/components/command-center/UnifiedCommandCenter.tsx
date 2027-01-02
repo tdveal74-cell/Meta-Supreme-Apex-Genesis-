@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { DevonChat } from "@/components/devon/DevonChat";
 import { OperatorTerminal } from "@/components/terminal/OperatorTerminal";
 import { RealShell } from "@/components/terminal/RealShell";
 import { VpsActionGate } from "@/components/command-center/VpsActionGate";
@@ -119,6 +118,14 @@ export function UnifiedCommandCenter() {
   }, []);
 
   const refreshStatus = useCallback(async () => {
+    // Capture the session that initiated these probes before chat clears an expired login.
+    let token = "";
+    try {
+      token = localStorage.getItem("devon-chat-token") || sessionStorage.getItem("devon-chat-token") || "";
+    } catch {
+      token = "";
+    }
+
     setApiState("checking");
     setOperatorState("checking");
     setLayerState("checking");
@@ -153,13 +160,6 @@ export function UnifiedCommandCenter() {
     } catch {
       setOperatingLayer(null);
       setLayerState("offline");
-    }
-
-    let token = "";
-    try {
-      token = localStorage.getItem("devon-chat-token") || sessionStorage.getItem("devon-chat-token") || "";
-    } catch {
-      token = "";
     }
 
     if (!token) {
@@ -232,27 +232,10 @@ export function UnifiedCommandCenter() {
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#050a0e] text-[#ede7dc]">
-      <div className="pointer-events-none fixed inset-0 z-40 opacity-[0.035] [background:repeating-linear-gradient(0deg,transparent_0_3px,rgba(237,231,220,.55)_3px_4px)]" />
-      <div className="pointer-events-none fixed inset-0 z-30 bg-[radial-gradient(120%_90%_at_50%_40%,transparent_52%,rgba(3,6,9,.62)_100%)]" />
-      <div className="pointer-events-none fixed inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_at_top,rgba(199,123,74,.12),transparent_68%)]" />
-
       <div className="relative z-10 mx-auto max-w-[1780px] px-3 py-3 sm:px-5 lg:px-7">
         <header className="border-b border-[#22384a] pb-3">
           <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
-            <div className="flex min-w-0 items-center gap-4">
-              <div className="relative grid h-14 w-14 shrink-0 place-items-center rounded-full border border-[#c77b4a]/70 bg-[#0b141b] shadow-[0_0_28px_rgba(199,123,74,.18)]">
-                <span className="absolute inset-2 rounded-full border border-[#d4a017]/40" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#4fb3a5] shadow-[0_0_14px_rgba(79,179,165,.8)]" />
-              </div>
-              <div className="min-w-0">
-                <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#c77b4a]">Second brain · executive control plane</p>
-                <div className="mt-1 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <h1 className="text-2xl font-semibold tracking-[0.18em] text-[#f2eee6] sm:text-3xl">DEVON</h1>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#6f8494]">Unified Command Center</span>
-                </div>
-              </div>
-            </div>
-
+            <h2 className="text-xl font-semibold">System &amp; access</h2>
             <div className="flex flex-wrap items-center gap-2 xl:justify-end">
               <a href="#conversation" className="border border-[#22384a] bg-[#0b141b]/70 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#93a6b5] transition hover:border-[#c77b4a]/60 hover:text-white">Talk</a>
               <a href="#estate" className="border border-[#22384a] bg-[#0b141b]/70 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#93a6b5] transition hover:border-[#c77b4a]/60 hover:text-white">Estate</a>
@@ -266,7 +249,7 @@ export function UnifiedCommandCenter() {
           </div>
         </header>
 
-        <section className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-6" aria-label="Estate status and configured organs">
+        <section className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3" aria-label="Estate status and configured organs">
           <StatusCard
             label="DEVON API"
             state={apiState}
@@ -294,18 +277,7 @@ export function UnifiedCommandCenter() {
           <StatusCard label="Write authority" state="locked" value="TEE" detail="Writes stop at human ruling" />
         </section>
 
-        <section id="conversation" className="mt-4 grid gap-4 2xl:grid-cols-[minmax(0,1.58fr)_minmax(330px,.42fr)]">
-          <div className="min-w-0">
-            <div className="mb-2 flex items-center justify-between gap-3">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#c77b4a]">Primary interface</p>
-                <h2 className="mt-1 text-lg font-semibold text-white">Talk to DEVON</h2>
-              </div>
-              <span className="hidden border border-[#22384a] bg-[#0b141b] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#6f8494] sm:inline">Ask · direct · approve</span>
-            </div>
-            <DevonChat />
-          </div>
-
+        <section aria-label="System details" className="mt-4">
           <aside id="estate" className="grid content-start gap-4">
             <section className="border border-[#22384a] bg-[#0b141b]/72 p-4 backdrop-blur-md">
               <div className="flex items-center justify-between gap-3 border-b border-[#22384a] pb-3">
@@ -378,7 +350,7 @@ export function UnifiedCommandCenter() {
           <div className="mb-3 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#c77b4a]">Execution deck</p>
-              <h2 className="mt-1 text-xl font-semibold text-white">One cockpit, two execution paths</h2>
+              <h2 className="mt-1 text-xl font-semibold text-white">Terminal access</h2>
               <p className="mt-1 max-w-3xl text-xs leading-5 text-[#6f8494]">Use the gated terminal when DEVON should classify and pause writes for approval. Use the real shell when you are personally operating the server terminal.</p>
             </div>
             <div className="inline-flex w-fit border border-[#22384a] bg-[#091017] p-1">

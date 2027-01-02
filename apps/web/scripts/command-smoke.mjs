@@ -376,7 +376,7 @@ async function readCards(token) {
     }
   });
 
-  await page.goto(`${WEB_ORIGIN}/command-center`, { waitUntil: "domcontentloaded" });
+  await page.goto(`${WEB_ORIGIN}/command-center?view=command`, { waitUntil: "domcontentloaded" });
   if (token) {
     await page.evaluate(([slot, value]) => localStorage.setItem(slot, value), [TOKEN_SLOT, token]);
     sent.length = 0;

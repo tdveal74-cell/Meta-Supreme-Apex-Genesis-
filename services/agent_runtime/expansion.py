@@ -12,6 +12,7 @@ approval + effect-receipt path.
 
 from __future__ import annotations
 
+import json
 import secrets
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
@@ -210,10 +211,13 @@ class SkillProposalStore:
         task_id: str,
         goal: str,
         observations: Sequence[str],
+        receipt_candidate: bool = False,
     ) -> SkillProposal:
         name = _slug_from_goal(goal)
         description = f"Proposed skill from completed task {task_id}"
-        instructions = _instructions_from_observations(goal, observations)
+        instructions = (_receipt_candidate(observations) if receipt_candidate else None)
+        if instructions is None:
+            instructions = _instructions_from_observations(goal, observations)
         proposal = SkillProposal(
             proposal_id=f"SP-{secrets.token_hex(6).upper()}",
             name=name,
@@ -299,6 +303,33 @@ def schedule_in(
 def _slug_from_goal(goal: str) -> str:
     words = [w for w in (goal or "").lower().split() if w.isalnum()][:6]
     return "-".join(words) or "proposed-skill"
+
+
+def _receipt_candidate(observations: Sequence[str]) -> Optional[str]:
+    """Preserve a bounded decision table for evaluation. Never infer verdicts."""
+    if len(observations) != 1 or len(observations[0]) > 500:
+        return None
+
+    def unique(pairs):
+        result = dict(pairs)
+        if len(result) != len(pairs):
+            raise ValueError("duplicate policy key")
+        return result
+
+    try:
+        policy = json.loads(observations[0], object_pairs_hook=unique)
+    except (ValueError, RecursionError):
+        return None
+    if not isinstance(policy, dict) or set(policy) != {"format", "default", "rules"}:
+        return None
+    if policy["format"] != "receipt-policy-v1" or policy["default"] != "UNVERIFIED":
+        return None
+    rules = policy["rules"]
+    if not isinstance(rules, dict) or set(rules) != {"verified", "failed", "missing"}:
+        return None
+    if not all(v in ("VERIFIED", "FAILED", "UNVERIFIED") for v in rules.values()):
+        return None
+    return json.dumps(policy, sort_keys=True, separators=(",", ":"))
 
 
 def _instructions_from_observations(goal: str, observations: Sequence[str]) -> str:
